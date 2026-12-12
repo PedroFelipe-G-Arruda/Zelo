@@ -6,294 +6,117 @@
   <title>Zelo — Segurança Inteligente para Crianças</title>
   <style>
     :root {
-      --bg: #09090b;
-      --text: #f4f4f5;
-      --text-muted: #a1a1aa;
-      --primary: #e63946;
-      --primary-hover: #ff4d5a;
-      --glass: rgba(255, 255, 255, 0.05);
-      --glass-border: rgba(255, 255, 255, 0.1);
+      --bg: #09090b; --text: #f4f4f5; --text-muted: #a1a1aa;
+      --primary: #e63946; --primary-hover: #ff4d5a; --glass: rgba(255, 255, 255, 0.05); --glass-border: rgba(255, 255, 255, 0.1);
     }
-    
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg); color: var(--text); line-height: 1.5; overflow-x: hidden;
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.5; overflow-x: hidden; }
     a { text-decoration: none; }
-
-    .glow-bg {
-      position: absolute; top: -20%; left: 50%; transform: translateX(-50%);
-      width: 800px; height: 600px;
-      background: radial-gradient(circle, rgba(230, 57, 70, 0.15) 0%, rgba(9, 9, 11, 0) 70%);
-      z-index: -1; pointer-events: none;
-    }
+    .glow-bg { position: absolute; top: -20%; left: 50%; transform: translateX(-50%); width: 800px; height: 600px; background: radial-gradient(circle, rgba(230, 57, 70, 0.15) 0%, rgba(9, 9, 11, 0) 70%); z-index: -1; pointer-events: none; }
 
     /* NAVBAR */
-    nav {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 20px 40px; max-width: 1200px; margin: 0 auto; position: relative; z-index: 10;
-    }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; max-width: 1200px; margin: 0 auto; position: relative; z-index: 10; }
     .logo { font-size: 1.5rem; font-weight: 900; color: #fff; display: flex; align-items: center; gap: 8px; letter-spacing: -0.5px; }
-    .btn-nav {
-      background: var(--glass); border: 1px solid var(--glass-border); color: #fff;
-      padding: 10px 24px; border-radius: 100px; font-weight: 600; font-size: 0.9rem;
-      transition: all 0.3s ease; backdrop-filter: blur(10px);
-    }
+    .nav-links { display: flex; gap: 12px; align-items: center; }
+    .btn-nav { background: var(--glass); border: 1px solid var(--glass-border); color: #fff; padding: 10px 20px; border-radius: 100px; font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease; backdrop-filter: blur(10px); }
     .btn-nav:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-1px); }
+    .btn-nav-lost { background: rgba(230, 57, 70, 0.1); border-color: rgba(230, 57, 70, 0.3); color: #ff8a93; }
+    .btn-nav-lost:hover { background: rgba(230, 57, 70, 0.2); }
 
     /* HERO */
     .hero { padding: 80px 20px 60px; text-align: center; max-width: 900px; margin: 0 auto; position: relative; }
-    .tag-badge {
-      display: inline-block; padding: 6px 16px; border-radius: 100px;
-      background: rgba(230, 57, 70, 0.1); border: 1px solid rgba(230, 57, 70, 0.2);
-      color: #ff8a93; font-size: 0.85rem; font-weight: 700; margin-bottom: 24px;
-    }
-    .hero h1 {
-      font-size: 4rem; font-weight: 900; letter-spacing: -2px; line-height: 1.1;
-      margin-bottom: 24px; background: linear-gradient(to right, #fff, #a1a1aa);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
+    .tag-badge { display: inline-block; padding: 6px 16px; border-radius: 100px; background: rgba(230, 57, 70, 0.1); border: 1px solid rgba(230, 57, 70, 0.2); color: #ff8a93; font-size: 0.85rem; font-weight: 700; margin-bottom: 24px; }
+    .hero h1 { font-size: 4rem; font-weight: 900; letter-spacing: -2px; line-height: 1.1; margin-bottom: 24px; background: linear-gradient(to right, #fff, #a1a1aa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .hero p { font-size: 1.25rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 40px; }
-    .btn-hero {
-      display: inline-block; background: var(--primary); color: #fff;
-      padding: 16px 40px; border-radius: 100px; font-weight: 700; font-size: 1.1rem;
-      transition: all 0.3s ease; box-shadow: 0 4px 20px rgba(230, 57, 70, 0.4);
-    }
+    
+    .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+    .btn-hero { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--primary); color: #fff; padding: 16px 32px; border-radius: 100px; font-weight: 700; font-size: 1.1rem; transition: all 0.3s ease; box-shadow: 0 4px 20px rgba(230, 57, 70, 0.4); }
     .btn-hero:hover { background: var(--primary-hover); box-shadow: 0 6px 25px rgba(230, 57, 70, 0.6); transform: translateY(-2px); }
+    .btn-hero-outline { background: transparent; border: 2px solid var(--glass-border); box-shadow: none; color: #fff; padding: 16px 32px; }
+    .btn-hero-outline:hover { background: var(--glass); border-color: #fff; box-shadow: none; transform: translateY(-2px); }
 
-    /* =========================================
-       MOCKUP DA TAG 3D (CORRIGIDO)
-       ========================================= */
-    .mockup-container {
-      margin-top: 60px; perspective: 1200px;
-      display: flex; justify-content: center; align-items: center;
-      height: 380px;
-    }
-    
-    .backpack-tag {
-      width: 220px; height: 300px;
-      background-color: #1a1a1c;
-      background-image: radial-gradient(#2a2a2e 1px, transparent 1px);
-      background-size: 5px 5px;
-      border: 4px solid #ffffff;
-      border-radius: 40px 40px 30px 30px;
-      position: relative;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(255, 255, 255, 0.05);
-      transform: rotateX(15deg) rotateY(-15deg);
-      transform-style: preserve-3d;
-      transition: transform 0.4s ease, box-shadow 0.4s ease;
-      display: flex; flex-direction: column; align-items: center;
-      cursor: pointer;
-    }
-    /* Em vez de girar, a mochila agora levanta e brilha */
-    .backpack-tag:hover {
-      transform: rotateX(15deg) rotateY(-15deg) translateY(-15px) scale(1.02);
-      box-shadow: 0 35px 60px -10px rgba(230, 57, 70, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.1);
-    }
-    
-    /* Alças da mochila (Orelhas) */
-    .backpack-tag::before, .backpack-tag::after {
-      content: ''; position: absolute; top: -22px;
-      width: 45px; height: 45px; background-color: #1a1a1c;
-      border: 4px solid #ffffff; border-radius: 20px 20px 0 0;
-      background-image: inherit;
-      transform: translateZ(-20px); /* Empurra para trás no 3D */
-    }
-    .backpack-tag::before { left: 15px; }
-    .backpack-tag::after { right: 15px; }
-
-    /* Alça de mão superior */
-    .handle {
-      position: absolute; top: -18px; width: 50px; height: 20px;
-      background: #1a1a1c; border: 4px solid #ffffff; border-bottom: none;
-      border-radius: 20px 20px 0 0;
-      transform: translateZ(-20px); /* Empurra para trás no 3D */
-    }
-
-    .tag-title {
-      color: #fff; font-family: 'Courier New', Courier, monospace;
-      font-weight: 900; font-size: 0.8rem; text-align: center;
-      letter-spacing: 1px; line-height: 1.3; text-transform: uppercase;
-      margin-top: 35px; transform: translateZ(5px); z-index: 2;
-    }
-
-    .seam {
-      position: absolute; top: 110px; width: 100%; height: 30px;
-      border-bottom: 3px dashed #fff; border-radius: 50%;
-      opacity: 0.5; transform: translateZ(2px);
-    }
-
-    /* Bolso frontal */
-    .tag-pocket {
-      position: absolute; bottom: 15px; left: 12px; right: 12px; height: 140px;
-      background-color: #1a1a1c; background-image: inherit;
-      border: 4px solid #ffffff; border-radius: 25px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      box-shadow: inset 0 8px 15px rgba(0,0,0,0.6);
-      transform: translateZ(10px);
-    }
-
-    /* Símbolo NFC */
-    .nfc-symbol {
-      width: 50px; height: 50px; margin-bottom: 5px;
-      display: flex; align-items: center; justify-content: center; position: relative;
-    }
-    .nfc-wave {
-      position: absolute; width: 40px; height: 40px;
-      border: 3px solid transparent; border-top-color: #fff; border-right-color: #fff;
-      border-radius: 50%; transform: rotate(-45deg);
-    }
-    .nfc-wave:nth-child(2) { width: 26px; height: 26px; }
-    .nfc-wave:nth-child(3) { width: 12px; height: 12px; border-color: #fff; background: #fff; border-radius: 50%; }
+    /* MOCKUP */
+    .mockup-container { margin-top: 40px; perspective: 1200px; display: flex; justify-content: center; align-items: center; height: 380px; }
+    .backpack-tag { width: 220px; height: 300px; background-color: #1a1a1c; background-image: radial-gradient(#2a2a2e 1px, transparent 1px); background-size: 5px 5px; border: 4px solid #ffffff; border-radius: 40px 40px 30px 30px; position: relative; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(255, 255, 255, 0.05); transform: rotateX(15deg) rotateY(-15deg); transform-style: preserve-3d; transition: transform 0.4s ease, box-shadow 0.4s ease; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+    .backpack-tag:hover { transform: rotateX(15deg) rotateY(-15deg) translateY(-15px) scale(1.02); box-shadow: 0 35px 60px -10px rgba(230, 57, 70, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.1); }
+    .backpack-tag::before, .backpack-tag::after { content: ''; position: absolute; top: -22px; width: 45px; height: 45px; background-color: #1a1a1c; border: 4px solid #ffffff; border-radius: 20px 20px 0 0; background-image: inherit; transform: translateZ(-20px); }
+    .backpack-tag::before { left: 15px; } .backpack-tag::after { right: 15px; }
+    .handle { position: absolute; top: -18px; width: 50px; height: 20px; background: #1a1a1c; border: 4px solid #ffffff; border-bottom: none; border-radius: 20px 20px 0 0; transform: translateZ(-20px); }
+    .tag-title { color: #fff; font-family: 'Courier New', Courier, monospace; font-weight: 900; font-size: 0.8rem; text-align: center; letter-spacing: 1px; line-height: 1.3; text-transform: uppercase; margin-top: 35px; transform: translateZ(5px); z-index: 2; }
+    .seam { position: absolute; top: 110px; width: 100%; height: 30px; border-bottom: 3px dashed #fff; border-radius: 50%; opacity: 0.5; transform: translateZ(2px); }
+    .tag-pocket { position: absolute; bottom: 15px; left: 12px; right: 12px; height: 140px; background-color: #1a1a1c; background-image: inherit; border: 4px solid #ffffff; border-radius: 25px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: inset 0 8px 15px rgba(0,0,0,0.6); transform: translateZ(10px); }
+    .nfc-symbol { width: 50px; height: 50px; margin-bottom: 5px; display: flex; align-items: center; justify-content: center; position: relative; }
+    .nfc-wave { position: absolute; width: 40px; height: 40px; border: 3px solid transparent; border-top-color: #fff; border-right-color: #fff; border-radius: 50%; transform: rotate(-45deg); }
+    .nfc-wave:nth-child(2) { width: 26px; height: 26px; } .nfc-wave:nth-child(3) { width: 12px; height: 12px; border-color: #fff; background: #fff; border-radius: 50%; }
     .nfc-text { color: #fff; font-weight: 900; letter-spacing: 2px; font-size: 1.1rem; font-family: sans-serif; }
-
-    /* Texto de instrução */
-    .tap-hint {
-      margin-top: 20px; font-size: 0.9rem; color: var(--text-muted);
-      display: flex; align-items: center; justify-content: center; gap: 8px; animation: pulse 2s infinite;
-    }
+    .tap-hint { margin-top: 20px; font-size: 0.9rem; color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: 8px; animation: pulse 2s infinite; }
     @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
 
     /* FEATURES */
     .features { max-width: 1200px; margin: 80px auto; padding: 0 20px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
-    .glass-card {
-      background: var(--glass); border: 1px solid var(--glass-border);
-      border-radius: 24px; padding: 40px; backdrop-filter: blur(10px); transition: all 0.3s ease;
-    }
+    .glass-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 24px; padding: 40px; backdrop-filter: blur(10px); transition: all 0.3s ease; }
     .glass-card:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255,255,255,0.2); }
-    .card-icon {
-      width: 50px; height: 50px; border-radius: 12px; background: rgba(255,255,255,0.05);
-      display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
-      margin-bottom: 24px; border: 1px solid rgba(255,255,255,0.1);
-    }
+    .card-icon { width: 50px; height: 50px; border-radius: 12px; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 24px; border: 1px solid rgba(255,255,255,0.1); }
     .glass-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; color: #fff; }
     .glass-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
-
-    /* CTA */
-    .cta { text-align: center; padding: 100px 20px; background: linear-gradient(to top, rgba(230, 57, 70, 0.05), transparent); border-top: 1px solid rgba(255, 255, 255, 0.05); }
-    .cta h2 { font-size: 2.5rem; font-weight: 800; color: #fff; margin-bottom: 16px; letter-spacing: -1px; }
-    .cta p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 32px; }
     footer { text-align: center; padding: 40px; color: #52525b; font-size: 0.85rem; border-top: 1px solid rgba(255, 255, 255, 0.05); }
 
-    /* =========================================
-       MODAL DO CELULAR (SIMULAÇÃO NFC)
-       ========================================= */
-    .modal-overlay {
-      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-      background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px);
-      display: flex; justify-content: center; align-items: center;
-      opacity: 0; pointer-events: none; transition: opacity 0.3s ease; z-index: 1000;
-    }
+    /* MODAL */
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; z-index: 1000; }
     .modal-overlay.active { opacity: 1; pointer-events: auto; }
-    
-    .phone-frame {
-      width: 320px; height: 650px; background: #000;
-      border: 12px solid #222; border-radius: 40px;
-      box-shadow: 0 0 0 2px #444, 0 20px 50px rgba(0,0,0,0.5);
-      position: relative; overflow: hidden;
-      transform: translateY(50px); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      display: flex; flex-direction: column;
-    }
+    .phone-frame { width: 320px; height: 650px; background: #000; border: 12px solid #222; border-radius: 40px; box-shadow: 0 0 0 2px #444, 0 20px 50px rgba(0,0,0,0.5); position: relative; overflow: hidden; transform: translateY(50px); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; flex-direction: column; }
     .modal-overlay.active .phone-frame { transform: translateY(0); }
-    
-    .phone-notch {
-      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-      width: 120px; height: 25px; background: #222; border-radius: 0 0 15px 15px; z-index: 10;
-    }
-
-    .phone-screen {
-      flex: 1; background: #e9edf2; overflow-y: auto; position: relative;
-      border-radius: 28px; display: flex; flex-direction: column;
-    }
-
-    /* Animação de Leitura */
-    .nfc-scanning {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      background: #000; z-index: 20; display: flex; flex-direction: column;
-      justify-content: center; align-items: center; color: #fff;
-      transition: opacity 0.5s ease;
-    }
+    .phone-notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 120px; height: 25px; background: #222; border-radius: 0 0 15px 15px; z-index: 10; }
+    .phone-screen { flex: 1; background: #e9edf2; overflow-y: auto; position: relative; border-radius: 28px; display: flex; flex-direction: column; }
+    .nfc-scanning { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 20; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #fff; transition: opacity 0.5s ease; }
     .nfc-scanning.hide { opacity: 0; pointer-events: none; }
-    
-    .radar {
-      width: 100px; height: 100px; border-radius: 50%;
-      border: 2px solid var(--primary); position: relative;
-      display: flex; justify-content: center; align-items: center; margin-bottom: 24px;
-      animation: radar-pulse 2s infinite;
-    }
-    .radar::before {
-      content: ''; position: absolute; width: 60%; height: 60%;
-      border-radius: 50%; border: 2px solid var(--primary); animation: radar-pulse 2s infinite 0.5s;
-    }
+    .radar { width: 100px; height: 100px; border-radius: 50%; border: 2px solid var(--primary); position: relative; display: flex; justify-content: center; align-items: center; margin-bottom: 24px; animation: radar-pulse 2s infinite; }
+    .radar::before { content: ''; position: absolute; width: 60%; height: 60%; border-radius: 50%; border: 2px solid var(--primary); animation: radar-pulse 2s infinite 0.5s; }
     .radar-icon { font-size: 2rem; color: var(--primary); }
-    
-    @keyframes radar-pulse {
-      0% { transform: scale(0.8); opacity: 1; }
-      100% { transform: scale(1.5); opacity: 0; }
-    }
-    
+    @keyframes radar-pulse { 0% { transform: scale(0.8); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
     .scan-text { font-weight: 600; font-size: 0.9rem; color: #a1a1aa; }
-
-    /* Conteúdo da Página de Emergência (CELULAR) */
-    .em-hero {
-      background: linear-gradient(160deg, #e63946 0%, #b81d1d 100%); color: #fff;
-      padding: 40px 20px 20px; text-align: center;
-    }
+    .em-hero { background: linear-gradient(160deg, #e63946 0%, #b81d1d 100%); color: #fff; padding: 40px 20px 20px; text-align: center; }
     .em-sos { display: inline-block; background: #fff; color: #d62828; font-weight: 900; letter-spacing: 2px; font-size: 0.65rem; padding: 4px 10px; border-radius: 100px; margin-bottom: 12px; }
     .em-avatar { width: 80px; height: 80px; background: #fff; color: #d62828; font-size: 2rem; font-weight: 900; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; border: 3px solid rgba(255,255,255,0.5); }
     .em-name { font-size: 1.8rem; font-weight: 900; line-height: 1.1; }
     .em-sub { font-size: 0.85rem; opacity: 0.9; margin-top: 8px; }
-    
     .em-tiles { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
     .em-tile { background: rgba(255,255,255,0.95); color: #1f2933; border-radius: 10px; padding: 8px 12px; font-weight: 800; font-size: 0.8rem; display: flex; flex-direction: column; align-items: center; }
-    
     .em-card { background: #fff; padding: 16px; margin: 8px; border-radius: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
     .em-card h3 { font-size: 0.7rem; text-transform: uppercase; color: #7b8794; letter-spacing: 1px; margin-bottom: 12px; }
-    
     .em-contact { display: flex; justify-content: space-between; align-items: center; padding: 10px; border: 1.5px solid #e4e7eb; border-radius: 10px; margin-bottom: 8px; }
     .em-contact-info div:first-child { font-weight: 800; font-size: 0.9rem; }
     .em-contact-info div:last-child { font-size: 0.75rem; color: #52606d; }
     .em-btn { background: #1d3557; color: #fff; padding: 8px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; text-decoration: none; display: flex; align-items: center; gap: 4px; }
-    
     .em-alert { border-left: 4px solid; padding: 12px; border-radius: 8px; margin-bottom: 8px; }
     .em-alert .title { font-weight: 900; font-size: 0.85rem; margin-bottom: 2px; }
     .em-alert .text { font-size: 0.85rem; color: #323f4b; }
-    
-    .alert-red { background: #fdecec; border-color: #d62828; }
-    .alert-red .title { color: #b81d1d; }
-    .alert-orange { background: #fff4e5; border-color: #f08c00; }
-    .alert-orange .title { color: #b36b00; }
-    .alert-purple { background: #f1ecfb; border-color: #7048b6; }
-    .alert-purple .title { color: #54378f; }
-    .alert-blue { background: #e9f2fb; border-color: #1d6fb8; }
-    .alert-blue .title { color: #14558f; }
-
-    .close-btn {
-      position: absolute; top: 20px; right: 20px; z-index: 30;
-      background: rgba(255,255,255,0.2); border: none; color: #fff;
-      width: 36px; height: 36px; border-radius: 50%; font-size: 1.2rem;
-      display: flex; justify-content: center; align-items: center;
-      cursor: pointer; transition: background 0.2s;
-    }
+    .alert-red { background: #fdecec; border-color: #d62828; } .alert-red .title { color: #b81d1d; }
+    .alert-orange { background: #fff4e5; border-color: #f08c00; } .alert-orange .title { color: #b36b00; }
+    .alert-purple { background: #f1ecfb; border-color: #7048b6; } .alert-purple .title { color: #54378f; }
+    .alert-blue { background: #e9f2fb; border-color: #1d6fb8; } .alert-blue .title { color: #14558f; }
+    .close-btn { position: absolute; top: 20px; right: 20px; z-index: 30; background: rgba(255,255,255,0.2); border: none; color: #fff; width: 36px; height: 36px; border-radius: 50%; font-size: 1.2rem; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: background 0.2s; }
     .close-btn:hover { background: rgba(255,255,255,0.4); }
 
     @media (max-width: 768px) {
       .hero h1 { font-size: 2.5rem; letter-spacing: -1px; }
-      .backpack-tag { transform: none; }
-      .backpack-tag:hover { transform: translateY(-10px); }
+      .backpack-tag { transform: none; } .backpack-tag:hover { transform: translateY(-10px); }
       .phone-frame { width: 300px; height: 600px; }
+      nav { padding: 16px 20px; flex-direction: column; gap: 16px; }
+      .hero-buttons { flex-direction: column; }
     }
   </style>
 </head>
 <body>
-
   <div class="glow-bg"></div>
 
   <nav>
     <div class="logo">🛡️ Zelo</div>
-    <a href="painel.html" class="btn-nav">Entrar no Painel</a>
+    <div class="nav-links">
+      <a href="perdidos.html" class="btn-nav btn-nav-lost">🚨 Crianças Perdidas</a>
+      <a href="#" onclick="pedirSenha()" class="btn-nav">Acesso Restrito</a>
+    </div>
   </nav>
 
   <header class="hero">
@@ -301,15 +124,16 @@
     <h1>Proteção inteligente para quem você mais ama.</h1>
     <p>Uma tag inteligente no formato de mochila que permite a qualquer pessoa acessar os dados de emergência e ligar para você em 1 segundo.</p>
     
-    <a href="painel.html" class="btn-hero">Criar perfil gratuito</a>
+    <div class="hero-buttons">
+      <a href="perdidos.html" class="btn-hero">Ver Mural de Perdidos</a>
+      <a href="#" onclick="pedirSenha()" class="btn-hero btn-hero-outline">Acessar Painel Interno</a>
+    </div>
 
-    <!-- Mockup Físico Interativo -->
     <div class="mockup-container" onclick="abrirSimulacao()">
       <div class="backpack-tag">
         <div class="handle"></div>
         <div class="tag-title">CONTATO DE<br>EMERGÊNCIA</div>
         <div class="seam"></div>
-        
         <div class="tag-pocket">
           <div class="nfc-symbol">
             <div class="nfc-wave"></div>
@@ -328,7 +152,7 @@
       <div class="glass-card">
         <div class="card-icon">⚡</div>
         <h3>Acesso Instantâneo</h3>
-        <p>Sem baixar aplicativos. Qualquer celular com NFC pode ler a tag e abrir a página de emergência.</p>
+        <p>Sem baixar aplicativos. Qualquer celular com NFC ou câmera (para QR Code) pode ler a tag e abrir a página de emergência.</p>
       </div>
       <div class="glass-card">
         <div class="card-icon">🩺</div>
@@ -343,39 +167,24 @@
     </div>
   </section>
 
-  <section class="cta">
-    <h2>Pronto para modernizar a segurança do seu filho?</h2>
-    <p>Gaste menos de 2 minutos configurando o perfil.</p>
-    <a href="painel.html" class="btn-hero">Começar agora</a>
-  </section>
-
   <footer>
     Zelo © 2026 — Tecnologia que acolhe.
   </footer>
 
-  <!-- =========================================
-       MODAL DA SIMULAÇÃO DO CELULAR
-       ========================================= -->
   <div class="modal-overlay" id="modal-simulacao">
     <div class="phone-frame">
       <div class="phone-notch"></div>
-      
       <div class="phone-screen">
-        <!-- Animação de Leitura NFC -->
         <div class="nfc-scanning" id="nfc-scan">
-          <div class="radar">
-            <span class="radar-icon">📡</span>
-          </div>
+          <div class="radar"><span class="radar-icon">📡</span></div>
           <div class="scan-text">Lendo tag NFC...</div>
         </div>
 
-        <!-- Conteúdo Real (Simulando o emergencia.html do Lucas) -->
         <div class="em-hero">
           <div class="em-sos">SOS</div>
           <div class="em-avatar">LS</div>
           <div class="em-name">Lucas Silva</div>
           <div class="em-sub">Se esta mochila foi encontrada, ligue para os pais agora.</div>
-          
           <div class="em-tiles">
             <div class="em-tile"><span>👦 7 anos</span></div>
             <div class="em-tile"><span>🩸 O+</span></div>
@@ -383,100 +192,70 @@
           </div>
         </div>
 
-        <!-- Contatos -->
         <div class="em-card">
           <h3>📞 Ligar para os pais</h3>
           <div class="em-contact">
-            <div class="em-contact-info">
-              <div>Mãe — Maria</div>
-              <div>(11) 99999-1111</div>
-            </div>
+            <div class="em-contact-info"><div>Mãe — Maria</div><div>(11) 99999-1111</div></div>
             <a href="#" class="em-btn" onclick="event.preventDefault()">📞 Ligar</a>
           </div>
           <div class="em-contact">
-            <div class="em-contact-info">
-              <div>Pai — João</div>
-              <div>(11) 99999-2222</div>
-            </div>
+            <div class="em-contact-info"><div>Pai — João</div><div>(11) 99999-2222</div></div>
             <a href="#" class="em-btn" onclick="event.preventDefault()">📞 Ligar</a>
           </div>
         </div>
 
-        <!-- Alergias -->
         <div class="em-card">
           <h3>🚨 Risco de vida</h3>
-          <div class="em-alert alert-red">
-            <div class="title">Alergia grave — NÃO oferecer</div>
-            <div class="text">Amendoim e derivados</div>
-          </div>
-          <div class="em-alert alert-red">
-            <div class="title">Alergia a medicamento</div>
-            <div class="text">Dipirona</div>
-          </div>
+          <div class="em-alert alert-red"><div class="title">Alergia grave — NÃO oferecer</div><div class="text">Amendoim e derivados</div></div>
+          <div class="em-alert alert-red"><div class="title">Alergia a medicamento</div><div class="text">Dipirona</div></div>
         </div>
 
-        <!-- Medicamentos -->
         <div class="em-card">
           <h3>💊 Medicamentos</h3>
-          <div class="em-alert alert-orange">
-            <div class="title">Salbutamol (Bombinha)</div>
-            <div class="text">Conforme necessidade</div>
-          </div>
+          <div class="em-alert alert-orange"><div class="title">Salbutamol (Bombinha)</div><div class="text">Conforme necessidade</div></div>
         </div>
 
-        <!-- Condição de Saúde -->
         <div class="em-card">
           <h3>🩺 Condição de saúde</h3>
-          <div class="em-alert alert-purple">
-            <div class="title">Asma leve</div>
-            <div class="text">Uso de bombinha em dias frios.</div>
-          </div>
+          <div class="em-alert alert-purple"><div class="title">Asma leve</div><div class="text">Uso de bombinha em dias frios.</div></div>
         </div>
 
-        <!-- Como ajudar -->
         <div class="em-card">
           <h3>🗣️ Como ajudar a criança</h3>
-          <div class="em-alert alert-blue">
-            <div class="title">Fala normalmente</div>
-            <div class="text">Pode ficar tímido com estranhos — fale com calma.</div>
-          </div>
+          <div class="em-alert alert-blue"><div class="title">Fala normalmente</div><div class="text">Pode ficar tímido com estranhos — fale com calma.</div></div>
         </div>
-
       </div>
-      
-      <!-- Botão de fechar o celular -->
       <button class="close-btn" onclick="fecharSimulacao()">✕</button>
     </div>
   </div>
 
   <script>
+    // Abrir simulação
     function abrirSimulacao() {
       const modal = document.getElementById('modal-simulacao');
       const scan = document.getElementById('nfc-scan');
-      
-      // Abre o modal
       modal.classList.add('active');
-      // Mostra a tela de leitura
       scan.classList.remove('hide');
-
-      // Depois de 1,2 segundos, esconde a tela de leitura e mostra os dados
-      setTimeout(() => {
-        scan.classList.add('hide');
-      }, 1200);
+      setTimeout(() => { scan.classList.add('hide'); }, 1200);
     }
-
     function fecharSimulacao() {
-      const modal = document.getElementById('modal-simulacao');
-      modal.classList.remove('active');
+      document.getElementById('modal-simulacao').classList.remove('active');
     }
-
-    // Fechar se clicar fora do celular
     document.getElementById('modal-simulacao').addEventListener('click', function(e) {
-      if (e.target === this) {
-        fecharSimulacao();
-      }
+      if (e.target === this) fecharSimulacao();
     });
-  </script>
 
+    // SISTEMA DE SENHA SIMPLES
+    function pedirSenha() {
+      const senha = prompt("Acesso Restrito.\nDigite a senha de administrador:");
+      if (senha === "zelo2026") {
+        // Salva um token na sessão do navegador para não pedir senha toda hora
+        sessionStorage.setItem('zelo_admin', 'true');
+        window.location.href = 'painel.html';
+      } else if (senha !== null) {
+        alert("Senha incorreta!");
+      }
+    }
+  </script>
 </body>
 </html>

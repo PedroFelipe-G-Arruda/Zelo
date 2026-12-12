@@ -474,5 +474,16 @@
       }
     });
   </script>
+    <script>
+    // Trava de Segurança do Configurador
+    if (sessionStorage.getItem('zelo_admin') !== 'true') {
+      const pass = prompt("Área Restrita.\nDigite a senha de administrador:");
+      if (pass === "zelo2026") {
+        sessionStorage.setItem('zelo_admin', 'true');
+      } else {
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
 </body>
 </html>

@@ -1,240 +1,411 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zelo — Emergência</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-           background: #e9edf2; color: #1f2933; line-height: 1.45; padding: 12px; }
-    .wrap { max-width: 560px; margin: 0 auto; }
-    .hero { background: linear-gradient(160deg, #e63946 0%, #b81d1d 100%); color: #fff;
-            border-radius: 22px 22px 0 0; padding: 26px 20px 22px; text-align: center; }
-    .sos-pill { display: inline-block; background: #fff; color: #d62828; font-weight: 900;
-                letter-spacing: 3px; font-size: 0.75rem; padding: 5px 14px;
-                border-radius: 999px; margin-bottom: 16px; }
-    .avatar { width: 108px; height: 108px; border-radius: 50%; margin: 0 auto 14px;
-              background: #fff; color: #d62828; display: flex; align-items: center;
-              justify-content: center; font-size: 2.8rem; font-weight: 900;
-              border: 4px solid rgba(255,255,255,0.5); box-shadow: 0 8px 22px rgba(0,0,0,0.25);
-              overflow: hidden; }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .hero h1 { font-size: 2.4rem; font-weight: 900; letter-spacing: -0.6px; line-height: 1; }
-    .hero .sub { font-size: 1rem; font-weight: 600; opacity: 0.95; margin-top: 10px;
-                 max-width: 380px; margin-left: auto; margin-right: auto; }
-    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
-    .tile { background: rgba(255,255,255,0.95); color: #1f2933; border-radius: 14px;
-            padding: 14px 8px 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .tile-icon { font-size: 1.6rem; line-height: 1; margin-bottom: 2px; }
-    .tile-label { font-size: 0.68rem; font-weight: 800; text-transform: uppercase;
-                  letter-spacing: 0.8px; color: #7b8794; }
-    .tile-value { font-size: 1.15rem; font-weight: 900; color: #1f2933; line-height: 1.1; }
-    .tile.blood .tile-value { color: #b81d1d; }
-    .tile.plan .tile-value { font-size: 0.95rem; color: #14558f; }
-    .action-bar { background: #1f2933; color: #fff; padding: 15px 20px; text-align: center;
-                  font-weight: 800; font-size: 1.02rem; display: flex; align-items: center;
-                  justify-content: center; gap: 8px; }
-    .action-bar .dot { width: 10px; height: 10px; border-radius: 50%; background: #ffd166;
-                       animation: pulse 1.4s infinite; }
-    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); }
-                       50% { opacity: 0.4; transform: scale(1.3); } }
-    .card { background: #fff; padding: 20px; border-bottom: 1px solid #e4e7eb; }
-    .card:last-of-type { border-bottom: none; border-radius: 0 0 22px 22px; }
-    .card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .card-head .icon { width: 42px; height: 42px; border-radius: 12px; display: flex;
-                       align-items: center; justify-content: center; font-size: 1.35rem; flex-shrink: 0; }
-    .card-head h2 { font-size: 1.05rem; font-weight: 900; letter-spacing: 0.3px; }
-    .icon-red { background: #fdecec; } .icon-orange { background: #fff4e5; }
-    .icon-purple { background: #f1ecfb; } .icon-blue { background: #e9f2fb; }
-    .icon-green { background: #e7f6ec; }
-    .contact { display: flex; align-items: center; gap: 12px; border: 2px solid #e4e7eb;
-               border-radius: 16px; padding: 14px; margin-bottom: 12px; }
-    .contact:last-child { margin-bottom: 0; }
-    .avatar-sm { width: 56px; height: 56px; border-radius: 50%; background: #1d3557;
-                 color: #fff; display: flex; align-items: center; justify-content: center;
-                 font-weight: 900; font-size: 1.4rem; flex-shrink: 0; }
-    .avatar-sm.pai { background: #2a9d8f; }
-    .contact-info { flex: 1; min-width: 0; }
-    .contact-role { font-weight: 900; font-size: 1.05rem; }
-    .contact-num { font-size: 0.92rem; color: #52606d; }
-    .contact-actions { display: flex; gap: 8px; margin-top: 10px; }
-    .btn-icon { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
-                padding: 13px 8px; border-radius: 10px; font-weight: 900; font-size: 0.95rem;
-                text-decoration: none; color: #fff; }
-    .btn-tel { background: #1d3557; } .btn-wa { background: #25d366; }
-    .alert { display: flex; align-items: flex-start; gap: 14px; border-radius: 16px;
-             padding: 16px; margin-bottom: 12px; }
-    .alert:last-child { margin-bottom: 0; }
-    .alert .big-icon { font-size: 2rem; line-height: 1; flex-shrink: 0; width: 56px; height: 56px;
-                       border-radius: 14px; display: flex; align-items: center; justify-content: center;
-                       background: #fff; }
-    .alert .body { flex: 1; }
-    .alert .title { font-weight: 900; font-size: 1.02rem; margin-bottom: 4px; }
-    .alert .text { font-size: 1rem; color: #323f4b; }
-    .alert-red { background: #fdecec; border: 2px solid #f5b5b5; } .alert-red .title { color: #b81d1d; }
-    .alert-orange { background: #fff4e5; border: 2px solid #f5d49a; } .alert-orange .title { color: #b36b00; }
-    .alert-purple { background: #f1ecfb; border: 2px solid #cdbdf0; } .alert-purple .title { color: #54378f; }
-    .alert-blue { background: #e9f2fb; border: 2px solid #b3d4f0; } .alert-blue .title { color: #14558f; }
-    .warn-text { margin-top: 12px; font-size: 0.92rem; font-weight: 800; color: #b36b00;
-                 display: flex; align-items: center; gap: 6px; }
-    .final { background: #1f2933; color: #fff; border-radius: 16px; padding: 18px 20px;
-             margin-top: 14px; text-align: center; font-size: 0.98rem; font-weight: 600; }
-    .final strong { color: #ffd166; }
-    .foot { text-align: center; font-size: 0.72rem; color: #9aa5b1; padding: 14px 10px 4px; }
-    .loading { text-align: center; padding: 60px 20px; color: #52606d; font-weight: 600; }
-    .error { background: #fdecec; color: #b81d1d; padding: 24px; border-radius: 16px;
-             text-align: center; font-weight: 700; }
-    @media (max-width: 420px) {
-      .tiles { gap: 8px; } .tile { padding: 12px 6px 10px; } .tile-icon { font-size: 1.4rem; }
-      .tile-value { font-size: 1rem; } .tile.plan .tile-value { font-size: 0.82rem; }
-      .hero h1 { font-size: 2rem; } .avatar { width: 92px; height: 92px; font-size: 2.3rem; }
-      .contact { flex-wrap: wrap; } .contact-actions { width: 100%; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zelo — Emergência</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: #e9edf2;
+            color: #1f2933;
+            line-height: 1.45;
+            padding: 12px;
+        }
+        .wrap { max-width: 560px; margin: 0 auto; }
+
+                /* NOVO BANNER DE DESAPARECIDO - PISCA PISCA */
+        .lost-banner {
+            background: #e63946;
+            color: #ffffff;
+            text-align: center;
+            padding: 16px;
+            font-weight: 900;
+            font-size: 1.1rem;
+            border-radius: 22px 22px 0 0;
+            animation: alertBlink 1s infinite;
+            position: relative;
+            z-index: 2;
+        }
+        @keyframes alertBlink {
+            0%, 49% { 
+                background-color: #e63946; 
+                color: #ffffff; 
+            }
+            50%, 100% { 
+                background-color: #ffffff; 
+                color: #e63946; 
+            }
+        }
+
+        .hero {
+            background: linear-gradient(160deg, #e63946 0%, #b81d1d 100%);
+            color: #fff;
+            border-radius: 22px 22px 0 0;
+            padding: 26px 20px 22px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .hero.hero-lost {
+            border-radius: 0 0 0 0; /* Remove o arredondamento de cima se estiver perdido */
+            padding-top: 20px;
+        }
+
+        .sos-pill {
+            display: inline-block;
+            background: #fff;
+            color: #d62828;
+            font-weight: 900;
+            letter-spacing: 3px;
+            font-size: 0.75rem;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+        .avatar {
+            width: 108px; height: 108px;
+            border-radius: 50%;
+            margin: 0 auto 14px;
+            background: #fff;
+            color: #d62828;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.8rem; font-weight: 900;
+            border: 4px solid rgba(255,255,255,0.5);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+            overflow: hidden;
+        }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .hero h1 {
+            font-size: 2.4rem; font-weight: 900;
+            letter-spacing: -0.6px; line-height: 1;
+        }
+        .hero .sub {
+            font-size: 1rem; font-weight: 600;
+            opacity: 0.95; margin-top: 10px;
+            max-width: 380px; margin-left: auto; margin-right: auto;
+        }
+
+        .tiles {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px; margin-top: 20px;
+        }
+        .tile {
+            background: rgba(255,255,255,0.95);
+            color: #1f2933;
+            border-radius: 14px;
+            padding: 14px 8px 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex; flex-direction: column; align-items: center; gap: 4px;
+        }
+        .tile-icon { font-size: 1.6rem; line-height: 1; margin-bottom: 2px; }
+        .tile-label {
+            font-size: 0.68rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 0.8px;
+            color: #7b8794;
+        }
+        .tile-value {
+            font-size: 1.15rem; font-weight: 900;
+            color: #1f2933; line-height: 1.1;
+        }
+        .tile.blood .tile-value { color: #b81d1d; }
+        .tile.plan .tile-value { font-size: 0.95rem; color: #14558f; }
+
+        .action-bar {
+            background: #1f2933; color: #fff;
+            padding: 15px 20px; text-align: center;
+            font-weight: 800; font-size: 1.02rem;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .action-bar .dot {
+            width: 10px; height: 10px; border-radius: 50%;
+            background: #ffd166; animation: pulse 1.4s infinite;
+        }
+        @keyframes pulse {
+            0%,100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.3); }
+        }
+
+        .card {
+            background: #fff; padding: 20px;
+            border-bottom: 1px solid #e4e7eb;
+        }
+        .card:last-of-type {
+            border-bottom: none;
+            border-radius: 0 0 22px 22px;
+        }
+        .card-head {
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 14px;
+        }
+        .card-head .icon {
+            width: 42px; height: 42px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.35rem; flex-shrink: 0;
+        }
+        .card-head h2 { font-size: 1.05rem; font-weight: 900; letter-spacing: 0.3px; }
+        .icon-red { background: #fdecec; }
+        .icon-orange { background: #fff4e5; }
+        .icon-purple { background: #f1ecfb; }
+        .icon-blue { background: #e9f2fb; }
+        .icon-green { background: #e7f6ec; }
+
+        .contact {
+            display: flex; align-items: center; gap: 12px;
+            border: 2px solid #e4e7eb;
+            border-radius: 16px; padding: 14px;
+            margin-bottom: 12px;
+        }
+        .contact:last-child { margin-bottom: 0; }
+        .avatar-sm {
+            width: 56px; height: 56px; border-radius: 50%;
+            background: #1d3557; color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 1.4rem; flex-shrink: 0;
+        }
+        .avatar-sm.pai { background: #2a9d8f; }
+        .contact-info { flex: 1; min-width: 0; }
+        .contact-role { font-weight: 900; font-size: 1.05rem; }
+        .contact-num { font-size: 0.92rem; color: #52606d; }
+        .contact-actions { display: flex; gap: 8px; margin-top: 10px; }
+        .btn-icon {
+            flex: 1;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            padding: 13px 8px; border-radius: 10px;
+            font-weight: 900; font-size: 0.95rem;
+            text-decoration: none; color: #fff;
+        }
+        .btn-tel { background: #1d3557; }
+        .btn-wa { background: #25d366; }
+
+        .alert {
+            display: flex; align-items: flex-start; gap: 14px;
+            border-radius: 16px; padding: 16px;
+            margin-bottom: 12px;
+        }
+        .alert:last-child { margin-bottom: 0; }
+        .alert .big-icon {
+            font-size: 2rem; line-height: 1;
+            flex-shrink: 0;
+            width: 56px; height: 56px;
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            background: #fff;
+        }
+        .alert .body { flex: 1; }
+        .alert .title { font-weight: 900; font-size: 1.02rem; margin-bottom: 4px; }
+        .alert .text { font-size: 1rem; color: #323f4b; }
+        .alert .text strong { color: #1f2933; }
+
+        .alert-red { background: #fdecec; border: 2px solid #f5b5b5; }
+        .alert-red .title { color: #b81d1d; }
+        .alert-orange { background: #fff4e5; border: 2px solid #f5d49a; }
+        .alert-orange .title { color: #b36b00; }
+        .alert-purple { background: #f1ecfb; border: 2px solid #cdbdf0; }
+        .alert-purple .title { color: #54378f; }
+        .alert-blue { background: #e9f2fb; border: 2px solid #b3d4f0; }
+        .alert-blue .title { color: #14558f; }
+
+        .warn-text {
+            margin-top: 12px; font-size: 0.92rem;
+            font-weight: 800; color: #b36b00;
+            display: flex; align-items: center; gap: 6px;
+        }
+
+        .final {
+            background: #1f2933; color: #fff;
+            border-radius: 16px; padding: 18px 20px;
+            margin-top: 14px; text-align: center;
+            font-size: 0.98rem; font-weight: 600;
+        }
+        .final strong { color: #ffd166; }
+        .foot {
+            text-align: center; font-size: 0.72rem;
+            color: #9aa5b1; padding: 14px 10px 4px;
+        }
+
+        .loading {
+            text-align: center; padding: 60px 20px;
+            color: #52606d; font-weight: 600;
+        }
+        .error {
+            background: #fdecec; color: #b81d1d;
+            padding: 24px; border-radius: 16px;
+            text-align: center; font-weight: 700;
+        }
+
+        @media (max-width: 420px) {
+            .tiles { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .tile { padding: 12px 6px 10px; }
+            .tile-icon { font-size: 1.4rem; }
+            .tile-value { font-size: 1rem; }
+            .tile.plan .tile-value { font-size: 0.82rem; }
+            .hero h1 { font-size: 2rem; }
+            .avatar { width: 92px; height: 92px; font-size: 2.3rem; }
+            .contact { flex-wrap: wrap; }
+            .contact-actions { width: 100%; }
+        }
+        @media (max-width: 340px) {
+            .tiles { grid-template-columns: 1fr 1fr; }
+            .tile.plan { grid-column: span 2; }
+        }
+    </style>
 </head>
 <body>
-  <div class="wrap" id="app"><div class="loading">Carregando informações...</div></div>
+    <div class="wrap" id="app">
+        <div class="loading">Carregando informações...</div>
+    </div>
 
-  <script type="module">
-    import { loadProfile } from './supabase.js';
+    <script type="module">
+        import { loadProfile } from './supabase.js';
 
-    const app = document.getElementById('app');
-    const id = new URLSearchParams(location.search).get('id');
+        const app = document.getElementById('app');
+        const id = new URLSearchParams(location.search).get('id');
 
-    function calcularIdade(dataNascimento) {
-        if (!dataNascimento) return '';
-        const hoje = new Date();
-        const nasc = new Date(dataNascimento + 'T00:00:00');
-        let idade = hoje.getFullYear() - nasc.getFullYear();
-        const m = hoje.getMonth() - nasc.getMonth();
-        if (m < 0 || (m === 0 && hoje.getDate() < nasc.getDate())) idade--;
-        return idade > 0 ? idade + ' anos' : 'Menos de 1 ano';
-    }
+        if (!id) {
+            app.innerHTML = '<div class="error">URL inválida: falta o parâmetro <code>id</code>.</div>';
+        } else {
+            try {
+                const profile = await loadProfile(id);
+                render(profile.data, profile.is_lost);
+            } catch (e) {
+                app.innerHTML = '<div class="error">Perfil não encontrado.<br><small>' + escape(e.message) + '</small></div>';
+            }
+        }
 
-    function escape(s) {
-      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    }
-    function digits(s) { return String(s || '').replace(/\D/g, ''); }
-    function telLink(p) { const d = digits(p); return 'tel:+' + (d.startsWith('55') && d.length >= 12 ? d : '55' + d); }
-    function waLink(p, name) {
-      const d = digits(p);
-      const full = d.startsWith('55') && d.length >= 12 ? d : '55' + d;
-      return 'https://wa.me/' + full + '?text=' + encodeURIComponent('Olá, encontrei a mochila do ' + name);
-    }
+        function escape(s) {
+            return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
 
-    if (!id) {
-      app.innerHTML = '<div class="error">URL inválida: falta o parâmetro <code>id</code>.</div>';
-    } else {
-      try {
-        const profile = await loadProfile(id);
-        render(profile.data);
-      } catch (e) {
-        app.innerHTML = '<div class="error">Perfil não encontrado.<br><small>' + escape(e.message) + '</small></div>';
-      }
-    }
+        function digits(s) { return String(s || '').replace(/\D/g, ''); }
+        function telLink(p) {
+            const d = digits(p);
+            return 'tel:+' + (d.startsWith('55') && d.length >= 12 ? d : '55' + d);
+        }
+        function waLink(p, name) {
+            const d = digits(p);
+            const full = d.startsWith('55') && d.length >= 12 ? d : '55' + d;
+            return 'https://wa.me/' + full + '?text=' + encodeURIComponent('Olá, encontrei a mochila do ' + name);
+        }
 
-    function render(cfg) {
-      const child = cfg.child || {};
-      const name = child.name || 'Criança';
-      const initial = child.initial || name.charAt(0).toUpperCase();
+        function calcularIdade(dataNascimento) {
+            if (!dataNascimento) return '';
+            const hoje = new Date();
+            const nasc = new Date(dataNascimento + 'T00:00:00');
+            let idade = hoje.getFullYear() - nasc.getFullYear();
+            const m = hoje.getMonth() - nasc.getMonth();
+            if (m < 0 || (m === 0 && hoje.getDate() < nasc.getDate())) idade--;
+            return idade > 0 ? idade + ' anos' : 'Menos de 1 ano';
+        }
 
-      const avatarHTML = child.photo
-        ? '<div class="avatar"><img src="' + child.photo + '" alt="' + escape(name) + '"></div>'
-        : '<div class="avatar">' + escape(initial) + '</div>';
+        function render(cfg, isLost) {
+            const child = cfg.child || {};
+            const name = child.name || 'Criança';
+            const initial = child.initial || name.charAt(0).toUpperCase();
 
-      let tiles = '';
-    //   if (child.showAge !== false && child.age)
-    //     tiles += '<div class="tile age"><div class="tile-icon">👦</div><div class="tile-label">Idade</div><div class="tile-value">' + escape(child.age) + '</div></div>';
-      
-      const idadeExibicao = child.birthDate ? calcularIdade(child.birthDate) : child.age;
-      
-      if (child.showAge !== false && idadeExibicao) {
-        tiles += '<div class="tile age"><div class="tile-icon">👦</div><div class="tile-label">Idade</div><div class="tile-value">' + escape(idadeExibicao) + '</div></div>';
-      }
-      if (child.showBloodType !== false && child.bloodType)
-        tiles += '<div class="tile blood"><div class="tile-icon">🩸</div><div class="tile-label">Sangue</div><div class="tile-value">' + escape(child.bloodType) + '</div></div>';
-      if (child.showPlanTile !== false && child.planName)
-        tiles += '<div class="tile plan"><div class="tile-icon">💳</div><div class="tile-label">Plano</div><div class="tile-value">' + escape(child.planName) + '</div></div>';
+            let avatarHTML = '';
+            if (child.showAvatar !== false) {
+                avatarHTML = child.photo
+                    ? '<div class="avatar"><img src="' + child.photo + '" alt="' + escape(name) + '"></div>'
+                    : '<div class="avatar">' + escape(initial) + '</div>';
+            }
 
-      const contacts = (cfg.contacts || []).filter(c => c.show !== false && (c.phone || c.name || c.role));
-      let contactsHTML = '';
-      if (contacts.length) {
-        const cards = contacts.map(c => {
-          const role = c.role || 'Contato';
-          const label = c.name ? role + ' — ' + c.name : role;
-          const ini = (c.name || c.role || '?').charAt(0).toUpperCase();
-          const colorClass = c.color === 'verde' ? 'pai' : '';
-          const telBtn = c.phone ? '<a href="' + telLink(c.phone) + '" class="btn-icon btn-tel">📞 Ligar</a>' : '';
-          const waBtn = (c.phone && c.whatsapp !== false) ? '<a href="' + waLink(c.phone, name) + '" class="btn-icon btn-wa">💬 WhatsApp</a>' : '';
-          const actions = (telBtn || waBtn) ? '<div class="contact-actions">' + telBtn + waBtn + '</div>' : '';
-          const num = c.phone ? '<div class="contact-num">' + escape(c.phone) + '</div>' : '';
-          return '<div class="contact"><div class="avatar-sm ' + colorClass + '">' + escape(ini) + '</div><div class="contact-info"><div class="contact-role">' + escape(label) + '</div>' + num + actions + '</div></div>';
-        }).join('');
-        contactsHTML = '<section class="card"><div class="card-head"><div class="icon icon-green">📞</div><h2>Contato dos pais</h2></div>' + cards + '</section>';
-      }
+            let tiles = '';
+            const idadeExibicao = child.birthDate ? calcularIdade(child.birthDate) : child.age;
+            
+            if (child.showAge !== false && idadeExibicao)
+                tiles += '<div class="tile age"><div class="tile-icon">👦</div><div class="tile-label">Idade</div><div class="tile-value">' + escape(idadeExibicao) + '</div></div>';
+            
+            if (child.showBloodType !== false && child.bloodType)
+                tiles += '<div class="tile blood"><div class="tile-icon">🩸</div><div class="tile-label">Sangue</div><div class="tile-value">' + escape(child.bloodType) + '</div></div>';
+            
+            if (child.showPlanTile !== false && child.planName)
+                tiles += '<div class="tile plan"><div class="tile-icon">💳</div><div class="tile-label">Plano</div><div class="tile-value">' + escape(child.planName) + '</div></div>';
 
-      const actionBar = contacts.length
-        ? '<div class="action-bar"><span class="dot"></span>Precisa de ajuda? Ligue para os pais abaixo</div>'
-        : '';
+            const contacts = (cfg.contacts || []).filter(c => c.show !== false && (c.phone || c.name || c.role));
+            let contactsHTML = '';
+            if (contacts.length) {
+                const cards = contacts.map(c => {
+                    const role = c.role || 'Contato';
+                    const label = c.name ? role + ' — ' + c.name : role;
+                    const ini = (c.name || c.role || '?').charAt(0).toUpperCase();
+                    const colorClass = c.color === 'verde' ? 'pai' : '';
+                    const telBtn = c.phone ? '<a href="' + telLink(c.phone) + '" class="btn-icon btn-tel">📞 Ligar</a>' : '';
+                    const waBtn = (c.phone && c.whatsapp !== false) ? '<a href="' + waLink(c.phone, name) + '" class="btn-icon btn-wa">💬 WhatsApp</a>' : '';
+                    const actions = (telBtn || waBtn) ? '<div class="contact-actions">' + telBtn + waBtn + '</div>' : '';
+                    const num = c.phone ? '<div class="contact-num">' + escape(c.phone) + '</div>' : '';
+                    return '<div class="contact"><div class="avatar-sm ' + colorClass + '">' + escape(ini) + '</div><div class="contact-info"><div class="contact-role">' + escape(label) + '</div>' + num + actions + '</div></div>';
+                }).join('');
+                contactsHTML = '<section class="card"><div class="card-head"><div class="icon icon-green">📞</div><h2>Contato dos pais</h2></div>' + cards + '</section>';
+            }
 
-      const allergiesItems = (cfg.allergies && cfg.allergies.show !== false) ? (cfg.allergies.items || []) : [];
-      let allergiesHTML = '';
-      if (allergiesItems.length) {
-        const items = allergiesItems.map(a =>
-          '<div class="alert alert-red"><div class="big-icon">' + escape(a.icon || '⚠️') + '</div><div class="body"><div class="title">' + escape(a.title || 'Alergia') + '</div><div class="text">' + escape(a.text || '') + '</div></div></div>'
-        ).join('');
-        allergiesHTML = '<section class="card"><div class="card-head"><div class="icon icon-red">🚨</div><h2>Risco de vida</h2></div>' + items + '</section>';
-      }
+            const actionBar = contacts.length
+                ? '<div class="action-bar"><span class="dot"></span>Precisa de ajuda? Ligue para os pais abaixo</div>'
+                : '';
 
-      const medsItems = (cfg.medications && cfg.medications.show !== false) ? (cfg.medications.items || []) : [];
-      let medsHTML = '';
-      if (medsItems.length) {
-        const items = medsItems.map(m =>
-          '<div class="alert alert-orange"><div class="big-icon">' + escape(m.icon || '💊') + '</div><div class="body"><div class="title">' + escape(m.title || '') + '</div><div class="text">' + escape(m.text || '') + '</div></div></div>'
-        ).join('');
-        const warn = cfg.medications.warning ? '<div class="warn-text">⚠️ ' + escape(cfg.medications.warning) + '</div>' : '';
-        medsHTML = '<section class="card"><div class="card-head"><div class="icon icon-orange">💊</div><h2>Medicamentos de uso contínuo</h2></div>' + items + warn + '</section>';
-      }
+            const allergiesItems = (cfg.allergies && cfg.allergies.show !== false) ? (cfg.allergies.items || []) : [];
+            let allergiesHTML = '';
+            if (allergiesItems.length) {
+                const items = allergiesItems.map(a =>
+                    '<div class="alert alert-red"><div class="big-icon">' + escape(a.icon || '⚠️') + '</div><div class="body"><div class="title">' + escape(a.title || 'Alergia') + '</div><div class="text">' + escape(a.text || '') + '</div></div></div>'
+                ).join('');
+                allergiesHTML = '<section class="card"><div class="card-head"><div class="icon icon-red">🚨</div><h2>Risco de vida</h2></div>' + items + '</section>';
+            }
 
-      const conditionHTML = (cfg.condition && cfg.condition.show !== false && cfg.condition.title)
-        ? '<section class="card"><div class="card-head"><div class="icon icon-purple">🩺</div><h2>Condição de saúde</h2></div><div class="alert alert-purple"><div class="big-icon">🫁</div><div class="body"><div class="title">' + escape(cfg.condition.title) + '</div><div class="text">' + escape(cfg.condition.text || '') + '</div></div></div></section>'
-        : '';
+            const medsItems = (cfg.medications && cfg.medications.show !== false) ? (cfg.medications.items || []) : [];
+            let medsHTML = '';
+            if (medsItems.length) {
+                const items = medsItems.map(m =>
+                    '<div class="alert alert-orange"><div class="big-icon">' + escape(m.icon || '💊') + '</div><div class="body"><div class="title">' + escape(m.title || '') + '</div><div class="text">' + escape(m.text || '') + '</div></div></div>'
+                ).join('');
+                const warn = cfg.medications.warning ? '<div class="warn-text">⚠️ ' + escape(cfg.medications.warning) + '</div>' : '';
+                medsHTML = '<section class="card"><div class="card-head"><div class="icon icon-orange">💊</div><h2>Medicamentos de uso contínuo</h2></div>' + items + warn + '</section>';
+            }
 
-      const commHTML = (cfg.communication && cfg.communication.show !== false && cfg.communication.title)
-        ? '<section class="card"><div class="card-head"><div class="icon icon-blue">🗣️</div><h2>Como ajudar a criança</h2></div><div class="alert alert-blue"><div class="big-icon">🙂</div><div class="body"><div class="title">' + escape(cfg.communication.title) + '</div><div class="text">' + escape(cfg.communication.text || '') + '</div></div></div></section>'
-        : '';
+            const conditionHTML = (cfg.condition && cfg.condition.show !== false && cfg.condition.title)
+                ? '<section class="card"><div class="card-head"><div class="icon icon-purple">🩺</div><h2>Condição de saúde</h2></div><div class="alert alert-purple"><div class="big-icon">🫁</div><div class="body"><div class="title">' + escape(cfg.condition.title) + '</div><div class="text">' + escape(cfg.condition.text || '') + '</div></div></div></section>'
+                : '';
 
-      const planHTML = (cfg.healthPlan && cfg.healthPlan.show !== false && cfg.healthPlan.name)
-        ? '<section class="card"><div class="card-head"><div class="icon icon-blue">💳</div><h2>Plano de saúde</h2></div><div class="alert alert-blue"><div class="big-icon">🏥</div><div class="body"><div class="title">' + escape(cfg.healthPlan.name) + '</div><div class="text">' + escape(cfg.healthPlan.text || '') + '</div></div></div></section>'
-        : '';
+            const commHTML = (cfg.communication && cfg.communication.show !== false && cfg.communication.title)
+                ? '<section class="card"><div class="card-head"><div class="icon icon-blue">🗣️</div><h2>Como ajudar a criança</h2></div><div class="alert alert-blue"><div class="big-icon">🙂</div><div class="body"><div class="title">' + escape(cfg.communication.title) + '</div><div class="text">' + escape(cfg.communication.text || '') + '</div></div></div></section>'
+                : '';
 
-      const finalHTML = (cfg.finalMessage && cfg.finalMessage.text)
-        ? '<div class="final">' + cfg.finalMessage.text + '</div>'
-        : '<div class="final">Se a criança estiver sozinha, <strong>fique com ela</strong> e ligue para um dos contatos. Em emergência médica, acione o serviço local.</div>';
+            const planHTML = (cfg.healthPlan && cfg.healthPlan.show !== false && cfg.healthPlan.name)
+                ? '<section class="card"><div class="card-head"><div class="icon icon-blue">💳</div><h2>Plano de saúde</h2></div><div class="alert alert-blue"><div class="big-icon">🏥</div><div class="body"><div class="title">' + escape(cfg.healthPlan.name) + '</div><div class="text">' + escape(cfg.healthPlan.text || '') + '</div></div></div></section>'
+                : '';
 
-      const call = child.callMessage || 'Se esta mochila foi encontrada, ligue para os pais agora.';
+            const finalHTML = (cfg.finalMessage && cfg.finalMessage.text)
+                ? '<div class="final">' + cfg.finalMessage.text + '</div>'
+                : '<div class="final">Se a criança estiver sozinha, <strong>fique com ela</strong> e ligue para um dos contatos. Em emergência médica, acione o serviço local.</div>';
 
-      app.innerHTML = `
-        <section class="hero">
-          <div class="sos-pill">SOS</div>
-          ${avatarHTML}
-          <h1>${escape(name)}</h1>
-          <p class="sub">${escape(call)}</p>
-          ${tiles ? '<div class="tiles">' + tiles + '</div>' : ''}
-        </section>
-        ${actionBar}
-        ${contactsHTML}
-        ${allergiesHTML}
-        ${medsHTML}
-        ${conditionHTML}
-        ${commHTML}
-        ${planHTML}
-        ${finalHTML}
-        <div class="foot">Página gerada pelo Zelo • Tag NFC</div>
-      `;
-    }
-  </script>
+            const call = child.callMessage || 'Se esta mochila foi encontrada, ligue para os pais agora.';
+
+            const lostBanner = isLost ? '<div class="lost-banner">🚨 ESTA CRIANÇA ESTÁ DESAPARECIDA.<br>Ligue para os pais imediatamente.</div>' : '';
+            const heroLostClass = isLost ? 'hero hero-lost' : 'hero';
+
+            app.innerHTML = lostBanner + `
+                <section class="${heroLostClass}">
+                    <div class="sos-pill">SOS</div>
+                    ${avatarHTML}
+                    <h1>${escape(name)}</h1>
+                    <p class="sub">${escape(call)}</p>
+                    ${tiles ? '<div class="tiles">' + tiles + '</div>' : ''}
+                </section>
+                ${actionBar}
+                ${contactsHTML}
+                ${allergiesHTML}
+                ${medsHTML}
+                ${conditionHTML}
+                ${commHTML}
+                ${planHTML}
+                ${finalHTML}
+                <div class="foot">Página gerada pelo Zelo • Tag NFC</div>
+            `;
+        }
+    </script>
 </body>
 </html>

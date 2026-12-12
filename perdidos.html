@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zelo — Mural da Comunidade</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #09090b; color: #f4f4f5; padding: 20px; line-height: 1.5; }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #27272a; }
+    header h1 { font-size: 1.5rem; font-weight: 900; color: #e63946; }
+    header a { color: #a1a1aa; text-decoration: none; font-size: 0.9rem; }
+    .tabs { display: flex; gap: 12px; margin-bottom: 24px; }
+    .tab-btn { background: transparent; border: 2px solid #27272a; color: #a1a1aa; padding: 12px 24px; border-radius: 100px; font-weight: 800; font-size: 1rem; cursor: pointer; transition: all 0.2s ease; }
+    .tab-btn:hover { background: #18181b; color: #fff; }
+    .tab-btn.active-lost { background: rgba(230, 57, 70, 0.1); border-color: #e63946; color: #ff8a93; }
+    .tab-btn.active-safe { background: rgba(37, 211, 102, 0.1); border-color: #25d366; color: #25d366; }
+    .intro { background: #18181b; border-left: 4px solid #e63946; padding: 16px; border-radius: 8px; margin-bottom: 24px; }
+    .intro p { color: #a1a1aa; font-size: 0.95rem; }
+    .intro-safe { border-left-color: #25d366; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .card { background: #18181b; border: 1px solid #27272a; border-radius: 16px; overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+    .card-top { background: linear-gradient(135deg, #e63946, #b81d1d); padding: 20px; text-align: center; }
+    .card-top-safe { background: linear-gradient(135deg, #25d366, #1da851); }
+    .avatar { width: 80px; height: 80px; background: #fff; color: #b81d1d; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 900; margin: 0 auto; }
+    .card-top-safe .avatar { color: #1da851; }
+    .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .name { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
+    .time { font-size: 0.8rem; color: #e63946; font-weight: 700; margin-bottom: 12px; }
+    .time-safe { color: #25d366; }
+    .location { font-size: 0.9rem; color: #a1a1aa; margin-bottom: 16px; flex: 1; }
+    .location strong { color: #e4e4e7; }
+    .btn-view { display: block; text-align: center; background: #27272a; color: #fff; padding: 12px; border-radius: 8px; font-weight: 700; }
+    .empty { text-align: center; padding: 60px 20px; color: #a1a1aa; grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🛡️ Mural da Comunidade</h1>
+      <a href="index.html">← Voltar ao site</a>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active-lost" id="tab-lost" onclick="mudarAba('lost')">🚨 Desaparecidas</button>
+      <button class="tab-btn" id="tab-safe" onclick="mudarAba('safe')">✅ Encontradas</button>
+    </div>
+
+    <div id="intro-box" class="intro">
+      <p><strong>Ajuda comunitária.</strong> Veja as crianças reportadas como perdidas.</p>
+    </div>
+
+    <div id="list" class="grid"></div>
+  </div>
+
+  <script type="module">
+    import { listLostChildren, listFoundChildren } from './supabase.js';
+    const list = document.getElementById('list');
+    let currentTab = 'lost';
+
+    window.mudarAba = function(tab) {
+      currentTab = tab;
+      document.getElementById('tab-lost').className = tab === 'lost' ? 'tab-btn active-lost' : 'tab-btn';
+      document.getElementById('tab-safe').className = tab === 'safe' ? 'tab-btn active-safe' : 'tab-btn';
+      document.getElementById('intro-box').className = tab === 'lost' ? 'intro' : 'intro intro-safe';
+      loadData();
+    }
+
+    async function loadData() {
+      list.innerHTML = '<div class="empty">Buscando dados...</div>';
+      try {
+        let reports = currentTab === 'lost' ? await listLostChildren() : await listFoundChildren();
+        console.log("Dados do mural:", reports); // <-- Verifique no console (F12) o que está chegando
+
+        if (!reports || reports.length === 0) {
+          list.innerHTML = '<div class="empty"><h2>Nenhum registro encontrado.</h2></div>';
+          return;
+        }
+
+        list.innerHTML = reports.map(function(r) {
+          // O Supabase retorna a tabela relacionada no campo 'profile'
+          const profile = r.profile; 
+          if (!profile) return ''; 
+
+          const name = profile.child_name || 'Criança';
+          const initial = name.charAt(0).toUpperCase();
+          const loc = r.last_seen_location || 'Local não informado';
+          
+          if (currentTab === 'lost') {
+            return '<a href="alerta.html?id=' + profile.id + '" class="card">' +
+                '<div class="card-top"><div class="avatar">' + initial + '</div></div>' +
+                '<div class="card-body">' +
+                  '<div class="name">' + name + '</div>' +
+                  '<div class="time">🔴 Perdida</div>' +
+                  '<div class="location">Visto por último: <br><strong>' + loc + '</strong></div>' +
+                  '<div class="btn-view">Ver Detalhes</div>' +
+                '</div>' +
+              '</a>';
+          } else {
+            return '<div class="card">' +
+                '<div class="card-top card-top-safe"><div class="avatar">' + initial + '</div></div>' +
+                '<div class="card-body">' +
+                  '<div class="name">' + name + '</div>' +
+                  '<div class="time time-safe">✅ Encontrada</div>' +
+                  '<div class="location">Estava em: <strong>' + loc + '</strong></div>' +
+                  '<div class="btn-view">Em segurança</div>' +
+                '</div>' +
+              '</div>';
+          }
+        }).join('');
+      } catch (e) {
+        list.innerHTML = '<div class="empty" style="color: #e63946;">Erro: ' + e.message + '</div>';
+      }
+    }
+    loadData();
+  </script>
+</body>
+</html>

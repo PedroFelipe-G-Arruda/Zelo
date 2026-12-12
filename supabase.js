@@ -28,7 +28,7 @@ export async function loadProfile(id) {
 export async function listProfiles() {
   const { data, error } = await supabase
     .from('profiles')
-    .select('id, child_name, created_at')
+    .select('id, child_name, is_lost, created_at')
     .order('created_at', { ascending: false });
   if (error) throw error;
   return data;
@@ -56,16 +56,13 @@ export async function updateProfile(id, config) {
   return data;
 }
 
-// Marcar a criança como perdida (cria um alerta e muda o status)
 export async function markAsLost(profileId, location) {
-  // 1. Muda o status no perfil
   const { error: err1 } = await supabase
     .from('profiles')
     .update({ is_lost: true })
     .eq('id', profileId);
   if (err1) throw err1;
 
-  // 2. Cria o alerta (dura 48 horas)
   const expiresAt = new Date();
   expiresAt.setHours(expiresAt.getHours() + 48);
 
@@ -79,36 +76,57 @@ export async function markAsLost(profileId, location) {
   if (err2) throw err2;
 }
 
-// Marcar a criança como encontrada
 export async function markAsFound(profileId) {
-  // 1. Muda o status no perfil
   const { error: err1 } = await supabase
     .from('profiles')
     .update({ is_lost: false })
     .eq('id', profileId);
   if (err1) throw err1;
 
-  // 2. Encerra o alerta ativo (marca a data de resolução)
   const { error: err2 } = await supabase
     .from('lost_reports')
     .update({ resolved_at: new Date().toISOString() })
     .eq('profile_id', profileId)
-    .is('resolved_at', null); // Pega apenas o alerta que ainda não foi resolvido
+    .is('resolved_at', null);
   if (err2) throw err2;
 }
 
-// Listar todas as crianças perdidas (para a página pública)
 export async function listLostChildren() {
   const { data, error } = await supabase
     .from('lost_reports')
-    .select(`
-      id, last_seen_location, created_at, expires_at,
-      profile:profiles (id, child_name, data)
-    `)
+    .select('*, profile:profiles(id, child_name, data)')
     .is('resolved_at', null)
-    .gt('expires_at', new Date().toISOString())
     .order('created_at', { ascending: false });
   
   if (error) throw error;
+  
+  // Filtra no JS para evitar problemas de fuso horário com o banco
+  const agora = new Date();
+  return data.filter(r => new Date(r.expires_at) > agora);
+}
+
+export async function listFoundChildren() {
+  const { data, error } = await supabase
+    .from('lost_reports')
+    .select('*, profile:profiles(id, child_name, data)')
+    .not('resolved_at', 'is', null)
+    .order('resolved_at', { ascending: false })
+    .limit(10);
+  
+  if (error) throw error;
+  return data;
+}
+
+export async function getLostReport(profileId) {
+  const { data, error } = await supabase
+    .from('lost_reports')
+    .select('*')
+    .eq('profile_id', profileId)
+    .is('resolved_at', null)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .single();
+  
+  if (error && error.code !== 'PGRST116') throw error;
   return data;
 }
