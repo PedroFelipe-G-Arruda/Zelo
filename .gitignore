@@ -1,0 +1,7 @@
+.env
+.env.local
+node_modules/
+docs/
+.DS_Store
+*.log
+*.bak

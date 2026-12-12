@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zelo — Configurador</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+           background: #e9edf2; color: #1f2933; padding: 16px; line-height: 1.45; }
+    .wrap { max-width: 640px; margin: 0 auto; }
+    header { background: linear-gradient(160deg, #e63946, #b81d1d); color: #fff;
+             border-radius: 20px 20px 0 0; padding: 22px; margin-bottom: 0; }
+    header h1 { font-size: 1.4rem; font-weight: 900; }
+    header p { font-size: 0.9rem; opacity: 0.95; margin-top: 4px; }
+    header a { color: #fff; font-size: 0.85rem; font-weight: 700;
+               text-decoration: none; display: inline-block; margin-top: 10px; opacity: 0.9; }
+    header a:hover { opacity: 1; text-decoration: underline; }
+    form { background: #fff; border-radius: 0 0 20px 20px; padding: 20px; }
+    details { border: 1.5px solid #e4e7eb; border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+    details > summary { padding: 14px 16px; cursor: pointer; font-weight: 800; list-style: none;
+                        display: flex; align-items: center; gap: 10px; user-select: none; background: #fafbfc; }
+    details > summary::-webkit-details-marker { display: none; }
+    details > summary::after { content: '▸'; margin-left: auto; transition: transform .15s; }
+    details[open] > summary::after { transform: rotate(90deg); }
+    details > .body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    label { font-size: 0.8rem; font-weight: 700; color: #52606d; display: block; margin-bottom: 4px; }
+    
+    input[type=text], input[type=tel], input[type=date], select, textarea {
+      width: 100%; padding: 10px 12px; border: 1.5px solid #d9dee5; border-radius: 8px;
+      font-size: 0.95rem; font-family: inherit; background: #fafbfc; color: #1f2933;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #1d3557; background: #fff; }
+    textarea { resize: vertical; min-height: 60px; }
+    
+    .row { display: flex; flex-direction: column; }
+    .row.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .toggle { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+    .toggle input { display: none; }
+    .switch { width: 42px; height: 24px; background: #cbd2d9; border-radius: 999px;
+              position: relative; flex-shrink: 0; transition: background .2s; }
+    .switch::after { content: ''; width: 18px; height: 18px; background: #fff; border-radius: 50%;
+                     position: absolute; top: 3px; left: 3px; transition: transform .2s; }
+    .toggle input:checked + .switch { background: #25d366; }
+    .toggle input:checked + .switch::after { transform: translateX(18px); }
+    .toggle .label { font-weight: 600; font-size: 0.9rem; }
+    .list-item { border: 1.5px solid #e4e7eb; border-radius: 10px; padding: 12px;
+                 margin-bottom: 8px; background: #fafbfc; }
+    .list-item .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .list-item .title { font-size: 0.75rem; font-weight: 800; color: #7b8794;
+                        text-transform: uppercase; letter-spacing: 0.5px; }
+    .btn-remove { background: none; border: none; color: #e63946; cursor: pointer;
+                  font-size: 0.85rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; }
+    .btn-remove:hover { background: #fdecec; }
+    .btn-add { background: none; border: 2px dashed #d9dee5; color: #1d3557;
+               font-weight: 700; padding: 10px; border-radius: 10px; cursor: pointer;
+               font-size: 0.88rem; width: 100%; }
+    .btn-add:hover { border-color: #1d3557; background: #f5f8fc; }
+    .save-bar { position: sticky; bottom: 0; background: #fff; padding: 16px 20px;
+                margin: 16px -20px -20px; border-top: 1.5px solid #e4e7eb;
+                border-radius: 0 0 20px 20px; }
+    .btn-save { width: 100%; padding: 14px; background: #1d3557; color: #fff; border: none;
+                border-radius: 12px; font-weight: 900; font-size: 1rem; cursor: pointer; }
+    .btn-save:disabled { opacity: 0.5; cursor: wait; }
+    #result { margin-top: 12px; padding: 14px; border-radius: 12px; font-size: 0.9rem; word-break: break-all; }
+    .result-ok { background: #e7f6ec; color: #1b5e20; }
+    .result-err { background: #fdecec; color: #b81d1d; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1 id="pageTitle">⚙️ Criar perfil</h1>
+      <p>Preencha os dados. Só o que você ativar vai aparecer na página da tag.</p>
+      <a href="index.html">← Voltar ao painel</a>
+    </header>
+
+    <form id="form">
+      <details open>
+        <summary>👦 Identificação</summary>
+        <div class="body">
+          <div class="row two">
+            <div>
+              <label>Nome Completo</label>
+              <input type="text" id="name" placeholder="Ex: Mariana Veiga de Arruda" oninput="gerarIniciais()">
+            </div>
+            <div>
+              <label>Inicial (Avatar)</label>
+              <input type="text" id="initial" maxlength="2" placeholder="MA">
+            </div>
+          </div>
+          <div class="row two">
+            <div>
+              <label>Data de Nascimento</label>
+              <input type="date" id="birthDate">
+            </div>
+            <div>
+              <label>Tipo sanguíneo</label>
+              <select id="blood">
+                <option value="">Selecione...</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="Não sabe">Não sabe</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <label>Plano de saúde (nome curto, aparece no topo)</label>
+            <select id="planName">
+              <option value="">Nenhum / Não informar</option>
+              <option value="Unimed">Unimed</option>
+              <option value="Bradesco">Bradesco Saúde</option>
+              <option value="SulAmérica">SulAmérica</option>
+              <option value="Amil">Amil</option>
+              <option value="Hapvida">Hapvida</option>
+              <option value="NotreDame">NotreDame</option>
+              <option value="Porto Seguro">Porto Seguro</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+          <div class="row">
+            <label>Mensagem principal</label>
+            <textarea id="callMessage" rows="2">Se esta mochila foi encontrada, ligue para os pais agora.</textarea>
+          </div>
+          <div style="display:flex; gap:16px; flex-wrap:wrap; padding-top:6px;">
+            <label class="toggle"><input type="checkbox" id="showAge" checked><span class="switch"></span><span class="label">Mostrar idade</span></label>
+            <label class="toggle"><input type="checkbox" id="showBlood" checked><span class="switch"></span><span class="label">Mostrar sangue</span></label>
+            <label class="toggle"><input type="checkbox" id="showPlan" checked><span class="switch"></span><span class="label">Mostrar plano</span></label>
+          </div>
+        </div>
+      </details>
+
+      <details open>
+        <summary>📞 Contatos</summary>
+        <div class="body">
+          <div id="contacts-list"></div>
+          <button type="button" class="btn-add" onclick="addContact()">+ Adicionar contato</button>
+        </div>
+      </details>
+
+      <details open>
+        <summary>🚨 Alergias</summary>
+        <div class="body">
+          <label class="toggle"><input type="checkbox" id="allergiesShow" checked><span class="switch"></span><span class="label">Mostrar no site</span></label>
+          <div id="allergies-list"></div>
+          <button type="button" class="btn-add" onclick="addAllergy()">+ Adicionar alergia</button>
+        </div>
+      </details>
+
+      <details>
+        <summary>💊 Medicamentos</summary>
+        <div class="body">
+          <label class="toggle"><input type="checkbox" id="medsShow" checked><span class="switch"></span><span class="label">Mostrar no site</span></label>
+          <div id="meds-list"></div>
+          <button type="button" class="btn-add" onclick="addMed()">+ Adicionar medicamento</button>
+          <div class="row"><label>Aviso (aparece em amarelo)</label>
+            <input type="text" id="medsWarning" value="Não administrar sem orientação dos pais ou médica.">
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>🩺 Condição de saúde</summary>
+        <div class="body">
+          <label class="toggle"><input type="checkbox" id="condShow" checked><span class="switch"></span><span class="label">Mostrar no site</span></label>
+          <div class="row"><label>Título</label><input type="text" id="condTitle" placeholder="Asma leve"></div>
+          <div class="row"><label>Texto</label><textarea id="condText" rows="2" placeholder="Uso de bombinha conforme necessidade."></textarea></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>🗣️ Como ajudar</summary>
+        <div class="body">
+          <label class="toggle"><input type="checkbox" id="commShow" checked><span class="switch"></span><span class="label">Mostrar no site</span></label>
+          <div class="row"><label>Título</label><input type="text" id="commTitle" placeholder="Fala normalmente"></div>
+          <div class="row"><label>Texto</label><textarea id="commText" rows="2" placeholder="Pode ficar tímido — fale com calma."></textarea></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>💳 Plano (detalhe)</summary>
+        <div class="body">
+          <label class="toggle"><input type="checkbox" id="planShow" checked><span class="switch"></span><span class="label">Mostrar no site</span></label>
+          <div class="row"><label>Nome do plano</label><input type="text" id="planDetailName" placeholder="Unimed (fictício)"></div>
+          <div class="row"><label>Observação</label><textarea id="planText" rows="2" placeholder="Carteirinha na mochila — número com os pais."></textarea></div>
+        </div>
+      </details>
+
+      <div class="save-bar">
+        <button type="button" class="btn-save" id="saveBtn">💾 Salvar perfil</button>
+        <div id="result" class="hidden"></div>
+      </div>
+    </form>
+  </div>
+
+  <script type="module">
+    import { saveProfile, loadProfile, updateProfile } from './supabase.js';
+
+    let contactIdx = 0, allergyIdx = 0, medIdx = 0;
+    let editId = new URLSearchParams(location.search).get('id');
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    // Gera iniciais (ex: Beatriz de Oliveira Veiga -> BV)
+    window.gerarIniciais = function() {
+      const nome = document.getElementById('name').value.trim();
+      if (!nome) {
+        document.getElementById('initial').value = '';
+        return;
+      }
+      const partes = nome.split(/\s+/).filter(p => !['de','da','do','dos','das','e'].includes(p.toLowerCase()));
+      if (partes.length === 0) return;
+      
+      const primeiraLetra = partes[0][0].toUpperCase();
+      // Pega a segunda palavra (se existir e não for a única) ou a última
+      const segundaLetra = partes.length > 1 ? partes[partes.length - 1][0].toUpperCase() : '';
+      
+      document.getElementById('initial').value = primeiraLetra + segundaLetra;
+    };
+
+    
+
+    function calcularIdade(dataNascimento) {
+      if (!dataNascimento) return '';
+      const hoje = new Date();
+      const nasc = new Date(dataNascimento + 'T00:00:00');
+      let idade = hoje.getFullYear() - nasc.getFullYear();
+      const m = hoje.getMonth() - nasc.getMonth();
+      if (m < 0 || (m === 0 && hoje.getDate() < nasc.getDate())) {
+        idade--;
+      }
+      return idade > 0 ? idade + ' anos' : 'Menos de 1 ano';
+    }
+
+    window.addContact = function(data = {}) {
+      const i = contactIdx++;
+      const html = `
+        <div class="list-item">
+          <div class="head"><span class="title">Contato ${i+1}</span>
+            <button type="button" class="btn-remove" onclick="this.closest('.list-item').remove()">Remover</button></div>
+          <div class="row two">
+            <div><label>Papel</label><input type="text" class="c-role" value="${esc(data.role||'')}" placeholder="Mãe / Pai"></div>
+            <div><label>Nome</label><input type="text" class="c-name" value="${esc(data.name||'')}" placeholder="Maria"></div>
+          </div>
+          <div class="row" style="margin-top:8px;"><label>Telefone (com DDD)</label>
+            <input type="tel" class="c-phone" value="${esc(data.phone||'')}" placeholder="(11) 99999-1111"></div>
+          <div style="margin-top:8px;">
+            <label class="toggle"><input type="checkbox" class="c-wa" ${data.whatsapp !== false ? 'checked' : ''}><span class="switch"></span><span class="label">Mostrar WhatsApp</span></label>
+          </div>
+        </div>`;
+      document.getElementById('contacts-list').insertAdjacentHTML('beforeend', html);
+    };
+
+    window.addAllergy = function(data = {}) {
+      const i = allergyIdx++;
+      const html = `
+        <div class="list-item">
+          <div class="head"><span class="title">Alergia ${i+1}</span>
+            <button type="button" class="btn-remove" onclick="this.closest('.list-item').remove()">Remover</button></div>
+          <div class="row two">
+            <div><label>Ícone</label><input type="text" class="a-icon" maxlength="3" value="${esc(data.icon||'⚠️')}"></div>
+            <div><label>Título</label><input type="text" class="a-title" value="${esc(data.title||'')}" placeholder="Alergia grave"></div>
+          </div>
+          <div class="row" style="margin-top:8px;"><label>Texto</label>
+            <input type="text" class="a-text" value="${esc(data.text||'')}" placeholder="Amendoim e derivados"></div>
+        </div>`;
+      document.getElementById('allergies-list').insertAdjacentHTML('beforeend', html);
+    };
+
+    window.addMed = function(data = {}) {
+      const i = medIdx++;
+      const html = `
+        <div class="list-item">
+          <div class="head"><span class="title">Medicamento ${i+1}</span>
+            <button type="button" class="btn-remove" onclick="this.closest('.list-item').remove()">Remover</button></div>
+          <div class="row two">
+            <div><label>Ícone</label><input type="text" class="m-icon" maxlength="3" value="${esc(data.icon||'💊')}"></div>
+            <div><label>Nome</label><input type="text" class="m-title" value="${esc(data.title||'')}" placeholder="Salbutamol"></div>
+          </div>
+          <div class="row" style="margin-top:8px;"><label>Detalhe (dose / horário)</label>
+            <input type="text" class="m-text" value="${esc(data.text||'')}" placeholder="Conforme necessidade"></div>
+        </div>`;
+      document.getElementById('meds-list').insertAdjacentHTML('beforeend', html);
+    };
+
+    async function init() {
+      if (editId) {
+        document.getElementById('pageTitle').textContent = '✏️ Editar perfil';
+        document.getElementById('saveBtn').textContent = '💾 Atualizar perfil';
+        
+        try {
+          const profile = await loadProfile(editId);
+          const cfg = profile.data;
+
+          document.getElementById('name').value = cfg.child?.name || '';
+          document.getElementById('initial').value = cfg.child?.initial || '';
+          document.getElementById('birthDate').value = cfg.child?.birthDate || '';
+          
+          // Garante que o select de sangue pegue o valor certo (se existir)
+          const bloodSelect = document.getElementById('blood');
+          if (cfg.child?.bloodType) {
+            // Adiciona a opção se por algum motivo ela não existir no select
+            if (![...bloodSelect.options].some(o => o.value === cfg.child.bloodType)) {
+              bloodSelect.insertAdjacentHTML('beforeend', `<option value="${esc(cfg.child.bloodType)}">${esc(cfg.child.bloodType)}</option>`);
+            }
+            bloodSelect.value = cfg.child.bloodType;
+          }
+
+          // Garante que o select de plano pegue o valor certo
+          const planSelect = document.getElementById('planName');
+          if (cfg.child?.planName) {
+            if (![...planSelect.options].some(o => o.value === cfg.child.planName)) {
+              planSelect.insertAdjacentHTML('beforeend', `<option value="${esc(cfg.child.planName)}">${esc(cfg.child.planName)}</option>`);
+            }
+            planSelect.value = cfg.child.planName;
+          }
+
+          document.getElementById('callMessage').value = cfg.child?.callMessage || 'Se esta mochila foi encontrada, ligue para os pais agora.';
+          document.getElementById('showAge').checked = cfg.child?.showAge !== false;
+          document.getElementById('showBlood').checked = cfg.child?.showBloodType !== false;
+          document.getElementById('showPlan').checked = cfg.child?.showPlanTile !== false;
+
+          document.getElementById('allergiesShow').checked = cfg.allergies?.show !== false;
+          document.getElementById('medsShow').checked = cfg.medications?.show !== false;
+          document.getElementById('condShow').checked = cfg.condition?.show !== false;
+          document.getElementById('commShow').checked = cfg.communication?.show !== false;
+          document.getElementById('planShow').checked = cfg.healthPlan?.show !== false;
+
+          document.getElementById('medsWarning').value = cfg.medications?.warning || 'Não administrar sem orientação dos pais ou médica.';
+          document.getElementById('condTitle').value = cfg.condition?.title || '';
+          document.getElementById('condText').value = cfg.condition?.text || '';
+          document.getElementById('commTitle').value = cfg.communication?.title || '';
+          document.getElementById('commText').value = cfg.communication?.text || '';
+          document.getElementById('planDetailName').value = cfg.healthPlan?.name || '';
+          document.getElementById('planText').value = cfg.healthPlan?.text || '';
+
+          document.getElementById('contacts-list').innerHTML = '';
+          if (cfg.contacts && cfg.contacts.length) {
+            cfg.contacts.forEach(c => addContact(c));
+          } else { addContact(); }
+
+          document.getElementById('allergies-list').innerHTML = '';
+          if (cfg.allergies?.items && cfg.allergies.items.length) {
+            cfg.allergies.items.forEach(a => addAllergy(a));
+          } else { addAllergy(); }
+
+          document.getElementById('meds-list').innerHTML = '';
+          if (cfg.medications?.items && cfg.medications.items.length) {
+            cfg.medications.items.forEach(m => addMed(m));
+          }
+
+        } catch (e) {
+          alert('Erro ao carregar o perfil para edição.');
+          console.error(e);
+        }
+      } else {
+        addContact();
+        addAllergy();
+      }
+    }
+
+    init();
+
+    document.getElementById('saveBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('saveBtn');
+      const result = document.getElementById('result');
+
+      const contacts = [...document.querySelectorAll('#contacts-list .list-item')].map(el => ({
+        role: el.querySelector('.c-role').value.trim(),
+        name: el.querySelector('.c-name').value.trim(),
+        phone: el.querySelector('.c-phone').value.trim(),
+        whatsapp: el.querySelector('.c-wa').checked,
+        color: 'azul',
+        show: true
+      })).filter(c => c.role || c.name || c.phone);
+
+      const allergies = [...document.querySelectorAll('#allergies-list .list-item')].map(el => ({
+        icon: el.querySelector('.a-icon').value.trim() || '⚠️',
+        title: el.querySelector('.a-title').value.trim(),
+        text: el.querySelector('.a-text').value.trim()
+      })).filter(a => a.title || a.text);
+
+      const meds = [...document.querySelectorAll('#meds-list .list-item')].map(el => ({
+        icon: el.querySelector('.m-icon').value.trim() || '💊',
+        title: el.querySelector('.m-title').value.trim(),
+        text: el.querySelector('.m-text').value.trim()
+      })).filter(m => m.title || m.text);
+
+      const birthDateValue = document.getElementById('birthDate').value;
+      const idadeCalculada = calcularIdade(birthDateValue);
+
+      const config = {
+        child: {
+          name: document.getElementById('name').value.trim(),
+          initial: document.getElementById('initial').value.trim(),
+          birthDate: birthDateValue,
+          age: idadeCalculada, 
+          bloodType: document.getElementById('blood').value,
+          planName: document.getElementById('planName').value,
+          callMessage: document.getElementById('callMessage').value.trim(),
+          showAge: document.getElementById('showAge').checked,
+          showBloodType: document.getElementById('showBlood').checked,
+          showPlanTile: document.getElementById('showPlan').checked
+        },
+        contacts,
+        allergies: { show: document.getElementById('allergiesShow').checked, items: allergies },
+        medications: {
+          show: document.getElementById('medsShow').checked,
+          items: meds,
+          warning: document.getElementById('medsWarning').value.trim()
+        },
+        condition: {
+          show: document.getElementById('condShow').checked,
+          title: document.getElementById('condTitle').value.trim(),
+          text: document.getElementById('condText').value.trim()
+        },
+        communication: {
+          show: document.getElementById('commShow').checked,
+          title: document.getElementById('commTitle').value.trim(),
+          text: document.getElementById('commText').value.trim()
+        },
+        healthPlan: {
+          show: document.getElementById('planShow').checked,
+          name: document.getElementById('planDetailName').value.trim(),
+          text: document.getElementById('planText').value.trim()
+        },
+        finalMessage: {
+          show: true,
+          text: 'Se a criança estiver sozinha, <strong>fique com ela</strong> e ligue para um dos contatos. Em emergência médica, acione o serviço local.'
+        }
+      };
+
+      if (!config.child.name) {
+        result.className = 'result-err';
+        result.textContent = 'Preencha ao menos o nome da criança.';
+        result.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Salvando...';
+      result.classList.add('hidden');
+
+      try {
+        let profile;
+        if (editId) {
+          profile = await updateProfile(editId, config);
+        } else {
+          profile = await saveProfile(config);
+        }
+
+        const base = location.origin + location.pathname.replace(/configurador\.html$/, '');
+        const url = base + 'emergencia.html?id=' + profile.id;
+        result.className = 'result-ok';
+        result.innerHTML = `✅ Perfil salvo!<br><strong>URL da tag:</strong><br><code>${esc(url)}</code><br><br><a href="${url}" target="_blank" style="color:#1b5e20; font-weight:800;">Abrir página de emergência →</a>`;
+        result.classList.remove('hidden');
+        btn.textContent = '✅ Salvo';
+      } catch (e) {
+        result.className = 'result-err';
+        result.textContent = 'Erro: ' + e.message;
+        result.classList.remove('hidden');
+        btn.disabled = false;
+        btn.textContent = editId ? '💾 Atualizar perfil' : '💾 Salvar perfil';
+        console.error(e);
+      }
+    });
+  </script>
+</body>
+</html>
