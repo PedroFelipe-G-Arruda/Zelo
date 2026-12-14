@@ -115,7 +115,7 @@
     <div class="logo">🛡️ Zelo</div>
     <div class="nav-links">
       <a href="perdidos.html" class="btn-nav btn-nav-lost">🚨 Crianças Perdidas</a>
-      <a href="#" onclick="pedirSenha()" class="btn-nav">Acesso Restrito</a>
+      <a href="login.html"" " class="btn-nav">Acesso Restrito</a>
     </div>
   </nav>
 
@@ -126,7 +126,7 @@
     
     <div class="hero-buttons">
       <a href="perdidos.html" class="btn-hero">Ver Mural de Perdidos</a>
-      <a href="#" onclick="pedirSenha()" class="btn-hero btn-hero-outline">Acessar Painel Interno</a>
+      <a href="login.html"  class="btn-hero btn-hero-outline">Acessar Painel Interno</a>
     </div>
 
     <div class="mockup-container" onclick="abrirSimulacao()">
@@ -245,17 +245,6 @@
       if (e.target === this) fecharSimulacao();
     });
 
-    // SISTEMA DE SENHA SIMPLES
-    function pedirSenha() {
-      const senha = prompt("Acesso Restrito.\nDigite a senha de administrador:");
-      if (senha === "zelo2026") {
-        // Salva um token na sessão do navegador para não pedir senha toda hora
-        sessionStorage.setItem('zelo_admin', 'true');
-        window.location.href = 'painel.html';
-      } else if (senha !== null) {
-        alert("Senha incorreta!");
-      }
-    }
   </script>
 </body>
 </html>

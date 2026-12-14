@@ -6,9 +6,17 @@ const SUPABASE_ANON_KEY = 'sb_publishable_YngN8yIYIjew45Y1mNgahw_L0VCLEW6';
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 export async function saveProfile(config) {
+  // Pega o usuário logado no momento
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) throw new Error('Usuário não autenticado. Faça login novamente.');
+
   const { data, error } = await supabase
     .from('profiles')
-    .insert([{ child_name: config.child?.name || 'Sem nome', data: config }])
+    .insert([{ 
+      child_name: config.child?.name || 'Sem nome', 
+      data: config,
+      user_id: user.id // <-- Adiciona o ID do usuário logado
+    }])
     .select()
     .single();
   if (error) throw error;
