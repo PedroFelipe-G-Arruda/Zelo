@@ -6,23 +6,21 @@ const SUPABASE_ANON_KEY = 'sb_publishable_YngN8yIYIjew45Y1mNgahw_L0VCLEW6';
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 export async function saveProfile(config) {
-  // Pega o usuário logado no momento
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error('Usuário não autenticado. Faça login novamente.');
 
   const { data, error } = await supabase
     .from('profiles')
-    .insert([{ 
-      child_name: config.child?.name || 'Sem nome', 
+    .insert([{
+      child_name: config.child?.name || 'Sem nome',
       data: config,
-      user_id: user.id // <-- Adiciona o ID do usuário logado
+      user_id: user.id
     }])
     .select()
     .single();
   if (error) throw error;
   return data;
 }
-
 export async function loadProfile(id) {
   const { data, error } = await supabase
     .from('profiles')
@@ -71,16 +69,15 @@ export async function markAsLost(profileId, location) {
     .eq('id', profileId);
   if (err1) throw err1;
 
-  const expiresAt = new Date();
-  expiresAt.setHours(expiresAt.getHours() + 48);
+  await supabase
+    .from('lost_reports')
+    .update({ resolved_at: new Date().toISOString() })
+    .eq('profile_id', profileId)
+    .is('resolved_at', null);
 
   const { error: err2 } = await supabase
     .from('lost_reports')
-    .insert([{ 
-      profile_id: profileId, 
-      last_seen_location: location,
-      expires_at: expiresAt.toISOString()
-    }]);
+    .insert([{ profile_id: profileId, last_seen_location: location }]);
   if (err2) throw err2;
 }
 
@@ -107,10 +104,7 @@ export async function listLostChildren() {
     .order('created_at', { ascending: false });
   
   if (error) throw error;
-  
-  // Filtra no JS para evitar problemas de fuso horário com o banco
-  const agora = new Date();
-  return data.filter(r => new Date(r.expires_at) > agora);
+  return data; // Não filtra mais por data: fica ativo até ser marcado como seguro
 }
 
 export async function listFoundChildren() {

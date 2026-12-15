@@ -1,113 +1,324 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zelo — Entrar</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-               background: #09090b; color: #f4f4f5; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
-        .login-card { background: #18181b; border: 1px solid #27272a; border-radius: 24px; padding: 40px; width: 100%; max-width: 400px; text-align: center; }
-        .logo { font-size: 2rem; font-weight: 900; margin-bottom: 8px; }
-        .subtitle { color: #a1a1aa; font-size: 0.95rem; margin-bottom: 32px; }
-        
-        .btn-google { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px; background: #fff; color: #1f2933; border: none; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: background 0.2s; margin-bottom: 24px; }
-        .btn-google:hover { background: #e4e7eb; }
-        
-        .divider { display: flex; align-items: center; color: #52525b; font-size: 0.8rem; margin-bottom: 24px; }
-        .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: #27272a; }
-        .divider span { padding: 0 10px; }
-        
-        .form-group { text-align: left; margin-bottom: 16px; }
-        .form-group label { display: block; font-size: 0.85rem; color: #a1a1aa; margin-bottom: 6px; font-weight: 600; }
-        .form-group input { width: 100%; padding: 12px 14px; background: #09090b; border: 1.5px solid #27272a; border-radius: 10px; color: #fff; font-family: inherit; font-size: 1rem; }
-        .form-group input:focus { outline: none; border-color: #e63946; }
-        
-        .btn-login { width: 100%; padding: 14px; background: #e63946; color: #fff; border: none; border-radius: 12px; font-weight: 800; font-size: 1rem; cursor: pointer; transition: background 0.2s; margin-top: 8px; }
-        .btn-login:hover { background: #ff4d5a; }
-        .btn-login:disabled { opacity: 0.5; cursor: wait; }
-        
-        .error-msg { color: #e63946; font-size: 0.85rem; margin-top: 12px; font-weight: 600; }
-        .back-link { display: block; margin-top: 24px; color: #a1a1aa; font-size: 0.85rem; text-decoration: none; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zelo — Entrar ou Criar Conta</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #09090b; color: #f4f4f5;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .card {
+      background: #18181b; border: 1px solid #27272a; border-radius: 24px;
+      padding: 36px 28px; width: 100%; max-width: 420px;
+    }
+    .logo { text-align: center; font-size: 1.8rem; font-weight: 900; margin-bottom: 6px; }
+    .subtitle { text-align: center; color: #a1a1aa; font-size: 0.92rem; margin-bottom: 24px; }
+
+    .tabs { display: flex; background: #09090b; border-radius: 12px; padding: 4px; margin-bottom: 22px; border: 1px solid #27272a; }
+    .tab {
+      flex: 1; padding: 10px; text-align: center; font-weight: 800; font-size: 0.9rem;
+      color: #a1a1aa; background: transparent; border: none; border-radius: 9px; cursor: pointer;
+    }
+    .tab.active { background: #e63946; color: #fff; }
+
+    .btn-google {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; padding: 13px; background: #fff; color: #1f2933;
+      border: none; border-radius: 12px; font-weight: 800; font-size: 0.95rem;
+      cursor: pointer; margin-bottom: 18px;
+    }
+    .btn-google:hover { background: #e4e7eb; }
+
+    .divider { display: flex; align-items: center; color: #52525b; font-size: 0.78rem; margin: 18px 0; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: #27272a; }
+    .divider span { padding: 0 10px; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.82rem; color: #a1a1aa; font-weight: 700; margin-bottom: 6px; }
+    .form-group input {
+      width: 100%; padding: 12px 14px; background: #09090b; color: #fff;
+      border: 1.5px solid #27272a; border-radius: 10px; font-size: 0.98rem; font-family: inherit;
+    }
+    .form-group input:focus { outline: none; border-color: #e63946; }
+
+    .btn-submit {
+      width: 100%; padding: 14px; background: #e63946; color: #fff; border: none;
+      border-radius: 12px; font-weight: 900; font-size: 1rem; cursor: pointer; margin-top: 6px;
+    }
+    .btn-submit:hover { background: #ff4d5a; }
+    .btn-submit:disabled { opacity: 0.5; cursor: wait; }
+
+    .link-forgot { display: block; text-align: right; font-size: 0.82rem; color: #ff8a93; margin-top: 8px; cursor: pointer; }
+    .msg { font-size: 0.88rem; font-weight: 700; margin-top: 14px; text-align: center; min-height: 20px; }
+    .msg.err { color: #e63946; }
+    .msg.ok { color: #25d366; }
+
+    .back-link { display: block; text-align: center; margin-top: 22px; color: #a1a1aa; font-size: 0.85rem; text-decoration: none; }
+    .back-link:hover { color: #fff; }
+
+    .hidden { display: none; }
+  </style>
 </head>
 <body>
-    <div class="login-card">
-        <div class="logo">🛡️ Zelo</div>
-        <div class="subtitle">Acesse o painel de controle</div>
+  <div class="card">
+    <div class="logo">🛡️ Zelo</div>
+    <div class="subtitle" id="subtitle">Acesse o painel de controle</div>
 
-        <button class="btn-google" id="btnGoogle">
-            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" alt="Google">
-            Entrar com Google
-        </button>
-
-        <div class="divider"><span>ou use sua conta de admin</span></div>
-
-        <form id="formLogin">
-            <div class="form-group">
-                <label>E-mail</label>
-                <input type="email" id="email" placeholder="seu@email.com" required>
-            </div>
-            <div class="form-group">
-                <label>Senha</label>
-                <input type="password" id="password" placeholder="Sua senha" required>
-            </div>
-            <button type="submit" class="btn-login" id="btnLogin">Entrar</button>
-            <div class="error-msg" id="errorMsg"></div>
-        </form>
-
-        <a href="index.html" class="back-link">← Voltar para a página inicial</a>
+    <!-- Abas (somem no modo recuperação de senha) -->
+    <div class="tabs" id="tabs">
+      <button type="button" class="tab active" id="tabLogin" onclick="trocarAba('login')">Entrar</button>
+      <button type="button" class="tab" id="tabSignup" onclick="trocarAba('signup')">Criar conta</button>
     </div>
 
-    <script type="module">
-        import { supabase } from './supabase.js';
+    <!-- Login com Google -->
+    <button type="button" class="btn-google" id="btnGoogle">
+      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" alt="Google">
+      Continuar com Google
+    </button>
 
-        // Função para redirecionar após o login
-        function redirectAfterLogin() {
-            window.location.href = 'painel.html';
-        }
+    <div class="divider" id="divider"><span id="dividerText">ou use seu e-mail</span></div>
 
-        // Lógica do Login com Google
-        document.getElementById('btnGoogle').addEventListener('click', async () => {
-            const { error } = await supabase.auth.signInWithOAuth({
-                provider: 'google',
-                options: {
-                    redirectTo: window.location.origin + '/login.html'
-                }
-            });
-            if (error) alert('Erro ao conectar com Google: ' + error.message);
-        });
+    <!-- FORM LOGIN -->
+    <form id="formLogin">
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" id="loginEmail" placeholder="seu@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Senha</label>
+        <input type="password" id="loginPassword" placeholder="Sua senha" required minlength="6">
+      </div>
+      <button type="submit" class="btn-submit" id="btnLogin">Entrar</button>
+      <span class="link-forgot" onclick="esqueciSenha()">Esqueci minha senha</span>
+    </form>
 
-        // Lógica do Login com Email/Senha (Admin)
-        document.getElementById('formLogin').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById('btnLogin');
-            const errorMsg = document.getElementById('errorMsg');
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
+    <!-- FORM CADASTRO -->
+    <form id="formSignup" class="hidden">
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" id="signupEmail" placeholder="seu@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Senha (mínimo 6 caracteres)</label>
+        <input type="password" id="signupPassword" placeholder="Crie uma senha" required minlength="6">
+      </div>
+      <div class="form-group">
+        <label>Confirmar senha</label>
+        <input type="password" id="signupPassword2" placeholder="Repita a senha" required minlength="6">
+      </div>
+      <button type="submit" class="btn-submit" id="btnSignup">Criar conta</button>
+    </form>
 
-            btn.disabled = true;
-            btn.textContent = 'Entrando...';
-            errorMsg.textContent = '';
+    <!-- FORM NOVA SENHA (RECUPERAÇÃO) -->
+    <form id="formRecovery" class="hidden">
+      <div class="form-group">
+        <label>Nova senha</label>
+        <input type="password" id="recPassword" placeholder="Digite a nova senha" required minlength="6">
+      </div>
+      <div class="form-group">
+        <label>Confirmar nova senha</label>
+        <input type="password" id="recPassword2" placeholder="Repita a nova senha" required minlength="6">
+      </div>
+      <button type="submit" class="btn-submit" id="btnRecovery">Salvar nova senha</button>
+    </form>
 
-            const { error } = await supabase.auth.signInWithPassword({ email, password });
+    <div class="msg" id="msg"></div>
+    <a href="index.html" class="back-link">← Voltar para o início</a>
+  </div>
 
-            if (error) {
-                errorMsg.textContent = 'E-mail ou senha incorretos.';
-                btn.disabled = false;
-                btn.textContent = 'Entrar';
-            } else {
-                redirectAfterLogin();
-            }
-        });
+  <script type="module">
+    import { supabase } from './supabase.js';
 
-        // Verifica se o usuário já está logado ao abrir a página
-        supabase.auth.getSession().then(({ data: { session } }) => {
-            if (session) {
-                redirectAfterLogin();
-            }
-        });
-    </script>
+    const msg = document.getElementById('msg');
+    const formLogin = document.getElementById('formLogin');
+    const formSignup = document.getElementById('formSignup');
+    const formRecovery = document.getElementById('formRecovery');
+    const tabs = document.getElementById('tabs');
+    const btnGoogle = document.getElementById('btnGoogle');
+    const divider = document.getElementById('divider');
+    const subtitle = document.getElementById('subtitle');
+
+    let emRecuperacao = false;
+
+    function setMsg(texto, tipo) {
+      msg.textContent = texto || '';
+      msg.className = 'msg ' + (tipo || '');
+    }
+
+    function irParaPainel() {
+      window.location.href = 'painel.html';
+    }
+
+    // Alternar abas Entrar / Criar conta
+    window.trocarAba = function(aba) {
+      setMsg('');
+      if (aba === 'login') {
+        document.getElementById('tabLogin').classList.add('active');
+        document.getElementById('tabSignup').classList.remove('active');
+        formLogin.classList.remove('hidden');
+        formSignup.classList.add('hidden');
+      } else {
+        document.getElementById('tabSignup').classList.add('active');
+        document.getElementById('tabLogin').classList.remove('active');
+        formSignup.classList.remove('hidden');
+        formLogin.classList.add('hidden');
+      }
+    };
+
+    // Mostrar modo recuperação de senha
+    function mostrarRecuperacao() {
+      emRecuperacao = true;
+      tabs.classList.add('hidden');
+      btnGoogle.classList.add('hidden');
+      divider.classList.add('hidden');
+      formLogin.classList.add('hidden');
+      formSignup.classList.add('hidden');
+      formRecovery.classList.remove('hidden');
+      subtitle.textContent = 'Digite sua nova senha';
+    }
+
+    // Login com Google
+    btnGoogle.addEventListener('click', async () => {
+      const redirectTo = new URL('login.html', window.location.href).href;
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo }
+      });
+      if (error) setMsg('Erro ao conectar com Google: ' + error.message, 'err');
+    });
+
+    // Login com e-mail e senha
+    formLogin.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btnLogin');
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      btn.disabled = true;
+      btn.textContent = 'Entrando...';
+      setMsg('');
+
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+
+      if (error) {
+        setMsg('E-mail ou senha incorretos.', 'err');
+        btn.disabled = false;
+        btn.textContent = 'Entrar';
+      } else {
+        irParaPainel();
+      }
+    });
+
+    // Criar conta com e-mail e senha
+    formSignup.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btnSignup');
+      const email = document.getElementById('signupEmail').value.trim();
+      const password = document.getElementById('signupPassword').value;
+      const password2 = document.getElementById('signupPassword2').value;
+
+      setMsg('');
+
+      if (password.length < 6) {
+        setMsg('A senha precisa ter pelo menos 6 caracteres.', 'err');
+        return;
+      }
+      if (password !== password2) {
+        setMsg('As senhas não conferem.', 'err');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Criando conta...';
+
+      const { data, error } = await supabase.auth.signUp({ email, password });
+
+      btn.disabled = false;
+      btn.textContent = 'Criar conta';
+
+      if (error) {
+        setMsg('Erro ao criar conta: ' + error.message, 'err');
+        return;
+      }
+
+      if (data.session) {
+        irParaPainel();
+      } else {
+        setMsg('Conta criada! Verifique seu e-mail para confirmar e depois faça login.', 'ok');
+        trocarAba('login');
+      }
+    });
+
+    // Esqueci minha senha
+    window.esqueciSenha = async function() {
+      const email = document.getElementById('loginEmail').value.trim();
+      if (!email) {
+        setMsg('Digite seu e-mail no campo acima e clique em "Esqueci minha senha".', 'err');
+        document.getElementById('loginEmail').focus();
+        return;
+      }
+
+      const redirectTo = new URL('login.html', window.location.href).href;
+      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+
+      if (error) {
+        setMsg('Erro ao enviar recuperação: ' + error.message, 'err');
+      } else {
+        setMsg('Enviamos um link de recuperação para seu e-mail.', 'ok');
+      }
+    };
+
+    // Salvar nova senha (modo recuperação)
+    formRecovery.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btnRecovery');
+      const p1 = document.getElementById('recPassword').value;
+      const p2 = document.getElementById('recPassword2').value;
+
+      setMsg('');
+
+      if (p1.length < 6) {
+        setMsg('A senha precisa ter pelo menos 6 caracteres.', 'err');
+        return;
+      }
+      if (p1 !== p2) {
+        setMsg('As senhas não conferem.', 'err');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Salvando...';
+
+      const { error } = await supabase.auth.updateUser({ password: p1 });
+
+      btn.disabled = false;
+      btn.textContent = 'Salvar nova senha';
+
+      if (error) {
+        setMsg('Erro ao salvar nova senha: ' + error.message, 'err');
+      } else {
+        setMsg('Senha atualizada com sucesso! Redirecionando...', 'ok');
+        setTimeout(irParaPainel, 1200);
+      }
+    });
+
+    // Verifica sessão e evento de recuperação
+    supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        mostrarRecuperacao();
+      } else if (session && !emRecuperacao) {
+        irParaPainel();
+      }
+    });
+
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session && !window.location.hash.includes('type=recovery')) {
+      irParaPainel();
+    }
+  </script>
 </body>
 </html>

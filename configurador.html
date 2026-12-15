@@ -458,8 +458,9 @@
           profile = await saveProfile(config);
         }
 
-        const base = location.origin + location.pathname.replace(/configurador\.html$/, '');
-        const url = base + 'emergencia.html?id=' + profile.id;
+        // Pega a URL correta independente de estar com .html ou não
+        const url = new URL('emergencia.html?id=' + profile.id, window.location.href).href;
+        
         result.className = 'result-ok';
         result.innerHTML = `✅ Perfil salvo!<br><strong>URL da tag:</strong><br><code>${esc(url)}</code><br><br><a href="${url}" target="_blank" style="color:#1b5e20; font-weight:800;">Abrir página de emergência →</a>`;
         result.classList.remove('hidden');
