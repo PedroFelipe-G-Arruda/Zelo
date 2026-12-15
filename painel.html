@@ -7,14 +7,24 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #e9edf2; color: #1f2933; padding: 16px; line-height: 1.45; }
-    .wrap { max-width: 720px; margin: 0 auto; }
+    .wrap { max-width: 760px; margin: 0 auto; }
     header { background: linear-gradient(160deg, #e63946, #b81d1d); color: #fff; border-radius: 20px; padding: 24px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
     header h1 { font-size: 1.6rem; font-weight: 900; letter-spacing: -0.5px; }
     header .tagline { font-size: 0.9rem; opacity: 0.95; margin-top: 4px; font-weight: 600; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #b81d1d; padding: 12px 18px; border-radius: 12px; font-weight: 900; text-decoration: none; font-size: 0.95rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #b81d1d; padding: 12px 16px; border-radius: 12px; font-weight: 900; text-decoration: none; font-size: 0.92rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border: none; cursor: pointer; font-family: inherit; }
+    .btn-primary:hover { background: #fdecec; }
+    .btn-code { background: #1f2933; color: #fff; box-shadow: none; }
+    .btn-code:hover { background: #323f4b; }
+
     .section-title { display: flex; align-items: center; justify-content: space-between; margin: 22px 4px 12px; }
     .section-title h2 { font-size: 0.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1.2px; color: #7b8794; }
     .count { background: #fff; color: #52606d; font-size: 0.8rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+    .empty { background: #fff; border-radius: 16px; padding: 40px 24px; text-align: center; color: #52606d; }
+    .empty .icon { font-size: 3rem; margin-bottom: 12px; }
+    .empty h3 { font-size: 1.1rem; color: #1f2933; margin-bottom: 6px; }
+    .empty p { font-size: 0.92rem; }
+    .empty a { display: inline-block; margin-top: 16px; }
     .profile { background: #fff; border-radius: 16px; padding: 18px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.06); display: flex; flex-direction: column; gap: 12px; }
     .profile-top { display: flex; align-items: center; gap: 14px; }
     .profile-avatar { width: 56px; height: 56px; border-radius: 50%; background: #1d3557; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.4rem; flex-shrink: 0; }
@@ -23,17 +33,37 @@
     .profile-date { font-size: 0.82rem; color: #7b8794; }
     .url-box { background: #f0f2f5; border-radius: 10px; padding: 10px 12px; font-size: 0.8rem; color: #52606d; font-family: ui-monospace, Menlo, monospace; word-break: break-all; }
     .profile-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 10px; border-radius: 10px; font-weight: 800; font-size: 0.9rem; text-decoration: none; border: none; cursor: pointer; font-family: inherit; flex: 1; min-width: 80px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 10px; border-radius: 10px; font-weight: 800; font-size: 0.88rem; text-decoration: none; border: none; cursor: pointer; font-family: inherit; flex: 1; min-width: 74px; }
     .btn-view { background: #1d3557; color: #fff; }
     .btn-edit { background: #f0f2f5; color: #1f2933; }
-    .btn-del { background: #fdecec; color: #b81d1d; flex: 0 0 auto; min-width: auto; padding: 11px 14px; }
+    .btn-del { background: #fdecec; color: #b81d1d; flex: 0 0 auto; min-width: auto; padding: 11px 13px; }
     .btn-lost { background: #e63946; color: #fff; }
     .btn-safe { background: #25d366; color: #fff; }
+    .btn-guardians { background: #eef2ff; color: #3730a3; }
     .badge-lost { background: #e63946; color: #fff; padding: 2px 8px; border-radius: 100px; font-size: 0.7rem; margin-left: 8px; vertical-align: middle; }
     .loading { text-align: center; padding: 40px; color: #52606d; font-weight: 600; }
     .error { background: #fdecec; color: #b81d1d; padding: 20px; border-radius: 12px; text-align: center; font-weight: 700; }
-    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #1f2933; color: #fff; padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 0.9rem; box-shadow: 0 6px 20px rgba(0,0,0,.25); opacity: 0; pointer-events: none; transition: opacity .2s; }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #1f2933; color: #fff; padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 0.9rem; box-shadow: 0 6px 20px rgba(0,0,0,.25); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 2000; }
     .toast.show { opacity: 1; }
+
+    /* Modal Responsáveis */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1500; }
+    .modal-overlay.active { display: flex; }
+    .modal-card { background: #fff; border-radius: 18px; padding: 20px; width: 100%; max-width: 480px; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-head h3 { font-size: 1.05rem; font-weight: 900; }
+    .btn-close { background: #f0f2f5; border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-weight: 800; }
+    .guardians-list { margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .guardian-item { background: #f8fafc; border: 1px solid #e4e7eb; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .guardian-role { font-weight: 800; font-size: 0.9rem; }
+    .guardian-id { font-size: 0.75rem; color: #7b8794; }
+    .invite-box { border-top: 1px solid #e4e7eb; padding-top: 14px; }
+    .invite-box h4 { font-size: 0.9rem; font-weight: 900; margin-bottom: 8px; }
+    .invite-row { display: flex; gap: 8px; }
+    .invite-row select { flex: 1; padding: 10px; border-radius: 8px; border: 1.5px solid #d9dee5; font-family: inherit; }
+    .invite-result { margin-top: 12px; background: #e7f6ec; color: #1b5e20; border-radius: 10px; padding: 12px; font-weight: 700; font-size: 0.92rem; word-break: break-all; }
+    .invite-result code { display: block; font-size: 1.2rem; letter-spacing: 1px; margin: 6px 0; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
@@ -43,61 +73,115 @@
         <h1>🛡️ Zelo</h1>
         <div class="tagline">Painel de perfis</div>
       </div>
-      <a href="configurador.html" class="btn-primary">+ Novo perfil</a>
+      <div class="header-actions">
+        <button class="btn-primary btn-code" onclick="resgatarCodigo()">🔗 Tenho um código</button>
+        <a href="configurador.html" class="btn-primary">+ Novo perfil</a>
+      </div>
     </header>
+
     <div class="section-title">
       <h2>Perfis criados</h2>
       <span class="count" id="count">—</span>
     </div>
     <div id="list"><div class="loading">Carregando perfis...</div></div>
   </div>
+
   <div class="toast" id="toast"></div>
 
+  <!-- Modal Responsáveis -->
+  <div class="modal-overlay" id="guardiansModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="guardiansTitle">Responsáveis</h3>
+        <button class="btn-close" onclick="fecharModalResponsaveis()">✕</button>
+      </div>
+      <div class="guardians-list" id="guardiansList"></div>
+      <div class="invite-box">
+        <h4>Convidar outro responsável</h4>
+        <div class="invite-row">
+          <select id="inviteRole">
+            <option value="Mãe">Mãe</option>
+            <option value="Pai">Pai</option>
+            <option value="Avó/Avô">Avó/Avô</option>
+            <option value="Babá">Babá</option>
+            <option value="Outro">Outro</option>
+          </select>
+          <button class="btn btn-view" onclick="gerarConvite()">Gerar código</button>
+        </div>
+        <div id="inviteResult" class="invite-result hidden"></div>
+      </div>
+    </div>
+  </div>
+
   <script type="module">
-    import { listProfiles, deleteProfile, markAsLost, markAsFound } from './supabase.js';
-    
+    import {
+      supabase,
+      listProfiles,
+      deleteProfile,
+      markAsLost,
+      markAsFound,
+      createInvite,
+      redeemInvite,
+      listGuardians,
+      removeGuardian
+    } from './supabase.js';
+
     const list = document.getElementById('list');
     const count = document.getElementById('count');
     const toast = document.getElementById('toast');
 
+    let currentUserId = null;
+    let currentGuardianProfileId = null;
+    let currentGuardianProfileName = '';
+
     function showToast(msg) {
-      toast.textContent = msg; toast.classList.add('show');
+      toast.textContent = msg;
+      toast.classList.add('show');
       setTimeout(() => toast.classList.remove('show'), 2200);
     }
-    
+
     function escape(s) {
       return String(s ?? '').replace(/[&<>"']/g, function(c) {
         return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
       });
     }
 
+    async function initUser() {
+      const { data: { user } } = await supabase.auth.getUser();
+      currentUserId = user ? user.id : null;
+    }
+
     async function load() {
       try {
         const profiles = await listProfiles();
-        console.log("Dados do Supabase:", profiles); // <-- ISSO VAI MOSTRAR NO CONSOLE SE O IS_LOST ESTÁ VINDO
-
         count.textContent = profiles.length;
-        
+
         if (!profiles.length) {
-          list.innerHTML = '<div class="error">Nenhum perfil encontrado no banco.</div>';
+          list.innerHTML = '<div class="empty">' +
+            '<div class="icon">🎒</div>' +
+            '<h3>Nenhum perfil ainda</h3>' +
+            '<p>Crie o primeiro perfil ou use um código de convite para acessar o perfil de uma criança.</p>' +
+            '<a href="configurador.html" class="btn btn-view">Criar primeiro perfil</a>' +
+          '</div>';
           return;
         }
-        
+
         list.innerHTML = profiles.map(function(p) {
           const name = p.child_name || 'Sem nome';
           const initial = name.charAt(0).toUpperCase();
           const date = new Date(p.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
-          
-          const isLost = p.is_lost === true; // Verifica estritamente se é true
+          const url = location.origin + '/emergencia.html?id=' + p.id;
+
+          const isLost = p.is_lost;
           const badgeLost = isLost ? '<span class="badge-lost">PERDIDO</span>' : '';
-          
+
           let btnAction = '';
           if (isLost) {
-             btnAction = '<button class="btn btn-safe" data-found="' + p.id + '">✅ Marcar como Seguro</button>';
+            btnAction = '<button class="btn btn-safe" data-found="' + p.id + '">✅ Seguro</button>';
           } else {
-             btnAction = '<button class="btn btn-lost" data-lost="' + p.id + '">🚨 Marcar como Perdido</button>';
+            btnAction = '<button class="btn btn-lost" data-lost="' + p.id + '">🚨 Perdido</button>';
           }
-          
+
           const borderStyle = isLost ? 'border: 2px solid #e63946;' : '';
           const avatarBg = isLost ? 'background: #e63946;' : '';
 
@@ -109,35 +193,43 @@
                   '<div class="profile-date">Criado em ' + date + '</div>' +
                 '</div>' +
               '</div>' +
-              '<div class="url-box">' + location.origin + '/emergencia.html?id=' + p.id + '</div>' +
+              '<div class="url-box">' + escape(url) + '</div>' +
               '<div class="profile-actions">' +
-                '<a href="emergencia.html?id=' + p.id + '" target="_blank" class="btn btn-view">👁️ Abrir</a>' +
+                '<a href="' + url + '" target="_blank" class="btn btn-view">👁️ Abrir</a>' +
                 '<a href="configurador.html?id=' + p.id + '" class="btn btn-edit">✏️ Editar</a>' +
                 btnAction +
+                '<button class="btn btn-guardians" data-guardians="' + p.id + '" data-name="' + escape(name) + '">👥</button>' +
                 '<button class="btn btn-del" data-del="' + p.id + '">🗑️</button>' +
               '</div>' +
             '</div>';
         }).join('');
 
+        // Deletar
         list.querySelectorAll('[data-del]').forEach(function(btn) {
           btn.addEventListener('click', async function() {
-            if (!confirm('Remover este perfil?')) return;
-            try { await deleteProfile(btn.dataset.del); load(); } catch (e) { alert(e.message); }
+            if (!confirm('Remover este perfil? A tag NFC apontará para uma página vazia.')) return;
+            try {
+              await deleteProfile(btn.dataset.del);
+              showToast('Perfil removido.');
+              load();
+            } catch (e) { showToast('Erro: ' + e.message); }
           });
         });
 
+        // Perdido
         list.querySelectorAll('[data-lost]').forEach(function(btn) {
           btn.addEventListener('click', async function() {
-            const loc = prompt("Onde a criança foi vista por último?");
+            const loc = prompt("Onde a criança foi vista por último? (Ex: Escola, Shopping)");
             if (loc === null) return;
             try {
               btn.textContent = 'Salvando...';
               await markAsLost(btn.dataset.lost, loc);
               load();
-            } catch (e) { alert('Erro ao marcar como perdido: ' + e.message); btn.textContent = '🚨 Marcar como Perdido'; }
+            } catch (e) { alert('Erro ao marcar como perdido: ' + e.message); }
           });
         });
 
+        // Seguro
         list.querySelectorAll('[data-found]').forEach(function(btn) {
           btn.addEventListener('click', async function() {
             if (!confirm('Confirmar que a criança está em segurança?')) return;
@@ -145,7 +237,14 @@
               btn.textContent = 'Salvando...';
               await markAsFound(btn.dataset.found);
               load();
-            } catch (e) { alert('Erro ao marcar como seguro: ' + e.message); btn.textContent = '✅ Marcar como Seguro'; }
+            } catch (e) { alert('Erro ao marcar como seguro: ' + e.message); }
+          });
+        });
+
+        // Responsáveis
+        list.querySelectorAll('[data-guardians]').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            abrirModalResponsaveis(btn.dataset.guardians, btn.dataset.name || 'Criança');
           });
         });
 
@@ -153,18 +252,89 @@
         list.innerHTML = '<div class="error">Erro ao carregar perfis.<br><small>' + escape(e.message) + '</small></div>';
       }
     }
-    load();
-  </script>
-  <script type="module">
-    import { supabase } from './supabase.js';
 
-    // Verifica se o usuário está logado no Supabase
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (!session) {
-        // Se não estiver logado, chuta para a tela de login
-        window.location.href = 'login.html';
+    // ===== MODAL RESPONSÁVEIS =====
+    window.abrirModalResponsaveis = async function(profileId, name) {
+      currentGuardianProfileId = profileId;
+      currentGuardianProfileName = name;
+      document.getElementById('guardiansTitle').textContent = 'Responsáveis por ' + name;
+      document.getElementById('inviteResult').classList.add('hidden');
+      document.getElementById('guardiansList').innerHTML = '<div class="loading">Carregando...</div>';
+      document.getElementById('guardiansModal').classList.add('active');
+
+      try {
+        const guardians = await listGuardians(profileId);
+        if (!guardians.length) {
+          document.getElementById('guardiansList').innerHTML = '<div style="color:#7b8794;font-size:0.9rem;">Nenhum responsável encontrado.</div>';
+          return;
+        }
+        document.getElementById('guardiansList').innerHTML = guardians.map(function(g) {
+          const isMe = g.user_id === currentUserId;
+          const shortId = g.user_id ? g.user_id.substring(0, 8) : '';
+          return '<div class="guardian-item">' +
+            '<div>' +
+              '<div class="guardian-role">' + escape(g.role || 'Responsável') + (isMe ? ' (você)' : '') + '</div>' +
+              '<div class="guardian-id">ID: ' + escape(shortId) + '…</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      } catch (e) {
+        document.getElementById('guardiansList').innerHTML = '<div style="color:#b81d1d;">Erro: ' + escape(e.message) + '</div>';
       }
+    };
+
+    window.fecharModalResponsaveis = function() {
+      document.getElementById('guardiansModal').classList.remove('active');
+      currentGuardianProfileId = null;
+    };
+
+    window.gerarConvite = async function() {
+      if (!currentGuardianProfileId) return;
+      const role = document.getElementById('inviteRole').value;
+      const resultEl = document.getElementById('inviteResult');
+      try {
+        const invite = await createInvite(currentGuardianProfileId, role);
+        resultEl.classList.remove('hidden');
+        resultEl.innerHTML = 'Código de convite gerado:<code>' + escape(invite.code) + '</code>' +
+          'Válido por 7 dias e de uso único. Compartilhe com o outro responsável.<br>' +
+          '<button class="btn btn-view" style="margin-top:8px;" onclick="copiarCodigo(\'' + escape(invite.code) + '\')">📋 Copiar código</button>';
+      } catch (e) {
+        resultEl.classList.remove('hidden');
+        resultEl.style.background = '#fdecec';
+        resultEl.style.color = '#b81d1d';
+        resultEl.textContent = 'Erro ao gerar convite: ' + e.message;
+      }
+    };
+
+    window.copiarCodigo = async function(code) {
+      try {
+        await navigator.clipboard.writeText(code);
+        showToast('Código copiado!');
+      } catch {
+        showToast('Não foi possível copiar.');
+      }
+    };
+
+    window.resgatarCodigo = async function() {
+      const code = prompt("Digite o código de convite recebido (ex: ZELO-7K2P):");
+      if (!code) return;
+      try {
+        await redeemInvite(code);
+        showToast('Perfil vinculado com sucesso!');
+        load();
+      } catch (e) {
+        alert('Erro ao resgatar código: ' + e.message);
+      }
+    };
+
+    // Fecha modal clicando fora
+    document.getElementById('guardiansModal').addEventListener('click', function(e) {
+      if (e.target === this) fecharModalResponsaveis();
     });
+
+    // Inicialização
+    await initUser();
+    load();
   </script>
 </body>
 </html>

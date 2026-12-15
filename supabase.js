@@ -5,6 +5,10 @@ const SUPABASE_ANON_KEY = 'sb_publishable_YngN8yIYIjew45Y1mNgahw_L0VCLEW6';
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+// ==========================================
+// PERFIS
+// ==========================================
+
 export async function saveProfile(config) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error('Usuário não autenticado. Faça login novamente.');
@@ -19,8 +23,18 @@ export async function saveProfile(config) {
     .select()
     .single();
   if (error) throw error;
+
+  // Criador vira responsável automaticamente
+  const { error: errG } = await supabase
+    .from('profile_guardians')
+    .insert([{ profile_id: data.id, user_id: user.id, role: 'Responsável' }]);
+
+  // Se já existir (raro), ignora conflito
+  if (errG && errG.code !== '23505') throw errG;
+
   return data;
 }
+
 export async function loadProfile(id) {
   const { data, error } = await supabase
     .from('profiles')
@@ -32,10 +46,38 @@ export async function loadProfile(id) {
 }
 
 export async function listProfiles() {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) throw new Error('Não autenticado');
+
+  // Busca os perfis em que o usuário é responsável
+  const { data: guardians, error: err1 } = await supabase
+    .from('profile_guardians')
+    .select('profile_id, role')
+    .eq('user_id', user.id);
+  if (err1) throw err1;
+
+  const ids = [...new Set((guardians || []).map(g => g.profile_id))];
+  if (!ids.length) return [];
+
   const { data, error } = await supabase
     .from('profiles')
     .select('id, child_name, is_lost, created_at')
+    .in('id', ids)
     .order('created_at', { ascending: false });
+  if (error) throw error;
+  return data || [];
+}
+
+export async function updateProfile(id, config) {
+  const { data, error } = await supabase
+    .from('profiles')
+    .update({
+      child_name: config.child?.name || 'Sem nome',
+      data: config
+    })
+    .eq('id', id)
+    .select()
+    .single();
   if (error) throw error;
   return data;
 }
@@ -48,19 +90,9 @@ export async function deleteProfile(id) {
   if (error) throw error;
 }
 
-export async function updateProfile(id, config) {
-  const { data, error } = await supabase
-    .from('profiles')
-    .update({ 
-      child_name: config.child?.name || 'Sem nome', 
-      data: config 
-    })
-    .eq('id', id)
-    .select()
-    .single();
-  if (error) throw error;
-  return data;
-}
+// ==========================================
+// CRIANÇA PERDIDA / SEGURA
+// ==========================================
 
 export async function markAsLost(profileId, location) {
   const { error: err1 } = await supabase
@@ -69,6 +101,7 @@ export async function markAsLost(profileId, location) {
     .eq('id', profileId);
   if (err1) throw err1;
 
+  // Encerra alerta antigo em aberto (evita duplicar)
   await supabase
     .from('lost_reports')
     .update({ resolved_at: new Date().toISOString() })
@@ -102,9 +135,8 @@ export async function listLostChildren() {
     .select('*, profile:profiles(id, child_name, data)')
     .is('resolved_at', null)
     .order('created_at', { ascending: false });
-  
   if (error) throw error;
-  return data; // Não filtra mais por data: fica ativo até ser marcado como seguro
+  return data || [];
 }
 
 export async function listFoundChildren() {
@@ -114,9 +146,8 @@ export async function listFoundChildren() {
     .not('resolved_at', 'is', null)
     .order('resolved_at', { ascending: false })
     .limit(10);
-  
   if (error) throw error;
-  return data;
+  return data || [];
 }
 
 export async function getLostReport(profileId) {
@@ -128,7 +159,58 @@ export async function getLostReport(profileId) {
     .order('created_at', { ascending: false })
     .limit(1)
     .single();
-  
   if (error && error.code !== 'PGRST116') throw error;
   return data;
+}
+
+// ==========================================
+// RESPONSÁVEIS / CONVITES
+// ==========================================
+
+export async function listGuardians(profileId) {
+  const { data, error } = await supabase
+    .from('profile_guardians')
+    .select('id, user_id, role, created_at')
+    .eq('profile_id', profileId)
+    .order('created_at', { ascending: true });
+  if (error) throw error;
+  return data || [];
+}
+
+export async function createInvite(profileId, role) {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) throw new Error('Não autenticado');
+
+  const code = 'ZELO-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+  const expiresAt = new Date();
+  expiresAt.setDate(expiresAt.getDate() + 7);
+
+  const { data, error } = await supabase
+    .from('profile_invites')
+    .insert([{
+      profile_id: profileId,
+      code,
+      role: role || 'Responsável',
+      created_by: user.id,
+      expires_at: expiresAt.toISOString()
+    }])
+    .select()
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function redeemInvite(code) {
+  const { data, error } = await supabase.rpc('redeem_invite', { p_code: code });
+  if (error) throw error;
+  return data;
+}
+
+export async function removeGuardian(profileId, userId) {
+  const { error } = await supabase
+    .from('profile_guardians')
+    .delete()
+    .eq('profile_id', profileId)
+    .eq('user_id', userId);
+  if (error) throw error;
 }
