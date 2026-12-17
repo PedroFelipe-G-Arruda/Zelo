@@ -3,200 +3,662 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#faf7f2">
   <title>Zelo — Painel</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc2f3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="zelo.css">
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #e9edf2; color: #1f2933; padding: 16px; line-height: 1.45; }
-    .wrap { max-width: 760px; margin: 0 auto; }
-    header { background: linear-gradient(160deg, #e63946, #b81d1d); color: #fff; border-radius: 20px; padding: 24px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
-    header h1 { font-size: 1.6rem; font-weight: 900; letter-spacing: -0.5px; }
-    header .tagline { font-size: 0.9rem; opacity: 0.95; margin-top: 4px; font-weight: 600; }
-    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #b81d1d; padding: 12px 16px; border-radius: 12px; font-weight: 900; text-decoration: none; font-size: 0.92rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border: none; cursor: pointer; font-family: inherit; }
-    .btn-primary:hover { background: #fdecec; }
-    .btn-code { background: #1f2933; color: #fff; box-shadow: none; }
-    .btn-code:hover { background: #323f4b; }
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-nav);
+      min-height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      background: var(--nav-bg);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(16px) saturate(140%);
+      border-bottom: 1px solid var(--nav-border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding-block: 10px;
+    }
+    .nav-brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      text-decoration: none; color: var(--text);
+    }
+    /* Correção do ícone da marca: quadrado vermelho sólido + escudo branco */
+    .nav-brand-icon {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      display: grid; place-items: center;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(220, 47, 61, 0.25);
+    }
+    .nav-brand-icon svg {
+      width: 20px; height: 20px;
+      stroke: #ffffff;
+      color: #ffffff;
+    }
+    .nav-brand h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--text); }
+    .nav-brand span.brand-sub { font-size: var(--text-xs); color: var(--text-muted); font-weight: 500; display: block; margin-top: 2px; }
 
-    .section-title { display: flex; align-items: center; justify-content: space-between; margin: 22px 4px 12px; }
-    .section-title h2 { font-size: 0.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1.2px; color: #7b8794; }
-    .count { background: #fff; color: #52606d; font-size: 0.8rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
-    .empty { background: #fff; border-radius: 16px; padding: 40px 24px; text-align: center; color: #52606d; }
-    .empty .icon { font-size: 3rem; margin-bottom: 12px; }
-    .empty h3 { font-size: 1.1rem; color: #1f2933; margin-bottom: 6px; }
-    .empty p { font-size: 0.92rem; }
-    .empty a { display: inline-block; margin-top: 16px; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .profile { background: #fff; border-radius: 16px; padding: 18px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.06); display: flex; flex-direction: column; gap: 12px; }
-    .profile-top { display: flex; align-items: center; gap: 14px; }
-    .profile-avatar { width: 56px; height: 56px; border-radius: 50%; background: #1d3557; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.4rem; flex-shrink: 0; }
-    .profile-info { flex: 1; min-width: 0; }
-    .profile-name { font-weight: 900; font-size: 1.15rem; }
-    .profile-date { font-size: 0.82rem; color: #7b8794; }
+    .page { padding-block: var(--space-7) var(--space-9); }
+    .page-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 16px; margin-bottom: var(--space-5); flex-wrap: wrap;
+    }
+    .page-title-wrap { display: flex; flex-direction: column; gap: 4px; }
+    .page-title-row { display: flex; align-items: center; gap: 10px; }
+    .page-title { font-size: var(--text-xl); font-weight: 800; letter-spacing: -0.025em; }
+    .count-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 26px; height: 24px; padding: 0 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-1); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: var(--text-xs);
+      font-weight: 700; color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .page-sub { font-size: var(--text-sm); color: var(--text-muted); }
 
-    .url-box { background: #f0f2f5; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
-    .url-text { font-size: 0.78rem; color: #52606d; font-family: ui-monospace, Menlo, monospace; word-break: break-all; line-height: 1.3; }
-    .url-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-mini { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 10px; border-radius: 8px; border: none; cursor: pointer; font-weight: 800; font-size: 0.8rem; font-family: inherit; background: #fff; color: #1d3557; box-shadow: 0 1px 3px rgba(0,0,0,.08); transition: background .15s, transform .1s; }
-    .btn-mini:hover { background: #e4e7eb; }
-    .btn-mini:active { transform: scale(.98); }
-    .btn-mini.share { background: #25d366; color: #fff; }
-    .btn-mini.share:hover { background: #1da851; }
+    .profiles-list { display: flex; flex-direction: column; gap: 14px; }
 
-    .profile-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 10px; border-radius: 10px; font-weight: 800; font-size: 0.88rem; text-decoration: none; border: none; cursor: pointer; font-family: inherit; flex: 1; min-width: 74px; }
-    .btn-view { background: #1d3557; color: #fff; }
-    .btn-edit { background: #f0f2f5; color: #1f2933; }
-    .btn-del { background: #fdecec; color: #b81d1d; flex: 0 0 auto; min-width: auto; padding: 11px 13px; }
-    .btn-lost { background: #e63946; color: #fff; }
-    .btn-safe { background: #25d366; color: #fff; }
-    .btn-guardians { background: #eef2ff; color: #3730a3; }
-    .btn-share-lost { width: 100%; background: #25d366; color: #fff; padding: 12px; border-radius: 10px; font-weight: 900; font-size: 0.9rem; border: none; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-    .btn-share-lost:hover { background: #1da851; }
+    .skeleton-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex; flex-direction: column; gap: 16px;
+      overflow: hidden; position: relative;
+    }
+    .skeleton-card::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(100deg, transparent 20%, rgba(60, 45, 30, 0.05) 50%, transparent 80%);
+      transform: translateX(-100%);
+      animation: shimmer 1.6s infinite;
+    }
+    @keyframes shimmer { 100% { transform: translateX(100%); } }
+    .sk-top { display: flex; align-items: center; gap: 14px; }
+    .sk-avatar { width: 54px; height: 54px; border-radius: 50%; background: var(--surface-3); flex-shrink: 0; }
+    .sk-lines { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .sk-line { height: 12px; border-radius: 6px; background: var(--surface-3); }
+    .sk-line.w-40 { width: 40%; }
+    .sk-line.w-25 { width: 25%; }
+    .sk-line.w-70 { width: 70%; }
+    .sk-bar { height: 42px; border-radius: var(--radius-sm); background: var(--surface-2); }
+    .sk-actions { display: flex; gap: 8px; }
+    .sk-btn { height: 38px; flex: 1; border-radius: var(--radius-sm); background: var(--surface-3); }
 
-    .badge-lost { background: #e63946; color: #fff; padding: 2px 8px; border-radius: 100px; font-size: 0.7rem; margin-left: 8px; vertical-align: middle; }
-    .loading { text-align: center; padding: 40px; color: #52606d; font-weight: 600; }
-    .error { background: #fdecec; color: #b81d1d; padding: 20px; border-radius: 12px; text-align: center; font-weight: 700; }
-    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #1f2933; color: #fff; padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 0.9rem; box-shadow: 0 6px 20px rgba(0,0,0,.25); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 2000; }
-    .toast.show { opacity: 1; }
+    .empty-state {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 56px 24px;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .empty-icon {
+      width: 58px; height: 58px; border-radius: 16px;
+      background: var(--surface-3); border: 1px solid var(--border);
+      display: grid; place-items: center;
+      color: var(--text-muted); margin-bottom: 6px;
+    }
+    .empty-icon svg { width: 26px; height: 26px; }
+    .empty-state h2 { font-size: var(--text-lg); font-weight: 800; letter-spacing: -0.015em; }
+    .empty-state p { font-size: var(--text-sm); color: var(--text-muted); max-width: 42ch; }
 
-    .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,.7); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1500; }
-    .modal-overlay.active { display: flex; }
-    .modal-card { background: #fff; border-radius: 20px; padding: 22px; width: 100%; max-width: 480px; box-shadow: 0 24px 60px rgba(0,0,0,.35); animation: pop .18s ease-out; }
-    @keyframes pop { from { transform: scale(.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .modal-head h3 { font-size: 1.08rem; font-weight: 900; }
-    .btn-close { background: #f0f2f5; border: none; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-weight: 800; color: #52606d; }
-    .btn-close:hover { background: #e4e7eb; }
+    .error-state {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .error-state strong { color: var(--accent-text); font-size: var(--text-base); }
+    .error-state small { color: var(--text-muted); font-family: var(--font-mono); font-size: var(--text-xs); }
 
-    .guardians-list { margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px; }
-    .guardian-item { background: #f8fafc; border: 1px solid #e4e7eb; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .guardian-role { font-weight: 800; font-size: 0.9rem; }
-    .guardian-id { font-size: 0.75rem; color: #7b8794; }
-    .invite-box { border-top: 1px solid #e4e7eb; padding-top: 14px; }
-    .invite-box h4 { font-size: 0.9rem; font-weight: 900; margin-bottom: 8px; }
+    .profile-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 14px;
+      transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .profile-card:hover { border-color: var(--border-strong); }
+    }
+    .profile-card.is-lost {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 1px var(--accent-border), var(--shadow-md);
+    }
+
+    .profile-head { display: flex; align-items: center; gap: 14px; }
+    .profile-avatar {
+      width: 54px; height: 54px; border-radius: 50%;
+      background: var(--surface-3); border: 1px solid var(--border-strong);
+      color: var(--text);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 1.25rem; flex-shrink: 0;
+      transition: background-color var(--dur-pop) var(--ease-out), border-color var(--dur-pop) var(--ease-out), color var(--dur-pop) var(--ease-out);
+    }
+    .profile-card.is-lost .profile-avatar {
+      background: var(--accent); border-color: var(--accent); color: #fff;
+    }
+    .profile-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .profile-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .profile-name { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.015em; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--safe); flex-shrink: 0; }
+    .profile-card.is-lost .status-dot {
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .profile-date { font-size: var(--text-xs); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+    .url-bar {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 6px 6px 12px;
+      flex-wrap: wrap;
+    }
+    .url-text {
+      flex: 1; min-width: 180px;
+      font-family: var(--font-mono); font-size: 0.76rem;
+      color: var(--text-muted); word-break: break-all; line-height: 1.35;
+    }
+    .url-tools { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+    .btn-mini {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 32px; padding: 0 10px; border-radius: 7px;
+      border: 1px solid transparent; background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit; font-size: var(--text-xs); font-weight: 600;
+      cursor: pointer; white-space: nowrap;
+      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
+    }
+    .btn-mini svg { width: 14px; height: 14px; }
+    .btn-mini:hover { background: var(--hover); color: var(--text); }
+    .btn-mini:active { transform: scale(0.96); }
+    .btn-mini.is-done { color: var(--safe-bright); background: var(--safe-soft); }
+
+    .profile-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .profile-actions .btn { flex: 1; min-width: 92px; min-height: 38px; font-size: var(--text-sm); padding-inline: 12px; }
+    .profile-actions .btn-icon { flex: 0 0 auto; width: 38px; min-width: 38px; padding: 0; }
+
+    .btn-lost-share {
+      width: 100%; min-height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--safe-border);
+      background: var(--safe-soft);
+      color: var(--safe-bright);
+      font-family: inherit; font-size: var(--text-sm); font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
+    }
+    .btn-lost-share svg { width: 15px; height: 15px; }
+    .btn-lost-share:hover { background: var(--safe-soft-hover); }
+    .btn-lost-share:active { transform: scale(0.98); }
+
+    .modal-card {
+      width: 100%; max-width: 460px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(10px) scale(0.97);
+      opacity: 0;
+      transition: transform var(--dur-modal) var(--ease-out), opacity var(--dur-modal) var(--ease-out);
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+    }
+    .modal-backdrop.is-open .modal-card { transform: none; opacity: 1; }
+
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px;
+    }
+    .modal-head h3 { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.015em; }
+    .modal-close {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--surface-3);
+      color: var(--text-muted);
+      display: grid; place-items: center;
+      cursor: pointer; flex-shrink: 0;
+      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
+    }
+    .modal-close:hover { background: var(--surface-4); color: var(--text); }
+    .modal-close:active { transform: scale(0.94); }
+    .modal-close svg { width: 15px; height: 15px; }
+
+    .modal-desc { font-size: var(--text-sm); color: var(--text-muted); line-height: 1.55; margin-bottom: 16px; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 16px; }
+    .modal-actions .btn { flex: 1; }
+
+    .qr-card { text-align: center; }
+    .qr-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: inline-flex; justify-content: center;
+      margin: 4px auto 12px;
+    }
+    .qr-box img { width: 220px; height: 220px; image-rendering: pixelated; }
+    .qr-url {
+      font-family: var(--font-mono); font-size: 0.72rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px; word-break: break-all;
+      margin-bottom: 14px;
+    }
+    .qr-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .qr-actions .btn { min-height: 40px; padding: 0 8px; font-size: var(--text-xs); }
+
+    .redeem-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      margin: 0 auto 12px;
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: grid; place-items: center;
+    }
+    .redeem-icon svg { width: 22px; height: 22px; }
+    .code-wrap { position: relative; }
+    .code-input {
+      width: 100%; height: 58px;
+      padding: 0 72px 0 16px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 1.35rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text);
+      transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+    }
+    .code-input::placeholder { color: var(--text-faint); letter-spacing: 0.08em; }
+    .code-input:focus {
+      outline: none;
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .paste-btn {
+      position: absolute; right: 8px; top: 50%;
+      transform: translateY(-50%);
+      height: 38px; padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-3);
+      color: var(--text-secondary);
+      font-family: inherit; font-size: var(--text-xs); font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out);
+    }
+    .paste-btn:hover { background: var(--surface-4); color: var(--text); }
+
+    .inline-msg {
+      margin-top: 10px; font-size: var(--text-sm); font-weight: 600; min-height: 20px;
+    }
+    .inline-msg.is-err { color: var(--accent-text); }
+    .inline-msg.is-ok { color: var(--safe-bright); }
+
+    .guardians-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .guardian-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .guardian-row strong { font-size: var(--text-sm); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .guardian-sub { font-size: var(--text-xs); color: var(--text-muted); margin-top: 2px; word-break: break-word; }
+    .guardian-id { font-family: var(--font-mono); font-size: 11px; color: var(--text-faint); margin-top: 2px; }
+    .tag-mini {
+      font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .tag-mini.primary { background: var(--safe-soft); color: var(--safe-bright); }
+    .tag-mini.you { background: var(--surface-4); color: var(--text-secondary); }
+
+    .invite-divider { border-top: 1px solid var(--border); margin: 16px 0; }
     .invite-row { display: flex; gap: 8px; }
-    .invite-row select { flex: 1; padding: 10px; border-radius: 8px; border: 1.5px solid #d9dee5; font-family: inherit; }
-    .invite-result { margin-top: 12px; background: #e7f6ec; color: #1b5e20; border-radius: 12px; padding: 14px; font-weight: 700; font-size: 0.92rem; word-break: break-all; }
-    .invite-result code { display: block; font-size: 1.35rem; letter-spacing: 2px; margin: 8px 0; text-align: center; background: #fff; border-radius: 8px; padding: 10px; border: 1px dashed #25d366; }
+    .invite-row .select { flex: 1; }
+    .invite-result {
+      margin-top: 12px;
+      background: var(--safe-soft);
+      border: 1px solid var(--safe-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+    .invite-code {
+      display: block; margin: 8px 0; padding: 10px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 1.25rem; font-weight: 700;
+      letter-spacing: 0.12em;
+      background: var(--bg);
+      border: 1px dashed var(--safe-border);
+      border-radius: var(--radius-sm);
+      color: var(--safe-bright);
+    }
     .invite-actions { display: flex; gap: 8px; margin-top: 10px; }
-    .hidden { display: none; }
+    .invite-actions .btn { flex: 1; min-height: 38px; font-size: var(--text-xs); }
 
-    .redeem-card { text-align: center; }
-    .redeem-icon { width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 18px; background: linear-gradient(160deg, #1d3557, #2a4a7a); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; box-shadow: 0 8px 20px rgba(29,53,87,.3); }
-    .redeem-desc { font-size: 0.92rem; color: #52606d; margin-bottom: 18px; }
-    .code-input-wrap { position: relative; margin-bottom: 14px; }
-    .code-input { width: 100%; padding: 16px 14px; text-align: center; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.45rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; border: 2px solid #d9dee5; border-radius: 14px; background: #f8fafc; color: #1f2933; transition: border-color .2s, background .2s, box-shadow .2s; }
-    .code-input::placeholder { color: #cbd2d9; letter-spacing: 2px; }
-    .code-input:focus { outline: none; border-color: #1d3557; background: #fff; box-shadow: 0 0 0 4px rgba(29,53,87,.12); }
-    .paste-btn { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: #e9edf2; border: none; border-radius: 8px; padding: 8px 10px; font-size: 0.78rem; font-weight: 800; color: #1d3557; cursor: pointer; }
-    .paste-btn:hover { background: #d9dee5; }
-    .btn-full { width: 100%; padding: 15px; border-radius: 12px; border: none; background: #1d3557; color: #fff; font-weight: 900; font-size: 1rem; cursor: pointer; font-family: inherit; transition: background .2s, transform .1s; }
-    .btn-full:hover { background: #274873; }
-    .btn-full:active { transform: scale(.99); }
-    .btn-full:disabled { opacity: .55; cursor: wait; }
-    .modal-msg { margin-top: 12px; font-size: 0.88rem; font-weight: 800; min-height: 20px; }
-    .modal-msg.err { color: #b81d1d; }
-    .modal-msg.ok { color: #1b5e20; }
-    .redeem-hint { margin-top: 14px; font-size: 0.8rem; color: #7b8794; }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px;
+      transform: translate(-50%, 12px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-size: var(--text-sm); font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0; pointer-events: none;
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+      z-index: var(--z-toast);
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 560px) {
+      .nav-brand span.brand-sub { display: none; }
+      .nav-actions .btn span { display: none; }
+      .nav-actions .btn { padding-inline: 12px; }
+      .qr-actions { grid-template-columns: 1fr; }
+      .profile-actions .btn { min-width: calc(50% - 4px); }
+      .profile-actions .btn-icon { min-width: 38px; flex: 0 0 auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .skeleton-card::after { animation: none; display: none; }
+      .modal-card, .modal-backdrop, .toast { transition-duration: 120ms !important; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .site-nav { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div>
-        <h1>🛡️ Zelo</h1>
-        <div class="tagline">Painel de perfis</div>
-      </div>
-      <div class="header-actions">
-        <button class="btn-primary btn-code" onclick="abrirModalCodigo()">🔗 Tenho um código</button>
-        <a href="configurador.html" class="btn-primary">+ Novo perfil</a>
-      </div>
-    </header>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
-    <div class="section-title">
-      <h2>Perfis criados</h2>
-      <span class="count" id="count">—</span>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="index.html">
+        <span class="nav-brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <div>
+          <h1>Zelo</h1>
+          <span class="brand-sub">Painel de perfis</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <button class="btn btn-secondary btn-sm" type="button" onclick="abrirModalCodigo()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Código</span>
+        </button>
+        <a class="btn btn-primary btn-sm" href="configurador.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Novo perfil</span>
+        </a>
+        <button class="btn btn-ghost btn-sm" type="button" title="Sair" onclick="fazerLogout()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sair</span>
+        </button>
+      </div>
     </div>
-    <div id="list"><div class="loading">Carregando perfis...</div></div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="container">
+      <div class="page-head">
+        <div class="page-title-wrap">
+          <div class="page-title-row">
+            <h2 class="page-title">Perfis criados</h2>
+            <span class="count-pill" id="count">—</span>
+          </div>
+          <p class="page-sub">Cada perfil gera uma página pública de emergência vinculada à tag NFC.</p>
+        </div>
+      </div>
+
+      <div id="list" class="profiles-list" aria-live="polite">
+        <div class="skeleton-card">
+          <div class="sk-top">
+            <div class="sk-avatar"></div>
+            <div class="sk-lines">
+              <div class="sk-line w-40"></div>
+              <div class="sk-line w-25"></div>
+            </div>
+          </div>
+          <div class="sk-bar"></div>
+          <div class="sk-actions">
+            <div class="sk-btn"></div><div class="sk-btn"></div><div class="sk-btn"></div>
+          </div>
+        </div>
+        <div class="skeleton-card">
+          <div class="sk-top">
+            <div class="sk-avatar"></div>
+            <div class="sk-lines">
+              <div class="sk-line w-40"></div>
+              <div class="sk-line w-25"></div>
+            </div>
+          </div>
+          <div class="sk-bar"></div>
+          <div class="sk-actions">
+            <div class="sk-btn"></div><div class="sk-btn"></div><div class="sk-btn"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle" aria-hidden="true">
+    <div class="modal-card qr-card">
+      <div class="modal-head">
+        <h3 id="qrTitle">QR Code</h3>
+        <button class="modal-close" type="button" onclick="fecharQRCode()" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="modal-desc" style="margin-bottom:12px;">Plano B para celulares sem NFC ou com NFC desligado. Imprima e cole na mochila.</p>
+      <div class="qr-box"><img id="qrImage" alt="QR Code do perfil"></div>
+      <div class="qr-url" id="qrUrl"></div>
+      <div class="qr-actions">
+        <button class="btn btn-primary" type="button" onclick="baixarQR()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Baixar PNG
+        </button>
+        <button class="btn btn-secondary" type="button" onclick="imprimirQR()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Imprimir
+        </button>
+        <button class="btn btn-secondary" type="button" onclick="copiarQRUrl()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiar
+        </button>
+      </div>
+    </div>
   </div>
 
-  <div class="toast" id="toast"></div>
-
-  <!-- Modal Responsáveis -->
-  <div class="modal-overlay" id="guardiansModal">
+  <div class="modal-backdrop" id="redeemModal" role="dialog" aria-modal="true" aria-labelledby="redeemTitle" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 id="guardiansTitle">Responsáveis</h3>
-        <button class="btn-close" onclick="fecharModalResponsaveis()">✕</button>
+        <h3 id="redeemTitle">Vincular criança</h3>
+        <button class="modal-close" type="button" onclick="fecharModalCodigo()" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
-      <div class="guardians-list" id="guardiansList"></div>
-      <div class="invite-box">
-        <h4>Convidar outro responsável</h4>
-        <div class="invite-row">
-          <select id="inviteRole">
-            <option value="Mãe">Mãe</option>
-            <option value="Pai">Pai</option>
-            <option value="Avó/Avô">Avó/Avô</option>
-            <option value="Babá">Babá</option>
-            <option value="Outro">Outro</option>
-          </select>
-          <button class="btn btn-view" onclick="gerarConvite()">Gerar código</button>
-        </div>
-        <div id="inviteResult" class="invite-result hidden"></div>
+      <div class="redeem-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
       </div>
-    </div>
-  </div>
-
-  <!-- Modal Vincular por Código -->
-  <div class="modal-overlay" id="redeemModal">
-    <div class="modal-card redeem-card">
-      <div class="modal-head">
-        <h3>Vincular criança</h3>
-        <button class="btn-close" onclick="fecharModalCodigo()">✕</button>
-      </div>
-      <div class="redeem-icon">🔗</div>
-      <p class="redeem-desc">Digite o código de convite enviado pelo outro responsável para adicionar o perfil da criança ao seu painel.</p>
-      <form id="redeemForm">
-        <div class="code-input-wrap">
+      <p class="modal-desc" style="text-align:center;">Digite o código de convite enviado pelo outro responsável para adicionar o perfil ao seu painel.</p>
+      <form id="redeemForm" novalidate>
+        <div class="code-wrap">
           <input type="text" id="redeemInput" class="code-input" placeholder="ZELO-XXXX" maxlength="12" autocomplete="off" spellcheck="false" required>
           <button type="button" class="paste-btn" onclick="colarCodigo()">Colar</button>
         </div>
-        <button type="submit" class="btn-full" id="btnRedeem">Vincular perfil</button>
-        <div class="modal-msg" id="redeemMsg"></div>
+        <button type="submit" class="btn btn-primary" id="btnRedeem" style="width:100%; margin-top:12px;">Vincular perfil</button>
+        <div class="inline-msg" id="redeemMsg" aria-live="polite"></div>
       </form>
-      <div class="redeem-hint">O código tem o formato <strong>ZELO-XXXX</strong> e expira em 7 dias.</div>
+      <p style="font-size:var(--text-xs); color:var(--text-faint); text-align:center; margin-top:8px;">Formato <strong>ZELO-XXXX</strong> · expira em 7 dias · uso único</p>
     </div>
   </div>
+
+  <div class="modal-backdrop" id="guardiansModal" role="dialog" aria-modal="true" aria-labelledby="guardiansTitle" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="guardiansTitle">Responsáveis</h3>
+        <button class="modal-close" type="button" onclick="fecharModalResponsaveis()" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="guardians-list" id="guardiansList">
+        <div class="skeleton-card" style="padding:12px;">
+          <div class="sk-top">
+            <div class="sk-avatar" style="width:36px;height:36px;"></div>
+            <div class="sk-lines"><div class="sk-line w-40"></div><div class="sk-line w-70"></div></div>
+          </div>
+        </div>
+      </div>
+      <div id="guardiansNote" class="inline-msg" style="text-align:center; margin-bottom:8px;"></div>
+
+      <div class="invite-divider"></div>
+      <h4 style="font-size:var(--text-sm); font-weight:700; margin-bottom:10px;">Convidar outro responsável</h4>
+      <div class="invite-row">
+        <select id="inviteRole" class="select" aria-label="Papel do responsável">
+          <option value="Mãe">Mãe</option>
+          <option value="Pai">Pai</option>
+          <option value="Avó/Avô">Avó/Avô</option>
+          <option value="Babá">Babá</option>
+          <option value="Outro">Outro</option>
+        </select>
+        <button class="btn btn-secondary" type="button" onclick="gerarConvite()">Gerar código</button>
+      </div>
+      <div id="inviteResult" class="invite-result hidden"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="lostModal" role="dialog" aria-modal="true" aria-labelledby="lostTitle" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="lostTitle">Marcar como perdido</h3>
+        <button class="modal-close" type="button" onclick="fecharModalPerdido()" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="modal-desc" id="lostDesc">Informe onde a criança foi vista por último. O alerta será publicado imediatamente no mural público.</p>
+      <div class="field">
+        <label class="field-label" for="lostLocation">Último local visto</label>
+        <input type="text" id="lostLocation" class="input" placeholder="Ex.: Escola Municipal, saída às 17h" maxlength="140">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" onclick="fecharModalPerdido()">Cancelar</button>
+        <button class="btn btn-primary" type="button" id="btnConfirmLost" onclick="confirmarPerdido()">Publicar alerta</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="confirmTitle">Confirmar</h3>
+        <button class="modal-close" type="button" onclick="fecharConfirmacao()" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="modal-desc" id="confirmDesc" style="margin-bottom:0;"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" onclick="fecharConfirmacao()">Cancelar</button>
+        <button class="btn btn-primary" type="button" id="btnConfirmOk">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 
   <script type="module">
     import {
       supabase, listProfiles, deleteProfile, markAsLost, markAsFound,
-      createInvite, redeemInvite, listGuardians
+      createInvite, redeemInvite, listGuardians, removeGuardian, logout
     } from './supabase.js';
 
-    const list = document.getElementById('list');
-    const count = document.getElementById('count');
-    const toast = document.getElementById('toast');
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) {
+      window.location.href = 'login.html';
+      throw new Error('Sem sessão');
+    }
+    supabase.auth.onAuthStateChange(function (event, s) {
+      if (event === 'SIGNED_OUT' || !s) window.location.href = 'login.html';
+    });
 
-    let currentUserId = null;
+    const list = document.getElementById('list');
+    const countEl = document.getElementById('count');
+    const toastEl = document.getElementById('toast');
+
+    let currentUserId = session.user.id;
     let currentGuardianProfileId = null;
     let currentGuardianProfileName = '';
+    let currentGuardiansCache = [];
+    let currentIsPrimaryViewer = false;
+    let currentQR = { url: '', name: '', dataUrl: '' };
+    let pendingLostId = null;
+
+    const IC = {
+      copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+      check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+      qr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>',
+      share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
+      eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+      edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+      alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+      safe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+      users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>'
+    };
 
     function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2200);
+      toastEl.textContent = msg;
+      toastEl.classList.add('is-show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(function () { toastEl.classList.remove('is-show'); }, 2200);
     }
 
     function escape(s) {
-      return String(s ?? '').replace(/[&<>"']/g, function(c) {
+      return String(s ?? '').replace(/[&<>"']/g, function (c) {
         return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
       });
     }
 
-    async function initUser() {
-      const { data: { user } } = await supabase.auth.getUser();
-      currentUserId = user ? user.id : null;
+    function formatDate(iso) {
+      try { return new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }); }
+      catch { return ''; }
     }
 
     async function copiarTexto(texto, msgSucesso) {
@@ -206,237 +668,476 @@
         } else {
           const ta = document.createElement('textarea');
           ta.value = texto;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); document.body.removeChild(ta);
         }
         showToast(msgSucesso || 'Copiado!');
-      } catch (e) {
+        return true;
+      } catch {
         showToast('Não foi possível copiar.');
+        return false;
       }
     }
 
-    // Compartilhamento nativo (celular) com fallback para WhatsApp (desktop)
     async function compartilhar(texto, titulo) {
       if (navigator.share) {
-        try {
-          await navigator.share({ title: titulo || 'Zelo', text: texto });
-          return;
-        } catch (err) {
-          if (err && err.name === 'AbortError') return; // usuário cancelou
-        }
+        try { await navigator.share({ title: titulo || 'Zelo', text: texto }); return; }
+        catch (err) { if (err && err.name === 'AbortError') return; }
       }
-      const waUrl = 'https://wa.me/?text=' + encodeURIComponent(texto);
-      window.open(waUrl, '_blank');
+      window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank');
     }
+
+    window.fazerLogout = async function () {
+      const ok = await confirmarAcao({
+        title: 'Sair da conta',
+        desc: 'Você precisará entrar novamente para acessar o painel.',
+        okLabel: 'Sair',
+        danger: true
+      });
+      if (!ok) return;
+      try {
+        await logout();
+        window.location.href = 'login.html';
+      } catch (e) { showToast('Erro ao sair: ' + e.message); }
+    };
 
     async function load() {
       try {
         const profiles = await listProfiles();
-        count.textContent = profiles.length;
+        countEl.textContent = profiles.length;
 
         if (!profiles.length) {
-          list.innerHTML = '<div class="empty">' +
-            '<div class="icon">🎒</div>' +
-            '<h3>Nenhum perfil ainda</h3>' +
-            '<p>Crie o primeiro perfil ou use um código de convite para acessar o perfil de uma criança.</p>' +
-            '<a href="configurador.html" class="btn btn-view">Criar primeiro perfil</a>' +
-          '</div>';
+          list.innerHTML =
+            '<div class="empty-state">' +
+              '<div class="empty-icon" aria-hidden="true">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10"/><path d="M20 10V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v4"/><path d="M2 10h20"/><path d="M9 14h6"/></svg>' +
+              '</div>' +
+              '<h2>Nenhum perfil ainda</h2>' +
+              '<p>Crie o primeiro perfil para gerar a página de emergência e o link da tag NFC. Se outra pessoa já criou, use um código de convite.</p>' +
+              '<div style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap; justify-content:center;">' +
+                '<a class="btn btn-primary" href="configurador.html">Criar primeiro perfil</a>' +
+                '<button class="btn btn-secondary" type="button" onclick="abrirModalCodigo()">Tenho um código</button>' +
+              '</div>' +
+            '</div>';
           return;
         }
 
-        list.innerHTML = profiles.map(function(p) {
+        list.innerHTML = profiles.map(function (p) {
           const name = p.child_name || 'Sem nome';
           const initial = name.charAt(0).toUpperCase();
           const date = new Date(p.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
           const url = location.origin + '/emergencia.html?id=' + p.id;
+          const isLost = Boolean(p.is_lost);
 
-          const isLost = p.is_lost;
-          const badgeLost = isLost ? '<span class="badge-lost">PERDIDO</span>' : '';
+          const actionBtn = isLost
+            ? '<button class="btn btn-success" type="button" data-found="' + p.id + '">' + IC.safe + ' Seguro</button>'
+            : '<button class="btn btn-danger" type="button" data-lost="' + p.id + '" data-name="' + escape(name) + '">' + IC.alert + ' Perdido</button>';
 
-          let btnAction = '';
-          if (isLost) {
-            btnAction = '<button class="btn btn-safe" data-found="' + p.id + '">✅ Seguro</button>';
-          } else {
-            btnAction = '<button class="btn btn-lost" data-lost="' + p.id + '">🚨 Perdido</button>';
-          }
-
-          const lostShareBtn = isLost
-            ? '<button class="btn-share-lost" data-share-lost="' + p.id + '" data-name="' + escape(name) + '">📤 Compartilhar alerta</button>'
+          const lostShare = isLost
+            ? '<button class="btn-lost-share" type="button" data-share-lost="' + p.id + '" data-name="' + escape(name) + '">' + IC.share + ' Compartilhar alerta de desaparecimento</button>'
             : '';
 
-          const borderStyle = isLost ? 'border: 2px solid #e63946;' : '';
-          const avatarBg = isLost ? 'background: #e63946;' : '';
+          const badge = isLost ? '<span class="badge badge-lost">PERDIDO</span>' : '';
 
-          return '<div class="profile" style="' + borderStyle + '">' +
-              '<div class="profile-top">' +
-                '<div class="profile-avatar" style="' + avatarBg + '">' + escape(initial) + '</div>' +
-                '<div class="profile-info">' +
-                  '<div class="profile-name">' + escape(name) + ' ' + badgeLost + '</div>' +
-                  '<div class="profile-date">Criado em ' + date + '</div>' +
+          return '<article class="profile-card' + (isLost ? ' is-lost' : '') + '" data-id="' + p.id + '">' +
+            '<div class="profile-head">' +
+              '<div class="profile-avatar" aria-hidden="true">' + escape(initial) + '</div>' +
+              '<div class="profile-meta">' +
+                '<div class="profile-name-row">' +
+                  '<span class="profile-name">' + escape(name) + '</span>' +
+                  badge +
+                  '<span class="status-dot" title="' + (isLost ? 'Perdido' : 'Seguro') + '"></span>' +
                 '</div>' +
+                '<span class="profile-date">Criado em ' + date + '</span>' +
               '</div>' +
+            '</div>' +
 
-              '<div class="url-box">' +
-                '<div class="url-text">' + escape(url) + '</div>' +
-                '<div class="url-actions">' +
-                  '<button class="btn-mini" data-copy-url="' + escape(url) + '">📋 Copiar link</button>' +
-                  '<button class="btn-mini share" data-share-url="' + escape(url) + '" data-name="' + escape(name) + '">📤 Compartilhar</button>' +
-                '</div>' +
+            '<div class="url-bar">' +
+              '<span class="url-text">' + escape(url) + '</span>' +
+              '<div class="url-tools">' +
+                '<button class="btn-mini" type="button" data-copy-url="' + escape(url) + '">' + IC.copy + ' Copiar</button>' +
+                '<button class="btn-mini" type="button" data-qr-url="' + escape(url) + '" data-name="' + escape(name) + '">' + IC.qr + ' QR</button>' +
+                '<button class="btn-mini" type="button" data-share-url="' + escape(url) + '" data-name="' + escape(name) + '">' + IC.share + ' Enviar</button>' +
               '</div>' +
+            '</div>' +
 
-              lostShareBtn +
+            lostShare +
 
-              '<div class="profile-actions">' +
-                '<a href="' + url + '" target="_blank" class="btn btn-view">👁️ Abrir</a>' +
-                '<a href="configurador.html?id=' + p.id + '" class="btn btn-edit">✏️ Editar</a>' +
-                btnAction +
-                '<button class="btn btn-guardians" data-guardians="' + p.id + '" data-name="' + escape(name) + '">👥</button>' +
-                '<button class="btn btn-del" data-del="' + p.id + '">🗑️</button>' +
-              '</div>' +
-            '</div>';
+            '<div class="profile-actions">' +
+              '<a class="btn btn-primary" href="' + url + '" target="_blank" rel="noopener">' + IC.eye + ' Abrir</a>' +
+              '<a class="btn btn-secondary" href="configurador.html?id=' + p.id + '">' + IC.edit + ' Editar</a>' +
+              actionBtn +
+              '<button class="btn btn-secondary btn-icon" type="button" title="Responsáveis" aria-label="Responsáveis por ' + escape(name) + '" data-guardians="' + p.id + '" data-name="' + escape(name) + '">' + IC.users + '</button>' +
+              '<button class="btn btn-danger btn-icon" type="button" title="Excluir" aria-label="Excluir ' + escape(name) + '" data-del="' + p.id + '" data-name="' + escape(name) + '">' + IC.trash + '</button>' +
+            '</div>' +
+          '</article>';
         }).join('');
 
-        list.querySelectorAll('[data-copy-url]').forEach(function(btn) {
-          btn.addEventListener('click', function() {
-            copiarTexto(btn.dataset.copyUrl, 'Link da tag copiado!');
-          });
-        });
-
-        list.querySelectorAll('[data-share-url]').forEach(function(btn) {
-          btn.addEventListener('click', function() {
-            const name = btn.dataset.name || 'Criança';
-            const url = btn.dataset.shareUrl;
-            compartilhar(
-              'Perfil de emergência de *' + name + '* no Zelo:\n' + url,
-              'Perfil de emergência — ' + name
-            );
-          });
-        });
-
-        list.querySelectorAll('[data-share-lost]').forEach(function(btn) {
-          btn.addEventListener('click', function() {
-            const name = btn.dataset.name || 'Criança';
-            const alertUrl = location.origin + '/alerta.html?id=' + btn.dataset.shareLost;
-            compartilhar(
-              '🚨 ATENÇÃO: *' + name + '* está desaparecido(a)!\n' +
-              'Se tiver informações, acesse o alerta e compartilhe:\n' + alertUrl,
-              '🚨 Criança desaparecida — ' + name
-            );
-          });
-        });
-
-        list.querySelectorAll('[data-del]').forEach(function(btn) {
-          btn.addEventListener('click', async function() {
-            if (!confirm('Remover este perfil? A tag NFC apontará para uma página vazia.')) return;
-            try {
-              await deleteProfile(btn.dataset.del);
-              showToast('Perfil removido.');
-              load();
-            } catch (e) { showToast('Erro: ' + e.message); }
-          });
-        });
-
-        list.querySelectorAll('[data-lost]').forEach(function(btn) {
-          btn.addEventListener('click', async function() {
-            const loc = prompt("Onde a criança foi vista por último? (Ex: Escola, Shopping)");
-            if (loc === null) return;
-            try {
-              btn.textContent = 'Salvando...';
-              await markAsLost(btn.dataset.lost, loc);
-              load();
-            } catch (e) { alert('Erro ao marcar como perdido: ' + e.message); }
-          });
-        });
-
-        list.querySelectorAll('[data-found]').forEach(function(btn) {
-          btn.addEventListener('click', async function() {
-            if (!confirm('Confirmar que a criança está em segurança?')) return;
-            try {
-              btn.textContent = 'Salvando...';
-              await markAsFound(btn.dataset.found);
-              load();
-            } catch (e) { alert('Erro ao marcar como seguro: ' + e.message); }
-          });
-        });
-
-        list.querySelectorAll('[data-guardians]').forEach(function(btn) {
-          btn.addEventListener('click', function() {
-            abrirModalResponsaveis(btn.dataset.guardians, btn.dataset.name || 'Criança');
-          });
-        });
-
+        bindCardEvents();
       } catch (e) {
-        list.innerHTML = '<div class="error">Erro ao carregar perfis.<br><small>' + escape(e.message) + '</small></div>';
+        list.innerHTML =
+          '<div class="error-state">' +
+            '<strong>Não foi possível carregar os perfis</strong>' +
+            '<small>' + escape(e.message) + '</small>' +
+            '<button class="btn btn-secondary btn-sm" type="button" onclick="location.reload()">Tentar novamente</button>' +
+          '</div>';
       }
     }
 
-    window.abrirModalResponsaveis = async function(profileId, name) {
+    function bindCardEvents() {
+      list.querySelectorAll('[data-copy-url]').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+          const ok = await copiarTexto(btn.dataset.copyUrl, 'Link da tag copiado!');
+          if (ok) {
+            const old = btn.innerHTML;
+            btn.classList.add('is-done');
+            btn.innerHTML = IC.check + ' Copiado';
+            setTimeout(function () { btn.classList.remove('is-done'); btn.innerHTML = old; }, 1600);
+          }
+        });
+      });
+
+      list.querySelectorAll('[data-qr-url]').forEach(function (btn) {
+        btn.addEventListener('click', function () { abrirQRCode(btn.dataset.qrUrl, btn.dataset.name || 'Criança'); });
+      });
+
+      list.querySelectorAll('[data-share-url]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          compartilhar(
+            'Perfil de emergência de *' + (btn.dataset.name || 'Criança') + '* no Zelo:\n' + btn.dataset.shareUrl,
+            'Perfil de emergência — ' + (btn.dataset.name || '')
+          );
+        });
+      });
+
+      list.querySelectorAll('[data-share-lost]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const name = btn.dataset.name || 'Criança';
+          const alertUrl = location.origin + '/alerta.html?id=' + btn.dataset.shareLost;
+          compartilhar(
+            '🚨 ATENÇÃO: *' + name + '* está desaparecido(a)!\nSe tiver informações, acesse o alerta e compartilhe:\n' + alertUrl,
+            '🚨 Criança desaparecida — ' + name
+          );
+        });
+      });
+
+      list.querySelectorAll('[data-del]').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+          const name = btn.dataset.name || 'esta criança';
+          const ok = await confirmarAcao({
+            title: 'Excluir perfil',
+            desc: 'Remover o perfil de ' + name + '? A tag NFC passará a apontar para uma página vazia.',
+            okLabel: 'Excluir',
+            danger: true
+          });
+          if (!ok) return;
+          try {
+            btn.disabled = true;
+            await deleteProfile(btn.dataset.del);
+            showToast('Perfil removido.');
+            load();
+          } catch (e) { btn.disabled = false; showToast('Erro: ' + e.message); }
+        });
+      });
+
+      list.querySelectorAll('[data-lost]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          abrirModalPerdido(btn.dataset.lost, btn.dataset.name || 'Criança');
+        });
+      });
+
+      list.querySelectorAll('[data-found]').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+          const ok = await confirmarAcao({
+            title: 'Marcar como seguro',
+            desc: 'Confirmar que a criança está em segurança? O alerta sairá do mural público e irá para a aba de encontradas.',
+            okLabel: 'Confirmar seguro'
+          });
+          if (!ok) return;
+          try {
+            btn.disabled = true;
+            btn.textContent = 'Salvando...';
+            await markAsFound(btn.dataset.found);
+            showToast('Criança marcada como segura.');
+            load();
+          } catch (e) { btn.disabled = false; showToast('Erro: ' + e.message); }
+        });
+      });
+
+      list.querySelectorAll('[data-guardians]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          abrirModalResponsaveis(btn.dataset.guardians, btn.dataset.name || 'Criança');
+        });
+      });
+    }
+
+    const modalStack = [];
+
+    function openModal(el) {
+      modalStack.push(el);
+      el.classList.add('is-open');
+      el.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.overflow = 'hidden';
+      const focusable = el.querySelector('button, [href], input, select, textarea');
+      if (focusable) setTimeout(function () { focusable.focus({ preventScroll: true }); }, 60);
+    }
+
+    function closeModal(el) {
+      el.classList.remove('is-open');
+      el.setAttribute('aria-hidden', 'true');
+      const i = modalStack.indexOf(el);
+      if (i >= 0) modalStack.splice(i, 1);
+      if (!modalStack.length) document.documentElement.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modalStack.length) {
+        closeModal(modalStack[modalStack.length - 1]);
+      }
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach(function (backdrop) {
+      backdrop.addEventListener('click', function (e) {
+        if (e.target === backdrop) closeModal(backdrop);
+      });
+    });
+
+    let confirmResolver = null;
+    function confirmarAcao(opts) {
+      return new Promise(function (resolve) {
+        confirmResolver = resolve;
+        document.getElementById('confirmTitle').textContent = opts.title || 'Confirmar';
+        document.getElementById('confirmDesc').textContent = opts.desc || '';
+        const okBtn = document.getElementById('btnConfirmOk');
+        okBtn.textContent = opts.okLabel || 'Confirmar';
+        okBtn.onclick = function () {
+          closeModal(document.getElementById('confirmModal'));
+          confirmResolver = null;
+          resolve(true);
+        };
+        openModal(document.getElementById('confirmModal'));
+      });
+    }
+    window.fecharConfirmacao = function () {
+      closeModal(document.getElementById('confirmModal'));
+      if (confirmResolver) { confirmResolver(false); confirmResolver = null; }
+    };
+
+    window.abrirModalPerdido = function (profileId, name) {
+      pendingLostId = profileId;
+      document.getElementById('lostTitle').textContent = 'Marcar ' + name + ' como perdido';
+      document.getElementById('lostDesc').textContent = 'Informe onde ' + name + ' foi visto(a) por último. O alerta será publicado imediatamente no mural público.';
+      const input = document.getElementById('lostLocation');
+      input.value = '';
+      openModal(document.getElementById('lostModal'));
+    };
+    window.fecharModalPerdido = function () {
+      pendingLostId = null;
+      closeModal(document.getElementById('lostModal'));
+    };
+    window.confirmarPerdido = async function () {
+      if (!pendingLostId) return;
+      const loc = document.getElementById('lostLocation').value.trim() || 'Local não informado';
+      const btn = document.getElementById('btnConfirmLost');
+      btn.disabled = true; btn.textContent = 'Publicando...';
+      try {
+        await markAsLost(pendingLostId, loc);
+        fecharModalPerdido();
+        showToast('Alerta publicado no mural.');
+        load();
+      } catch (e) {
+        showToast('Erro ao marcar como perdido: ' + e.message);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Publicar alerta';
+      }
+    };
+
+    window.abrirQRCode = async function (url, name) {
+      currentQR = { url, name, dataUrl: '' };
+      document.getElementById('qrTitle').textContent = 'QR Code — ' + name;
+      document.getElementById('qrUrl').textContent = url;
+      const img = document.getElementById('qrImage');
+      img.removeAttribute('src');
+      openModal(document.getElementById('qrModal'));
+
+      try {
+        const dataUrl = await QRCode.toDataURL(url, {
+          width: 800, margin: 2, errorCorrectionLevel: 'M',
+          color: { dark: '#09090b', light: '#ffffff' }
+        });
+        currentQR.dataUrl = dataUrl;
+        img.src = dataUrl;
+      } catch (e) {
+        document.getElementById('qrUrl').textContent = 'Erro ao gerar QR: ' + e.message;
+      }
+    };
+    window.fecharQRCode = function () { closeModal(document.getElementById('qrModal')); };
+    window.baixarQR = function () {
+      if (!currentQR.dataUrl) return showToast('QR ainda não carregado.');
+      const slug = (currentQR.name || 'crianca').toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const a = document.createElement('a');
+      a.href = currentQR.dataUrl;
+      a.download = 'zelo-qrcode-' + slug + '.png';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    };
+    window.copiarQRUrl = function () { copiarTexto(currentQR.url, 'Link copiado!'); };
+
+    window.imprimirQR = function () {
+      if (!currentQR.dataUrl) return showToast('QR ainda não carregado.');
+      const w = window.open('', '_blank', 'width=700,height=900');
+      if (!w) return showToast('Permita pop-ups para imprimir.');
+      const parts = [
+        '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">',
+        '<title>Zelo — QR Code<\/title><style>',
+        'body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;padding:40px 20px;color:#111827}',
+        '.card{max-width:480px;margin:0 auto;border:2px solid #e5e7eb;border-radius:24px;padding:28px 24px}',
+        '.brand{font-weight:900;font-size:1.1rem;color:#b81d1d;letter-spacing:.5px;margin-bottom:6px}',
+        'h1{font-size:1.7rem;font-weight:900;margin:8px 0 4px}',
+        '.sub{color:#4b5563;font-size:.95rem;margin-bottom:18px}',
+        'img{width:280px;height:280px;max-width:100%;display:block;margin:0 auto 16px}',
+        '.url{font-family:monospace;font-size:.72rem;word-break:break-all;color:#374151;margin-bottom:14px}',
+        '.foot{font-size:.85rem;color:#6b7280;line-height:1.5}',
+        'strong{color:#111827}',
+        '<\/style><\/head><body><div class="card">',
+        '<div class="brand">🛡️ ZELO • CONTATO DE EMERGÊNCIA<\/div>',
+        '<h1>' + escape(currentQR.name) + '<\/h1>',
+        '<div class="sub">Aponte a câmera do celular para o QR Code<\/div>',
+        '<img src="' + currentQR.dataUrl + '" alt="QR Code">',
+        '<div class="url">' + escape(currentQR.url) + '<\/div>',
+        '<div class="foot">Se esta mochila foi encontrada, escaneie o QR Code para ver os contatos dos pais e as informações médicas importantes.<br><strong>Zelo — Tecnologia que acolhe<\/strong><\/div>',
+        '<\/div><\/body><\/html>'
+      ];
+      w.document.write(parts.join(''));
+      w.document.close();
+      setTimeout(function () { w.focus(); w.print(); }, 300);
+    };
+
+    window.abrirModalResponsaveis = async function (profileId, name) {
       currentGuardianProfileId = profileId;
       currentGuardianProfileName = name;
       document.getElementById('guardiansTitle').textContent = 'Responsáveis por ' + name;
       document.getElementById('inviteResult').classList.add('hidden');
-      document.getElementById('guardiansList').innerHTML = '<div class="loading">Carregando...</div>';
-      document.getElementById('guardiansModal').classList.add('active');
+      document.getElementById('guardiansNote').textContent = '';
+      document.getElementById('guardiansList').innerHTML =
+        '<div style="color:var(--text-muted);font-size:var(--text-sm);padding:12px 0;">Carregando responsáveis...</div>';
+      openModal(document.getElementById('guardiansModal'));
 
       try {
         const guardians = await listGuardians(profileId);
-        if (!guardians.length) {
-          document.getElementById('guardiansList').innerHTML = '<div style="color:#7b8794;font-size:0.9rem;">Nenhum responsável encontrado.</div>';
+        currentGuardiansCache = guardians || [];
+        currentIsPrimaryViewer = currentGuardiansCache.some(function (g) { return g.user_id === currentUserId && g.is_primary; });
+
+        if (!currentGuardiansCache.length) {
+          document.getElementById('guardiansList').innerHTML = '<div style="color:var(--text-muted);font-size:var(--text-sm);">Nenhum responsável encontrado.</div>';
           return;
         }
-        document.getElementById('guardiansList').innerHTML = guardians.map(function(g) {
+
+        document.getElementById('guardiansList').innerHTML = currentGuardiansCache.map(function (g) {
           const isMe = g.user_id === currentUserId;
+          const roleLabel = g.is_primary ? 'Responsável Principal' : (g.role || 'Responsável');
+          const badgePrimary = g.is_primary ? '<span class="tag-mini primary">Principal</span>' : '';
+          const badgeYou = isMe ? '<span class="tag-mini you">você</span>' : '';
+          const displayName = g.full_name || '';
+          const email = g.email || 'E-mail não disponível';
+          const meta = displayName ? (escape(displayName) + ' • ' + escape(email)) : escape(email);
           const shortId = g.user_id ? g.user_id.substring(0, 8) : '';
-          return '<div class="guardian-item">' +
+          const since = g.created_at ? ' • desde ' + formatDate(g.created_at) : '';
+
+          let removeBtn = '';
+          if (currentIsPrimaryViewer && !g.is_primary) {
+            removeBtn = '<button class="btn btn-danger btn-sm" type="button" data-remove-guardian="' + escape(g.user_id) + '" data-label="' + escape(displayName || email) + '">' + IC.trash + ' Remover</button>';
+          }
+
+          return '<div class="guardian-row">' +
             '<div>' +
-              '<div class="guardian-role">' + escape(g.role || 'Responsável') + (isMe ? ' (você)' : '') + '</div>' +
-              '<div class="guardian-id">ID: ' + escape(shortId) + '…</div>' +
+              '<strong>' + escape(roleLabel) + badgePrimary + badgeYou + '</strong>' +
+              '<div class="guardian-sub">' + meta + '</div>' +
+              '<div class="guardian-id">ID: ' + escape(shortId) + '…' + since + '</div>' +
             '</div>' +
+            removeBtn +
           '</div>';
         }).join('');
+
+        const noteEl = document.getElementById('guardiansNote');
+        if (!currentIsPrimaryViewer) {
+          noteEl.textContent = 'Somente o responsável principal pode remover outros responsáveis.';
+          noteEl.style.color = 'var(--text-muted)';
+        }
+
+        document.querySelectorAll('[data-remove-guardian]').forEach(function (btn) {
+          btn.addEventListener('click', async function () {
+            const targetUserId = btn.dataset.removeGuardian;
+            const label = btn.dataset.label || 'este responsável';
+            const ok = await confirmarAcao({
+              title: 'Remover responsável',
+              desc: 'Remover ' + label + ' como responsável por ' + currentGuardianProfileName + '? Essa pessoa deixará de ver e editar este perfil.',
+              okLabel: 'Remover',
+              danger: true
+            });
+            if (!ok) return;
+            try {
+              btn.disabled = true; btn.textContent = 'Removendo...';
+              await removeGuardian(currentGuardianProfileId, targetUserId);
+              showToast('Responsável removido.');
+              abrirModalResponsaveis(currentGuardianProfileId, currentGuardianProfileName);
+            } catch (e) {
+              btn.disabled = false; btn.textContent = 'Remover';
+              showToast('Erro ao remover: ' + e.message);
+            }
+          });
+        });
       } catch (e) {
-        document.getElementById('guardiansList').innerHTML = '<div style="color:#b81d1d;">Erro: ' + escape(e.message) + '</div>';
+        document.getElementById('guardiansList').innerHTML = '<div class="inline-msg is-err">Erro: ' + escape(e.message) + '</div>';
       }
     };
 
-    window.fecharModalResponsaveis = function() {
-      document.getElementById('guardiansModal').classList.remove('active');
+    window.fecharModalResponsaveis = function () {
+      closeModal(document.getElementById('guardiansModal'));
       currentGuardianProfileId = null;
     };
 
-    window.gerarConvite = async function() {
+    window.gerarConvite = async function () {
       if (!currentGuardianProfileId) return;
       const role = document.getElementById('inviteRole').value;
       const resultEl = document.getElementById('inviteResult');
       try {
         const invite = await createInvite(currentGuardianProfileId, role);
+        const code = invite.code;
         resultEl.classList.remove('hidden');
-        resultEl.style.background = '#e7f6ec';
-        resultEl.style.color = '#1b5e20';
-        resultEl.innerHTML = 'Código de convite gerado:' +
-          '<code>' + escape(invite.code) + '</code>' +
+        resultEl.innerHTML =
+          'Código de convite gerado:' +
+          '<code class="invite-code">' + escape(code) + '</code>' +
           'Válido por 7 dias e de uso único. Compartilhe com o outro responsável.' +
           '<div class="invite-actions">' +
-            '<button class="btn btn-view" onclick="copiarCodigo(\'' + escape(invite.code) + '\')">📋 Copiar</button>' +
-            '<button class="btn btn-safe" onclick="compartilharConvite(\'' + escape(invite.code) + '\', \'' + escape(currentGuardianProfileName).replace(/'/g, "\\'") + '\')">📤 Compartilhar</button>' +
+            '<button class="btn btn-secondary" type="button" data-copy-invite="' + escape(code) + '">' + IC.copy + ' Copiar</button>' +
+            '<button class="btn btn-success" type="button" data-share-invite="' + escape(code) + '">' + IC.share + ' Compartilhar</button>' +
           '</div>';
+
+        resultEl.querySelectorAll('[data-copy-invite]').forEach(function (b) {
+          b.addEventListener('click', async function () {
+            const ok = await copiarTexto(b.dataset.copyInvite, 'Código copiado!');
+            if (ok) {
+              const old = b.innerHTML;
+              b.innerHTML = IC.check + ' Copiado';
+              setTimeout(function () { b.innerHTML = old; }, 1600);
+            }
+          });
+        });
+        resultEl.querySelectorAll('[data-share-invite]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            compartilharConvite(b.dataset.shareInvite, currentGuardianProfileName);
+          });
+        });
       } catch (e) {
         resultEl.classList.remove('hidden');
-        resultEl.style.background = '#fdecec';
-        resultEl.style.color = '#b81d1d';
-        resultEl.textContent = 'Erro ao gerar convite: ' + e.message;
+        resultEl.innerHTML = '<span style="color:var(--accent-text);">Erro ao gerar convite: ' + escape(e.message) + '</span>';
       }
     };
 
-    window.copiarCodigo = function(code) {
-      copiarTexto(code, 'Código copiado!');
-    };
-
-    window.compartilharConvite = function(code, childName) {
+    window.compartilharConvite = function (code, childName) {
       const loginUrl = location.origin + '/login.html';
       const mensagem =
         'Olá! Para acompanhar o perfil de *' + childName + '* no Zelo, use o código de convite:\n\n' +
@@ -444,34 +1145,28 @@
         'Como usar:\n' +
         '1) Acesse: ' + loginUrl + '\n' +
         '2) Crie sua conta ou faça login\n' +
-        '3) No painel, clique em "🔗 Tenho um código"\n' +
+        '3) No painel, clique em "Código"\n' +
         '4) Digite o código *' + code + '*';
       compartilhar(mensagem, 'Convite Zelo — ' + childName);
     };
 
-    window.abrirModalCodigo = function() {
-      const modal = document.getElementById('redeemModal');
+    window.abrirModalCodigo = function () {
       const input = document.getElementById('redeemInput');
       const msg = document.getElementById('redeemMsg');
       const btn = document.getElementById('btnRedeem');
       input.value = '';
-      msg.textContent = '';
-      msg.className = 'modal-msg';
-      btn.disabled = false;
-      btn.textContent = 'Vincular perfil';
-      modal.classList.add('active');
-      setTimeout(() => input.focus(), 80);
+      msg.textContent = ''; msg.className = 'inline-msg';
+      btn.disabled = false; btn.textContent = 'Vincular perfil';
+      openModal(document.getElementById('redeemModal'));
+      setTimeout(function () { input.focus(); }, 80);
     };
+    window.fecharModalCodigo = function () { closeModal(document.getElementById('redeemModal')); };
 
-    window.fecharModalCodigo = function() {
-      document.getElementById('redeemModal').classList.remove('active');
-    };
-
-    document.getElementById('redeemInput').addEventListener('input', function(e) {
+    document.getElementById('redeemInput').addEventListener('input', function (e) {
       e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, '');
     });
 
-    window.colarCodigo = async function() {
+    window.colarCodigo = async function () {
       try {
         const text = await navigator.clipboard.readText();
         if (text) {
@@ -484,7 +1179,7 @@
       }
     };
 
-    document.getElementById('redeemForm').addEventListener('submit', async function(e) {
+    document.getElementById('redeemForm').addEventListener('submit', async function (e) {
       e.preventDefault();
       const input = document.getElementById('redeemInput');
       const msg = document.getElementById('redeemMsg');
@@ -492,32 +1187,20 @@
       let code = input.value.trim().toUpperCase();
       if (!code) return;
       if (!code.startsWith('ZELO-')) code = 'ZELO-' + code.replace(/^ZELO/, '');
-      btn.disabled = true;
-      btn.textContent = 'Vinculando...';
-      msg.textContent = '';
-      msg.className = 'modal-msg';
+      btn.disabled = true; btn.textContent = 'Vinculando...';
+      msg.textContent = ''; msg.className = 'inline-msg';
       try {
         await redeemInvite(code);
-        msg.textContent = '✅ Perfil vinculado com sucesso!';
-        msg.className = 'modal-msg ok';
-        setTimeout(() => { fecharModalCodigo(); load(); }, 900);
+        msg.textContent = 'Perfil vinculado com sucesso.';
+        msg.className = 'inline-msg is-ok';
+        setTimeout(function () { fecharModalCodigo(); load(); }, 800);
       } catch (err) {
-        msg.textContent = '❌ Código inválido ou expirado. Confira e tente novamente.';
-        msg.className = 'modal-msg err';
-        btn.disabled = false;
-        btn.textContent = 'Vincular perfil';
-        console.error(err);
+        msg.textContent = 'Código inválido ou expirado. Confira e tente novamente.';
+        msg.className = 'inline-msg is-err';
+        btn.disabled = false; btn.textContent = 'Vincular perfil';
       }
     });
 
-    document.getElementById('guardiansModal').addEventListener('click', function(e) {
-      if (e.target === this) fecharModalResponsaveis();
-    });
-    document.getElementById('redeemModal').addEventListener('click', function(e) {
-      if (e.target === this) fecharModalCodigo();
-    });
-
-    await initUser();
     load();
   </script>
 </body>

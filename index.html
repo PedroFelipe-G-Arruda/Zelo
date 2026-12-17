@@ -3,248 +3,948 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zelo — Segurança Inteligente para Crianças</title>
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#faf7f2">
+  <title>Zelo — Proteção inteligente para mochilas escolares</title>
+  <meta name="description" content="Uma tag NFC no formato de mochila que mostra os contatos dos pais e informações médicas essenciais em segundos.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc2f3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="zelo.css">
+
   <style>
-    :root {
-      --bg: #09090b; --text: #f4f4f5; --text-muted: #a1a1aa;
-      --primary: #e63946; --primary-hover: #ff4d5a; --glass: rgba(255, 255, 255, 0.05); --glass-border: rgba(255, 255, 255, 0.1);
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-nav);
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      background: var(--nav-bg);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(16px) saturate(140%);
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--dur-fast) var(--ease-out),
+                  background-color var(--dur-fast) var(--ease-out);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.5; overflow-x: hidden; }
-    a { text-decoration: none; }
-    .glow-bg { position: absolute; top: -20%; left: 50%; transform: translateX(-50%); width: 800px; height: 600px; background: radial-gradient(circle, rgba(230, 57, 70, 0.15) 0%, rgba(9, 9, 11, 0) 70%); z-index: -1; pointer-events: none; }
+    .site-nav.is-scrolled {
+      border-bottom-color: var(--nav-border);
+      background: var(--nav-bg-scrolled);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-brand {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-weight: 800; font-size: 1.12rem; letter-spacing: -0.02em;
+      text-decoration: none; color: var(--text);
+    }
+    .nav-brand svg { width: 22px; height: 22px; color: var(--accent); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .nav-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 12px; border-radius: var(--radius-sm);
+      font-size: var(--text-sm); font-weight: 600; color: var(--text-secondary);
+      text-decoration: none; white-space: nowrap;
+      transition: background-color var(--dur-fast) var(--ease-out),
+                  color var(--dur-fast) var(--ease-out);
+    }
+    .nav-link:hover { background: var(--hover); color: var(--text); }
+    .nav-link svg { width: 15px; height: 15px; }
 
-    /* NAVBAR */
-    nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; max-width: 1200px; margin: 0 auto; position: relative; z-index: 10; }
-    .logo { font-size: 1.5rem; font-weight: 900; color: #fff; display: flex; align-items: center; gap: 8px; letter-spacing: -0.5px; }
-    .nav-links { display: flex; gap: 12px; align-items: center; }
-    .btn-nav { background: var(--glass); border: 1px solid var(--glass-border); color: #fff; padding: 10px 20px; border-radius: 100px; font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease; backdrop-filter: blur(10px); }
-    .btn-nav:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-1px); }
-    .btn-nav-lost { background: rgba(230, 57, 70, 0.1); border-color: rgba(230, 57, 70, 0.3); color: #ff8a93; }
-    .btn-nav-lost:hover { background: rgba(230, 57, 70, 0.2); }
+    .hero { position: relative; padding-top: clamp(48px, 8vw, 96px); overflow: hidden; }
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(ellipse 75% 55% at 50% 25%, black, transparent);
+      mask-image: radial-gradient(ellipse 75% 55% at 50% 25%, black, transparent);
+      pointer-events: none;
+    }
+    .hero-glow {
+      position: absolute; top: 26%; left: 50%;
+      width: 560px; height: 440px;
+      transform: translateX(-50%);
+      background: radial-gradient(closest-side, var(--glow), transparent);
+      filter: blur(24px);
+      pointer-events: none;
+    }
+    .hero-copy {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; gap: 18px;
+      max-width: 820px; margin-inline: auto;
+    }
+    .hero-actions {
+      display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+      margin-top: 10px;
+    }
+    .hero-stage { position: relative; z-index: 1; }
+    .hero-hint {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 4px;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+    .hero-hint svg { width: 15px; height: 15px; }
 
-    /* HERO */
-    .hero { padding: 80px 20px 60px; text-align: center; max-width: 900px; margin: 0 auto; position: relative; }
-    .tag-badge { display: inline-block; padding: 6px 16px; border-radius: 100px; background: rgba(230, 57, 70, 0.1); border: 1px solid rgba(230, 57, 70, 0.2); color: #ff8a93; font-size: 0.85rem; font-weight: 700; margin-bottom: 24px; }
-    .hero h1 { font-size: 4rem; font-weight: 900; letter-spacing: -2px; line-height: 1.1; margin-bottom: 24px; background: linear-gradient(to right, #fff, #a1a1aa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero p { font-size: 1.25rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 40px; }
-    
-    .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
-    .btn-hero { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--primary); color: #fff; padding: 16px 32px; border-radius: 100px; font-weight: 700; font-size: 1.1rem; transition: all 0.3s ease; box-shadow: 0 4px 20px rgba(230, 57, 70, 0.4); }
-    .btn-hero:hover { background: var(--primary-hover); box-shadow: 0 6px 25px rgba(230, 57, 70, 0.6); transform: translateY(-2px); }
-    .btn-hero-outline { background: transparent; border: 2px solid var(--glass-border); box-shadow: none; color: #fff; padding: 16px 32px; }
-    .btn-hero-outline:hover { background: var(--glass); border-color: #fff; box-shadow: none; transform: translateY(-2px); }
+    .tag-scene {
+      position: relative; perspective: 1200px;
+      display: flex; justify-content: center;
+      padding: var(--space-9) var(--space-4) var(--space-7);
+    }
+    .tag-scene::after {
+      content: "";
+      position: absolute; bottom: 14px; left: 50%;
+      transform: translateX(-50%);
+      width: 190px; height: 22px;
+      background: radial-gradient(ellipse at center, rgba(60, 45, 30, 0.28), transparent 70%);
+      filter: blur(7px);
+      pointer-events: none;
+    }
+    .tag-object {
+      --rx: 9deg;
+      --ry: -12deg;
+      --mx: 50%;
+      --my: 40%;
+      position: relative;
+      width: 232px; height: 316px;
+      padding: 46px 0 0;
+      border: 3px solid #ffffff;
+      border-radius: 44px 44px 34px 34px;
+      background-color: #17171a;
+      background-image:
+        radial-gradient(120% 85% at var(--mx) var(--my), rgba(255, 255, 255, 0.13), transparent 58%),
+        radial-gradient(#232328 1px, transparent 1.2px);
+      background-size: 100% 100%, 5px 5px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+        0 24px 48px -16px rgba(60, 45, 30, 0.35),
+        0 4px 12px rgba(60, 45, 30, 0.18);
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+      transform-style: preserve-3d;
+      transition:
+        transform 450ms var(--ease-out),
+        box-shadow 450ms var(--ease-out),
+        scale 130ms var(--ease-out);
+      cursor: pointer;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .tag-object:active { scale: 0.985; }
+    .tag-object:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
 
-    /* MOCKUP */
-    .mockup-container { margin-top: 40px; perspective: 1200px; display: flex; justify-content: center; align-items: center; height: 380px; }
-    .backpack-tag { width: 220px; height: 300px; background-color: #1a1a1c; background-image: radial-gradient(#2a2a2e 1px, transparent 1px); background-size: 5px 5px; border: 4px solid #ffffff; border-radius: 40px 40px 30px 30px; position: relative; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(255, 255, 255, 0.05); transform: rotateX(15deg) rotateY(-15deg); transform-style: preserve-3d; transition: transform 0.4s ease, box-shadow 0.4s ease; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
-    .backpack-tag:hover { transform: rotateX(15deg) rotateY(-15deg) translateY(-15px) scale(1.02); box-shadow: 0 35px 60px -10px rgba(230, 57, 70, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.1); }
-    .backpack-tag::before, .backpack-tag::after { content: ''; position: absolute; top: -22px; width: 45px; height: 45px; background-color: #1a1a1c; border: 4px solid #ffffff; border-radius: 20px 20px 0 0; background-image: inherit; transform: translateZ(-20px); }
-    .backpack-tag::before { left: 15px; } .backpack-tag::after { right: 15px; }
-    .handle { position: absolute; top: -18px; width: 50px; height: 20px; background: #1a1a1c; border: 4px solid #ffffff; border-bottom: none; border-radius: 20px 20px 0 0; transform: translateZ(-20px); }
-    .tag-title { color: #fff; font-family: 'Courier New', Courier, monospace; font-weight: 900; font-size: 0.8rem; text-align: center; letter-spacing: 1px; line-height: 1.3; text-transform: uppercase; margin-top: 35px; transform: translateZ(5px); z-index: 2; }
-    .seam { position: absolute; top: 110px; width: 100%; height: 30px; border-bottom: 3px dashed #fff; border-radius: 50%; opacity: 0.5; transform: translateZ(2px); }
-    .tag-pocket { position: absolute; bottom: 15px; left: 12px; right: 12px; height: 140px; background-color: #1a1a1c; background-image: inherit; border: 4px solid #ffffff; border-radius: 25px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: inset 0 8px 15px rgba(0,0,0,0.6); transform: translateZ(10px); }
-    .nfc-symbol { width: 50px; height: 50px; margin-bottom: 5px; display: flex; align-items: center; justify-content: center; position: relative; }
-    .nfc-wave { position: absolute; width: 40px; height: 40px; border: 3px solid transparent; border-top-color: #fff; border-right-color: #fff; border-radius: 50%; transform: rotate(-45deg); }
-    .nfc-wave:nth-child(2) { width: 26px; height: 26px; } .nfc-wave:nth-child(3) { width: 12px; height: 12px; border-color: #fff; background: #fff; border-radius: 50%; }
-    .nfc-text { color: #fff; font-weight: 900; letter-spacing: 2px; font-size: 1.1rem; font-family: sans-serif; }
-    .tap-hint { margin-top: 20px; font-size: 0.9rem; color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: 8px; animation: pulse 2s infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+    .tag-object::before,
+    .tag-object::after {
+      content: "";
+      position: absolute; top: -20px;
+      width: 46px; height: 46px;
+      background-color: #17171a;
+      background-image: radial-gradient(#232328 1px, transparent 1.2px);
+      background-size: 5px 5px;
+      border: 3px solid #ffffff;
+      border-radius: 18px 18px 0 0;
+      transform: translateZ(-16px);
+    }
+    .tag-object::before { left: 14px; }
+    .tag-object::after { right: 14px; }
 
-    /* FEATURES */
-    .features { max-width: 1200px; margin: 80px auto; padding: 0 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
-    .glass-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 24px; padding: 40px; backdrop-filter: blur(10px); transition: all 0.3s ease; }
-    .glass-card:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255,255,255,0.2); }
-    .card-icon { width: 50px; height: 50px; border-radius: 12px; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 24px; border: 1px solid rgba(255,255,255,0.1); }
-    .glass-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; color: #fff; }
-    .glass-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
-    footer { text-align: center; padding: 40px; color: #52525b; font-size: 0.85rem; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+    .tag-ring {
+      position: absolute; top: -36px; left: 50%;
+      width: 15px; height: 15px;
+      border: 2.5px solid #d4d4d8; border-radius: 50%;
+      transform: translateX(-50%) translateZ(-16px);
+    }
+    .tag-handle {
+      position: absolute; top: -14px; left: 50%;
+      width: 46px; height: 18px;
+      background: #17171a;
+      border: 3px solid #fff; border-bottom: none;
+      border-radius: 14px 14px 0 0;
+      transform: translateX(-50%) translateZ(-16px);
+    }
+    .tag-caption {
+      font-family: var(--font-mono);
+      font-size: 10.5px; font-weight: 700;
+      line-height: 1.45; letter-spacing: 0.15em; text-transform: uppercase;
+      color: #ffffff; text-align: center;
+      transform: translateZ(6px);
+    }
+    .tag-seam {
+      position: absolute; top: 112px; left: 6px; right: 6px; height: 26px;
+      border-bottom: 2px dashed rgba(255, 255, 255, 0.55);
+      border-radius: 50%;
+      transform: translateZ(3px);
+    }
+    .tag-pocket {
+      position: absolute; bottom: 18px; left: 14px; right: 14px; height: 140px;
+      background-color: #17171a;
+      background-image: radial-gradient(#232328 1px, transparent 1.2px);
+      background-size: 5px 5px;
+      border: 3px solid #ffffff;
+      border-radius: 22px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px;
+      box-shadow: inset 0 10px 20px rgba(0, 0, 0, 0.55);
+      transform: translateZ(12px);
+    }
+    .tag-pocket .nfc-icon { width: 40px; height: 40px; color: #fff; }
+    .nfc-label {
+      font-family: var(--font-mono);
+      font-size: 0.95rem; font-weight: 700;
+      letter-spacing: 0.22em; color: #fff;
+    }
+    .tag-zipper {
+      position: absolute; right: -11px; top: 58%;
+      width: 14px; height: 40px;
+      border: 3px solid #fff; border-left: none;
+      border-radius: 0 12px 12px 0;
+      transform: translateZ(12px);
+    }
 
-    /* MODAL */
-    .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; z-index: 1000; }
-    .modal-overlay.active { opacity: 1; pointer-events: auto; }
-    .phone-frame { width: 320px; height: 650px; background: #000; border: 12px solid #222; border-radius: 40px; box-shadow: 0 0 0 2px #444, 0 20px 50px rgba(0,0,0,0.5); position: relative; overflow: hidden; transform: translateY(50px); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; flex-direction: column; }
-    .modal-overlay.active .phone-frame { transform: translateY(0); }
-    .phone-notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 120px; height: 25px; background: #222; border-radius: 0 0 15px 15px; z-index: 10; }
-    .phone-screen { flex: 1; background: #e9edf2; overflow-y: auto; position: relative; border-radius: 28px; display: flex; flex-direction: column; }
-    .nfc-scanning { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 20; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #fff; transition: opacity 0.5s ease; }
-    .nfc-scanning.hide { opacity: 0; pointer-events: none; }
-    .radar { width: 100px; height: 100px; border-radius: 50%; border: 2px solid var(--primary); position: relative; display: flex; justify-content: center; align-items: center; margin-bottom: 24px; animation: radar-pulse 2s infinite; }
-    .radar::before { content: ''; position: absolute; width: 60%; height: 60%; border-radius: 50%; border: 2px solid var(--primary); animation: radar-pulse 2s infinite 0.5s; }
-    .radar-icon { font-size: 2rem; color: var(--primary); }
-    @keyframes radar-pulse { 0% { transform: scale(0.8); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
-    .scan-text { font-weight: 600; font-size: 0.9rem; color: #a1a1aa; }
-    .em-hero { background: linear-gradient(160deg, #e63946 0%, #b81d1d 100%); color: #fff; padding: 40px 20px 20px; text-align: center; }
-    .em-sos { display: inline-block; background: #fff; color: #d62828; font-weight: 900; letter-spacing: 2px; font-size: 0.65rem; padding: 4px 10px; border-radius: 100px; margin-bottom: 12px; }
-    .em-avatar { width: 80px; height: 80px; background: #fff; color: #d62828; font-size: 2rem; font-weight: 900; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; border: 3px solid rgba(255,255,255,0.5); }
-    .em-name { font-size: 1.8rem; font-weight: 900; line-height: 1.1; }
-    .em-sub { font-size: 0.85rem; opacity: 0.9; margin-top: 8px; }
-    .em-tiles { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
-    .em-tile { background: rgba(255,255,255,0.95); color: #1f2933; border-radius: 10px; padding: 8px 12px; font-weight: 800; font-size: 0.8rem; display: flex; flex-direction: column; align-items: center; }
-    .em-card { background: #fff; padding: 16px; margin: 8px; border-radius: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-    .em-card h3 { font-size: 0.7rem; text-transform: uppercase; color: #7b8794; letter-spacing: 1px; margin-bottom: 12px; }
-    .em-contact { display: flex; justify-content: space-between; align-items: center; padding: 10px; border: 1.5px solid #e4e7eb; border-radius: 10px; margin-bottom: 8px; }
-    .em-contact-info div:first-child { font-weight: 800; font-size: 0.9rem; }
-    .em-contact-info div:last-child { font-size: 0.75rem; color: #52606d; }
-    .em-btn { background: #1d3557; color: #fff; padding: 8px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; text-decoration: none; display: flex; align-items: center; gap: 4px; }
-    .em-alert { border-left: 4px solid; padding: 12px; border-radius: 8px; margin-bottom: 8px; }
-    .em-alert .title { font-weight: 900; font-size: 0.85rem; margin-bottom: 2px; }
-    .em-alert .text { font-size: 0.85rem; color: #323f4b; }
-    .alert-red { background: #fdecec; border-color: #d62828; } .alert-red .title { color: #b81d1d; }
-    .alert-orange { background: #fff4e5; border-color: #f08c00; } .alert-orange .title { color: #b36b00; }
-    .alert-purple { background: #f1ecfb; border-color: #7048b6; } .alert-purple .title { color: #54378f; }
-    .alert-blue { background: #e9f2fb; border-color: #1d6fb8; } .alert-blue .title { color: #14558f; }
-    .close-btn { position: absolute; top: 20px; right: 20px; z-index: 30; background: rgba(255,255,255,0.2); border: none; color: #fff; width: 36px; height: 36px; border-radius: 50%; font-size: 1.2rem; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: background 0.2s; }
-    .close-btn:hover { background: rgba(255,255,255,0.4); }
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+    }
+    .reveal.is-in { opacity: 1; transform: none; }
 
-    @media (max-width: 768px) {
-      .hero h1 { font-size: 2.5rem; letter-spacing: -1px; }
-      .backpack-tag { transform: none; } .backpack-tag:hover { transform: translateY(-10px); }
-      .phone-frame { width: 300px; height: 600px; }
-      nav { padding: 16px 20px; flex-direction: column; gap: 16px; }
-      .hero-buttons { flex-direction: column; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .step {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs); font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-text);
+    }
+    .step p {
+      color: var(--text-muted);
+      font-size: var(--text-base);
+      max-width: 34ch;
+      text-wrap: pretty;
+    }
+
+    .preview-section {
+      border-top: 1px solid var(--border-faint);
+      background: linear-gradient(180deg, transparent, rgba(60, 45, 30, 0.02) 40%, transparent);
+    }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(32px, 5vw, 72px);
+      align-items: center;
+    }
+    .preview-copy .lead { margin-top: 12px; }
+    .feature-list {
+      margin-top: 30px;
+      display: flex; flex-direction: column; gap: 22px;
+    }
+    .feature-item { display: flex; gap: 14px; align-items: flex-start; }
+    .feature-icon {
+      width: 38px; height: 38px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: grid; place-items: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .feature-icon svg { width: 18px; height: 18px; }
+    .feature-item h3 { font-size: var(--text-base); font-weight: 700; margin-bottom: 2px; }
+    .feature-item p { color: var(--text-muted); font-size: var(--text-sm); max-width: 46ch; }
+
+    .preview-phone { position: relative; display: flex; justify-content: center; }
+    .preview-phone::before {
+      content: "";
+      position: absolute; inset: 8% 2%;
+      background: radial-gradient(closest-side, var(--glow), transparent);
+      filter: blur(32px);
+      pointer-events: none;
+    }
+
+    .phone {
+      position: relative;
+      width: 320px; height: 640px;
+      border-radius: 46px;
+      background: #000;
+      border: 10px solid #1c1c1f;
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.09),
+        var(--shadow-lg);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .phone-notch {
+      position: absolute; top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 112px; height: 24px;
+      background: #1c1c1f;
+      border-radius: 0 0 14px 14px;
+      z-index: 6;
+    }
+    .phone-screen {
+      position: absolute; inset: 0;
+      background: #f4f1ec;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border-radius: 36px;
+      display: flex; flex-direction: column;
+    }
+
+    .em-hero {
+      background: linear-gradient(160deg, #e63946, #b3202c);
+      color: #fff;
+      padding: 44px 16px 18px;
+      text-align: center;
+    }
+    .em-sos {
+      display: inline-block;
+      font-size: 10px; font-weight: 800;
+      letter-spacing: 0.14em;
+      background: #fff; color: #c2222e;
+      padding: 3px 10px; border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .em-avatar {
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      background: #fff; color: #c2222e;
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 1.55rem;
+      border: 3px solid rgba(255, 255, 255, 0.45);
+    }
+    .em-name { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
+    .em-sub { font-size: 0.8rem; opacity: 0.92; margin-top: 6px; line-height: 1.45; }
+    .em-tiles {
+      display: flex; gap: 6px; justify-content: center; margin-top: 14px; flex-wrap: wrap;
+    }
+    .em-tile {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(255, 255, 255, 0.95); color: #17171a;
+      font-size: 0.7rem; font-weight: 700;
+      padding: 6px 9px; border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .em-tile svg { width: 11px; height: 11px; opacity: 0.65; }
+
+    .em-card {
+      background: #fff; margin: 8px; padding: 13px;
+      border-radius: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    .em-card-title {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.65rem; font-weight: 800;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: #64748b; margin-bottom: 10px;
+    }
+    .em-card-title svg { width: 13px; height: 13px; }
+    .em-contact {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 9px 10px;
+      border: 1px solid #e2e8f0; border-radius: 10px;
+      margin-bottom: 6px;
+    }
+    .em-contact:last-child { margin-bottom: 0; }
+    .em-contact strong { display: block; font-size: 0.82rem; color: #0f172a; }
+    .em-num { font-size: 0.72rem; color: #64748b; font-variant-numeric: tabular-nums; }
+    .em-call {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #1d3557; color: #fff;
+      font-size: 0.7rem; font-weight: 700;
+      padding: 7px 9px; border-radius: 8px; white-space: nowrap;
+    }
+    .em-call svg { width: 11px; height: 11px; }
+    .em-alert {
+      border-left: 3px solid;
+      padding: 9px 10px; border-radius: 8px;
+      margin-bottom: 6px;
+      display: flex; flex-direction: column; gap: 1px;
+    }
+    .em-alert:last-child { margin-bottom: 0; }
+    .em-alert strong { font-size: 0.78rem; }
+    .em-alert span { font-size: 0.76rem; color: #334155; }
+    .em-alert--danger { background: #fdecec; border-color: #dc2626; }
+    .em-alert--danger strong { color: #b91c1c; }
+    .em-alert--warning { background: #fff4e5; border-color: #d97706; }
+    .em-alert--warning strong { color: #b45309; }
+    .em-alert--info { background: #eef2ff; border-color: #4f46e5; }
+    .em-alert--info strong { color: #4338ca; }
+    .em-card:last-child { margin-bottom: 16px; }
+
+    .sim-backdrop .phone {
+      transform: translateY(14px) scale(0.97);
+      opacity: 0;
+      transition: transform 320ms var(--ease-out), opacity 260ms var(--ease-out);
+    }
+    .sim-backdrop.is-open .phone { transform: none; opacity: 1; }
+
+    .sim-close {
+      position: absolute; top: 14px; right: 14px; z-index: 8;
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 15, 18, 0.55);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      color: #fff;
+      display: grid; place-items: center;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out),
+                  transform var(--dur-press) var(--ease-out);
+    }
+    .sim-close:hover { background: rgba(40, 40, 46, 0.8); }
+    .sim-close:active { transform: scale(0.94); }
+    .sim-close svg { width: 16px; height: 16px; }
+
+    .sim-scan {
+      position: absolute; inset: 0; z-index: 10;
+      background: #0b0b0d;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 16px; color: #fff;
+      transition: opacity 220ms var(--ease-out);
+    }
+    .phone-screen.is-scanned .sim-scan { opacity: 0; pointer-events: none; }
+    .scan-rings {
+      position: relative; width: 88px; height: 88px;
+      display: grid; place-items: center;
+    }
+    .scan-rings span {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(230, 57, 70, 0.75);
+      animation: scan-ring 1.8s var(--ease-out) infinite;
+    }
+    .scan-rings span:nth-child(2) { animation-delay: 0.6s; }
+    .scan-rings span:nth-child(3) { animation-delay: 1.2s; }
+    @keyframes scan-ring {
+      0% { transform: scale(0.45); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+    .sim-scan .nfc-icon { position: relative; z-index: 1; width: 30px; height: 30px; color: #fff; }
+    .sim-scan p { font-size: 0.85rem; font-weight: 600; color: #a1a1aa; }
+
+    .sim-content { display: flex; flex-direction: column; }
+    .sim-content > * {
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out);
+    }
+    .sim-content.is-revealed > * { opacity: 1; transform: none; }
+    .sim-content.is-revealed > *:nth-child(1) { transition-delay: 0ms; }
+    .sim-content.is-revealed > *:nth-child(2) { transition-delay: 50ms; }
+    .sim-content.is-revealed > *:nth-child(3) { transition-delay: 100ms; }
+    .sim-content.is-revealed > *:nth-child(4) { transition-delay: 150ms; }
+    .sim-content.is-revealed > *:nth-child(5) { transition-delay: 200ms; }
+
+    .cta-box {
+      position: relative; overflow: hidden;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      background: linear-gradient(180deg, var(--surface-2), var(--surface-1));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-2xl);
+      padding: clamp(40px, 6vw, 72px) 24px;
+      box-shadow: var(--inset-highlight), var(--shadow-md);
+    }
+    .cta-box::before {
+      content: "";
+      position: absolute; top: -40%; left: 50%;
+      width: 520px; height: 340px;
+      transform: translateX(-50%);
+      background: radial-gradient(closest-side, var(--glow), transparent);
+      pointer-events: none;
+    }
+    .cta-box > * { position: relative; }
+    .cta-actions {
+      display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+      margin-top: 10px;
+    }
+
+    .site-footer { border-top: 1px solid var(--border); padding-block: 34px; }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 18px; flex-wrap: wrap;
+    }
+    .footer-brand {
+      display: flex; align-items: center; gap: 9px;
+      font-weight: 800; letter-spacing: -0.01em;
+    }
+    .footer-brand svg { width: 18px; height: 18px; color: var(--accent); }
+    .footer-brand span { color: var(--text-muted); font-weight: 500; font-size: var(--text-sm); margin-left: 4px; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a {
+      font-size: var(--text-sm); color: var(--text-muted);
+      text-decoration: none;
+      transition: color var(--dur-fast) var(--ease-out);
+    }
+    .footer-links a:hover { color: var(--text); }
+    .footer-copy { font-size: var(--text-xs); color: var(--text-muted); }
+
+    @media (max-width: 860px) {
+      .preview-grid { grid-template-columns: 1fr; }
+      .preview-phone { order: -1; }
+    }
+    @media (max-width: 760px) {
+      .steps { grid-template-columns: 1fr; gap: 30px; }
+      .step p { max-width: 46ch; }
+    }
+    @media (max-width: 420px) {
+      .nav-link span { display: none; }
+      .nav-link { padding: 10px; }
+      .phone { width: 300px; height: 600px; }
+      .footer-inner { justify-content: center; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .tag-object { transition: none; }
+      .sim-backdrop .phone { transition: opacity 160ms linear; transform: none; }
+      .sim-content > * { transform: none; transition: opacity 160ms linear; }
+      .sim-content.is-revealed > * { transition-delay: 0ms !important; }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .site-nav { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
     }
   </style>
 </head>
 <body>
-  <div class="glow-bg"></div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
-  <nav>
-    <div class="logo">🛡️ Zelo</div>
-    <div class="nav-links">
-      <a href="perdidos.html" class="btn-nav btn-nav-lost">🚨 Crianças Perdidas</a>
-      <a href="login.html"" " class="btn-nav">Acesso Restrito</a>
+  <header class="site-nav" id="siteNav">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="index.html" aria-label="Zelo — página inicial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>Zelo</span>
+      </a>
+      <nav class="nav-actions" aria-label="Navegação principal">
+        <a class="nav-link" href="perdidos.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span>Mural de perdidos</span>
+        </a>
+        <a class="btn btn-secondary btn-sm" href="login.html">Entrar</a>
+      </nav>
     </div>
-  </nav>
-
-  <header class="hero">
-    <div class="tag-badge">Tecnologia NFC + Segurança Infantil</div>
-    <h1>Proteção inteligente para quem você mais ama.</h1>
-    <p>Uma tag inteligente no formato de mochila que permite a qualquer pessoa acessar os dados de emergência e ligar para você em 1 segundo.</p>
-    
-    <div class="hero-buttons">
-      <a href="perdidos.html" class="btn-hero">Ver Mural de Perdidos</a>
-      <a href="login.html"  class="btn-hero btn-hero-outline">Acessar Painel Interno</a>
-    </div>
-
-    <div class="mockup-container" onclick="abrirSimulacao()">
-      <div class="backpack-tag">
-        <div class="handle"></div>
-        <div class="tag-title">CONTATO DE<br>EMERGÊNCIA</div>
-        <div class="seam"></div>
-        <div class="tag-pocket">
-          <div class="nfc-symbol">
-            <div class="nfc-wave"></div>
-            <div class="nfc-wave"></div>
-            <div class="nfc-wave"></div>
-          </div>
-          <div class="nfc-text">NFC</div>
-        </div>
-      </div>
-    </div>
-    <div class="tap-hint">👆 Clique na tag para simular a leitura</div>
   </header>
 
-  <section class="features">
-    <div class="grid">
-      <div class="glass-card">
-        <div class="card-icon">⚡</div>
-        <h3>Acesso Instantâneo</h3>
-        <p>Sem baixar aplicativos. Qualquer celular com NFC ou câmera (para QR Code) pode ler a tag e abrir a página de emergência.</p>
-      </div>
-      <div class="glass-card">
-        <div class="card-icon">🩺</div>
-        <h3>Foco em Saúde</h3>
-        <p>Alergias e medicamentos em destaque absoluto. Se a criança precisar de ajuda médica, os socorristas verão os dados vitais na hora.</p>
-      </div>
-      <div class="glass-card">
-        <div class="card-icon">🔒</div>
-        <h3>Privacidade Blindada</h3>
-        <p>Você tem total controle. Oculte o nome completo, endereço ou qualquer dado sensível com apenas um clique no painel.</p>
-      </div>
-    </div>
-  </section>
+  <main id="main">
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
 
-  <footer>
-    Zelo © 2026 — Tecnologia que acolhe.
+      <div class="container hero-copy">
+        <p class="eyebrow reveal" data-reveal>
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Tecnologia NFC + segurança infantil
+        </p>
+        <h1 class="display reveal" data-reveal style="transition-delay:60ms">
+          Proteção inteligente para quem você mais ama.
+        </h1>
+        <p class="lead reveal" data-reveal style="transition-delay:120ms">
+          Uma tag no formato de mochila que mostra os contatos dos pais e as informações médicas essenciais em segundos. Sem aplicativo, sem rastreamento, sem complicação.
+        </p>
+        <div class="hero-actions reveal" data-reveal style="transition-delay:180ms">
+          <a class="btn btn-primary btn-lg" href="perdidos.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            Ver mural de perdidos
+          </a>
+          <a class="btn btn-secondary btn-lg" href="login.html">
+            Acessar painel
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-stage reveal" data-reveal style="transition-delay:240ms">
+        <div class="tag-scene" id="tagScene">
+          <button class="tag-object" id="tagObject" type="button" aria-label="Simular a leitura da tag NFC">
+            <span class="tag-ring" aria-hidden="true"></span>
+            <span class="tag-handle" aria-hidden="true"></span>
+            <span class="tag-caption">Contato de<br>emergência</span>
+            <span class="tag-seam" aria-hidden="true"></span>
+            <span class="tag-pocket">
+              <svg class="nfc-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+                <circle cx="8" cy="20" r="2.5" fill="currentColor" stroke="none"/>
+                <path d="M14 16a4 4 0 0 1 0 8"/>
+                <path d="M19 12a8 8 0 0 1 0 16"/>
+                <path d="M24 8a12 12 0 0 1 0 24"/>
+              </svg>
+              <span class="nfc-label">NFC</span>
+            </span>
+            <span class="tag-zipper" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="hero-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4l7.07 17 2.51-7.39L21 11.07z"/>
+          </svg>
+          Toque na tag para simular a leitura
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Como funciona</p>
+          <h2 class="h2">Três passos. Zero atrito.</h2>
+        </div>
+        <ol class="steps" role="list">
+          <li class="step reveal" data-reveal>
+            <span class="step-num">01</span>
+            <h3 class="h3">Cadastre os dados</h3>
+            <p>Alergias, medicamentos e contatos dos pais. Você decide exatamente o que aparece.</p>
+          </li>
+          <li class="step reveal" data-reveal style="transition-delay:80ms">
+            <span class="step-num">02</span>
+            <h3 class="h3">Cole a tag na mochila</h3>
+            <p>Grave o link do perfil em uma tag NFC ou imprima o QR Code. A mochila vira um ponto de contato.</p>
+          </li>
+          <li class="step reveal" data-reveal style="transition-delay:160ms">
+            <span class="step-num">03</span>
+            <h3 class="h3">Aproxime o celular</h3>
+            <p>Quem encontrar encosta o aparelho e vê os contatos para ligar na hora — sem instalar nada.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section preview-section">
+      <div class="container preview-grid">
+        <div class="preview-copy reveal" data-reveal>
+          <p class="eyebrow">Página de emergência</p>
+          <h2 class="h2" style="margin-top:12px;">O que quem encontra a mochila vê.</h2>
+          <p class="lead">Uma página clara, feita para ser lida em segundos sob pressão.</p>
+
+          <ul class="feature-list" role="list">
+            <li class="feature-item">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Contato em um toque</h3>
+                <p>Ligar ou WhatsApp para os responsáveis, direto do celular de quem encontrou.</p>
+              </div>
+            </li>
+            <li class="feature-item">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Saúde em destaque</h3>
+                <p>Alergias graves, medicamentos e condições em blocos de alto contraste.</p>
+              </div>
+            </li>
+            <li class="feature-item">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Privacidade sob controle</h3>
+                <p>Você escolhe o que aparece. Endereço e dados sensíveis nunca são publicados.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="preview-phone reveal" data-reveal style="transition-delay:120ms">
+          <div class="phone" aria-hidden="true">
+            <div class="phone-notch"></div>
+            <div class="phone-screen" data-emergency-slot></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-box reveal" data-reveal>
+          <h2 class="h2">Dê um caminho de volta à mochila do seu filho.</h2>
+          <p class="lead">Gratuito para começar. Leva menos de dois minutos.</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="login.html">Criar perfil gratuito</a>
+            <a class="btn btn-ghost btn-lg" href="perdidos.html">Ver mural de perdidos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Zelo
+        <span>Tecnologia que acolhe.</span>
+      </div>
+      <nav class="footer-links" aria-label="Rodapé">
+        <a href="perdidos.html">Mural de perdidos</a>
+        <a href="login.html">Entrar</a>
+      </nav>
+      <p class="footer-copy">© 2026 Zelo</p>
+    </div>
   </footer>
 
-  <div class="modal-overlay" id="modal-simulacao">
-    <div class="phone-frame">
-      <div class="phone-notch"></div>
-      <div class="phone-screen">
-        <div class="nfc-scanning" id="nfc-scan">
-          <div class="radar"><span class="radar-icon">📡</span></div>
-          <div class="scan-text">Lendo tag NFC...</div>
-        </div>
-
-        <div class="em-hero">
-          <div class="em-sos">SOS</div>
-          <div class="em-avatar">LS</div>
-          <div class="em-name">Lucas Silva</div>
-          <div class="em-sub">Se esta mochila foi encontrada, ligue para os pais agora.</div>
-          <div class="em-tiles">
-            <div class="em-tile"><span>👦 7 anos</span></div>
-            <div class="em-tile"><span>🩸 O+</span></div>
-            <div class="em-tile"><span>💳 Unimed</span></div>
-          </div>
-        </div>
-
-        <div class="em-card">
-          <h3>📞 Ligar para os pais</h3>
-          <div class="em-contact">
-            <div class="em-contact-info"><div>Mãe — Maria</div><div>(11) 99999-1111</div></div>
-            <a href="#" class="em-btn" onclick="event.preventDefault()">📞 Ligar</a>
-          </div>
-          <div class="em-contact">
-            <div class="em-contact-info"><div>Pai — João</div><div>(11) 99999-2222</div></div>
-            <a href="#" class="em-btn" onclick="event.preventDefault()">📞 Ligar</a>
-          </div>
-        </div>
-
-        <div class="em-card">
-          <h3>🚨 Risco de vida</h3>
-          <div class="em-alert alert-red"><div class="title">Alergia grave — NÃO oferecer</div><div class="text">Amendoim e derivados</div></div>
-          <div class="em-alert alert-red"><div class="title">Alergia a medicamento</div><div class="text">Dipirona</div></div>
-        </div>
-
-        <div class="em-card">
-          <h3>💊 Medicamentos</h3>
-          <div class="em-alert alert-orange"><div class="title">Salbutamol (Bombinha)</div><div class="text">Conforme necessidade</div></div>
-        </div>
-
-        <div class="em-card">
-          <h3>🩺 Condição de saúde</h3>
-          <div class="em-alert alert-purple"><div class="title">Asma leve</div><div class="text">Uso de bombinha em dias frios.</div></div>
-        </div>
-
-        <div class="em-card">
-          <h3>🗣️ Como ajudar a criança</h3>
-          <div class="em-alert alert-blue"><div class="title">Fala normalmente</div><div class="text">Pode ficar tímido com estranhos — fale com calma.</div></div>
-        </div>
+  <template id="emergencyTemplate">
+    <div class="em-hero">
+      <span class="em-sos">SOS</span>
+      <div class="em-avatar" aria-hidden="true">LS</div>
+      <h3 class="em-name">Lucas Silva</h3>
+      <p class="em-sub">Se esta mochila foi encontrada, ligue para os pais agora.</p>
+      <div class="em-tiles">
+        <span class="em-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          7 anos
+        </span>
+        <span class="em-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          O+
+        </span>
+        <span class="em-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          Unimed
+        </span>
       </div>
-      <button class="close-btn" onclick="fecharSimulacao()">✕</button>
+    </div>
+
+    <div class="em-card">
+      <h4 class="em-card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Ligar para os pais
+      </h4>
+      <div class="em-contact">
+        <div>
+          <strong>Mãe — Maria</strong>
+          <span class="em-num">(11) 99999-1111</span>
+        </div>
+        <span class="em-call">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Ligar
+        </span>
+      </div>
+      <div class="em-contact">
+        <div>
+          <strong>Pai — João</strong>
+          <span class="em-num">(11) 99999-2222</span>
+        </div>
+        <span class="em-call">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Ligar
+        </span>
+      </div>
+    </div>
+
+    <div class="em-card">
+      <h4 class="em-card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Risco de vida
+      </h4>
+      <div class="em-alert em-alert--danger">
+        <strong>Alergia grave — não oferecer</strong>
+        <span>Amendoim e derivados</span>
+      </div>
+      <div class="em-alert em-alert--danger">
+        <strong>Alergia a medicamento</strong>
+        <span>Dipirona</span>
+      </div>
+    </div>
+
+    <div class="em-card">
+      <h4 class="em-card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5 3.5 13.5a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7z"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/></svg>
+        Medicamentos
+      </h4>
+      <div class="em-alert em-alert--warning">
+        <strong>Salbutamol (bombinha para asma)</strong>
+        <span>Conforme necessidade</span>
+      </div>
+    </div>
+
+    <div class="em-card">
+      <h4 class="em-card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Condição de saúde
+      </h4>
+      <div class="em-alert em-alert--info">
+        <strong>Asma leve</strong>
+        <span>Uso de bombinha em dias frios.</span>
+      </div>
+    </div>
+  </template>
+
+  <div class="modal-backdrop sim-backdrop" id="simBackdrop" role="dialog" aria-modal="true" aria-label="Simulação de leitura da tag NFC" aria-hidden="true">
+    <div class="phone" id="simPhone">
+      <div class="phone-notch" aria-hidden="true"></div>
+      <button class="sim-close" id="simClose" type="button" aria-label="Fechar simulação">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <div class="phone-screen" id="simScreen">
+        <div class="sim-scan" aria-hidden="true">
+          <div class="scan-rings">
+            <span></span><span></span><span></span>
+          </div>
+          <svg class="nfc-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+            <circle cx="8" cy="20" r="2.5" fill="currentColor" stroke="none"/>
+            <path d="M14 16a4 4 0 0 1 0 8"/>
+            <path d="M19 12a8 8 0 0 1 0 16"/>
+            <path d="M24 8a12 12 0 0 1 0 24"/>
+          </svg>
+          <p>Lendo tag NFC…</p>
+        </div>
+        <div class="sim-content" id="simContent" data-emergency-slot></div>
+      </div>
     </div>
   </div>
 
   <script>
-    // Abrir simulação
-    function abrirSimulacao() {
-      const modal = document.getElementById('modal-simulacao');
-      const scan = document.getElementById('nfc-scan');
-      modal.classList.add('active');
-      scan.classList.remove('hide');
-      setTimeout(() => { scan.classList.add('hide'); }, 1200);
-    }
-    function fecharSimulacao() {
-      document.getElementById('modal-simulacao').classList.remove('active');
-    }
-    document.getElementById('modal-simulacao').addEventListener('click', function(e) {
-      if (e.target === this) fecharSimulacao();
-    });
+    (function () {
+      'use strict';
 
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+      var nav = document.getElementById('siteNav');
+      function onScroll() {
+        nav.classList.toggle('is-scrolled', window.scrollY > 4);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      var revealEls = document.querySelectorAll('[data-reveal]');
+      if (reduceMotion.matches || !('IntersectionObserver' in window)) {
+        revealEls.forEach(function (el) { el.classList.add('is-in'); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+        revealEls.forEach(function (el) { io.observe(el); });
+      }
+
+      var tpl = document.getElementById('emergencyTemplate');
+      document.querySelectorAll('[data-emergency-slot]').forEach(function (slot) {
+        slot.appendChild(tpl.content.cloneNode(true));
+      });
+
+      var tagScene = document.getElementById('tagScene');
+      var tagObject = document.getElementById('tagObject');
+      var baseRX = 9, baseRY = -12;
+
+      function resetTilt() {
+        tagObject.style.setProperty('--rx', baseRX + 'deg');
+        tagObject.style.setProperty('--ry', baseRY + 'deg');
+        tagObject.style.setProperty('--mx', '50%');
+        tagObject.style.setProperty('--my', '40%');
+      }
+
+      if (tagScene && tagObject && finePointer.matches && !reduceMotion.matches) {
+        tagScene.addEventListener('pointermove', function (e) {
+          var rect = tagScene.getBoundingClientRect();
+          var px = (e.clientX - rect.left) / rect.width;
+          var py = (e.clientY - rect.top) / rect.height;
+          var rx = baseRX + (0.5 - py) * 10;
+          var ry = baseRY + (px - 0.5) * 14;
+          tagObject.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+          tagObject.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+          tagObject.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+          tagObject.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+        });
+        tagScene.addEventListener('pointerleave', resetTilt);
+      }
+
+      var backdrop = document.getElementById('simBackdrop');
+      var screen = document.getElementById('simScreen');
+      var content = document.getElementById('simContent');
+      var closeBtn = document.getElementById('simClose');
+      var scanTimer = null;
+      var isOpen = false;
+      var lastFocus = null;
+
+      function openSim() {
+        if (isOpen) return;
+        isOpen = true;
+        lastFocus = document.activeElement;
+
+        screen.classList.remove('is-scanned');
+        content.classList.remove('is-revealed');
+
+        backdrop.classList.add('is-open');
+        backdrop.setAttribute('aria-hidden', 'false');
+        document.documentElement.style.overflow = 'hidden';
+
+        closeBtn.focus({ preventScroll: true });
+
+        var delay = reduceMotion.matches ? 500 : 1200;
+        scanTimer = setTimeout(function () {
+          screen.classList.add('is-scanned');
+          requestAnimationFrame(function () {
+            content.classList.add('is-revealed');
+          });
+        }, delay);
+      }
+
+      function closeSim() {
+        if (!isOpen) return;
+        isOpen = false;
+        clearTimeout(scanTimer);
+
+        backdrop.classList.remove('is-open');
+        backdrop.setAttribute('aria-hidden', 'true');
+        document.documentElement.style.overflow = '';
+
+        if (lastFocus && typeof lastFocus.focus === 'function') {
+          lastFocus.focus({ preventScroll: true });
+        }
+      }
+
+      tagObject.addEventListener('click', openSim);
+      closeBtn.addEventListener('click', closeSim);
+      backdrop.addEventListener('click', function (e) {
+        if (e.target === backdrop) closeSim();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && isOpen) closeSim();
+      });
+    })();
   </script>
 </body>
 </html>
