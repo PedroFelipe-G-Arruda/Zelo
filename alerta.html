@@ -3,49 +3,183 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zelo — Alerta de Desaparecimento</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-           background: #09090b; color: #f4f4f5; line-height: 1.5; }
-    
-    .wrap { max-width: 560px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
-    
-    .alert-banner { background: #e63946; color: #fff; text-align: center; padding: 16px; font-weight: 900; font-size: 1.1rem; letter-spacing: 1px; animation: pulse 2s infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
-    
-    .hero { background: #18181b; padding: 30px 20px; text-align: center; border-bottom: 1px solid #27272a; }
-    .avatar { width: 120px; height: 120px; background: #e63946; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3rem; font-weight: 900; margin: 0 auto 16px; box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.2); }
-    h1 { font-size: 2rem; font-weight: 900; margin-bottom: 8px; }
-    .location { color: #a1a1aa; font-size: 1rem; margin-bottom: 8px; }
-    .location strong { color: #fff; }
-    .time { color: #e63946; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 20px; }
-    
-    .actions { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-    .btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px; border-radius: 12px; font-weight: 800; font-size: 1rem; text-decoration: none; border: none; cursor: pointer; }
-    .btn-tel { background: #1d3557; color: #fff; }
-    .btn-wa { background: #25d366; color: #fff; }
-    .btn-medical { background: #f4f4f5; color: #09090b; margin-top: 8px; }
-    .btn-back { background: #27272a; color: #a1a1aa; margin-top: 20px; font-size: 0.9rem; }
-    
-    .info { padding: 0 20px 40px; text-align: center; color: #a1a1aa; font-size: 0.85rem; }
-    
-    .loading, .error { text-align: center; padding: 40px; font-weight: 600; }
-    .error { color: #e63946; }
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#faf7f2">
+  <title>Zelo — Alerta de desaparecimento</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc2f3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="zelo.css">
 
-    /* Resumo Médico */
-    .med-summary { background: #18181b; border: 1px solid #27272a; border-radius: 16px; margin: 0 20px 20px; padding: 16px; }
-    .med-summary h3 { font-size: 0.8rem; text-transform: uppercase; color: #e63946; letter-spacing: 1px; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
-    .med-item { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; font-size: 0.95rem; }
+  <style>
+    body { padding: 12px; }
+    .wrap { max-width: 520px; margin: 0 auto; }
+
+    .alert-banner {
+      background: #dc2f3d;
+      color: #fff;
+      text-align: center;
+      padding: 14px 16px;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      animation: alertBlink 1.1s steps(1, end) infinite;
+    }
+    @keyframes alertBlink {
+      0%, 49% { background-color: #dc2f3d; color: #ffffff; }
+      50%, 100% { background-color: #ffffff; color: #b91c1c; }
+    }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .hero {
+      padding: 26px 20px 22px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-faint);
+    }
+    .avatar {
+      width: 112px; height: 112px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      background: var(--accent);
+      color: #fff;
+      display: grid; place-items: center;
+      font-size: 2.8rem; font-weight: 800;
+      box-shadow: 0 0 0 5px var(--accent-soft);
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 5vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .location-box {
+      margin-top: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+    .location-label {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.07em; color: var(--text-muted);
+    }
+    .location-value {
+      font-size: 1rem; font-weight: 700; color: var(--text);
+      margin-top: 3px;
+    }
+    .time-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 12px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-text);
+      font-size: 0.82rem; font-weight: 800;
+    }
+    .time-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent);
+      animation: pulseDot 1.4s var(--ease-out) infinite;
+    }
+    @keyframes pulseDot {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    .med-section {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-faint);
+    }
+    .med-title {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 0.76rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--accent-text);
+      margin-bottom: 10px;
+    }
+    .med-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: #fdecec;
+      border: 1px solid var(--accent-border);
+      margin-bottom: 7px;
+    }
     .med-item:last-child { margin-bottom: 0; }
-    .med-icon { font-size: 1.2rem; }
-    .med-text strong { color: #fff; }
-    .med-text span { color: #a1a1aa; }
+    .med-item strong { display: block; font-size: 0.88rem; color: var(--accent-text); }
+    .med-item span { font-size: 0.84rem; color: var(--text-secondary); }
+
+    .actions {
+      padding: 18px 20px 20px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 0 18px;
+      border-radius: var(--radius-md);
+      font-family: inherit; font-size: 0.96rem; font-weight: 800;
+      text-decoration: none; border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn svg { width: 18px; height: 18px; }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: var(--shadow-accent); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-wa { background: var(--safe); color: #fff; }
+    .btn-wa:hover { filter: brightness(0.96); }
+    .btn-secondary { background: var(--surface-1); border-color: var(--border-strong); color: var(--text); }
+    .btn-secondary:hover { background: var(--surface-3); }
+    .btn-ghost { color: var(--text-muted); min-height: 42px; font-size: 0.88rem; }
+    .btn-ghost:hover { background: var(--hover); color: var(--text); }
+
+    .info-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 0 20px 18px;
+      line-height: 1.5;
+    }
+
+    .state-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 32px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .state-icon {
+      width: 58px; height: 58px; border-radius: 16px;
+      margin: 0 auto 12px;
+      display: grid; place-items: center;
+    }
+    .state-icon.safe { background: var(--safe-soft); color: var(--safe-bright); }
+    .state-icon.err { background: var(--accent-soft); color: var(--accent-text); }
+    .state-card h2 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+    .state-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; }
+
+    .loading-state { text-align: center; padding: 64px 20px; color: var(--text-muted); font-weight: 600; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .alert-banner { animation: none; background: #dc2f3d; color: #fff; }
+      .time-dot { animation: none; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap" id="app">
-    <div class="loading">Carregando alerta...</div>
+    <div class="loading-state">Carregando alerta…</div>
   </div>
 
   <script type="module">
@@ -54,102 +188,109 @@
     const app = document.getElementById('app');
     const id = new URLSearchParams(location.search).get('id');
 
-    function escape(s) {
-      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, function (c) {
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+      });
     }
-    
     function digits(s) { return String(s || '').replace(/\D/g, ''); }
-    
+
     function timeAgo(dateString) {
+      if (!dateString) return '';
       const date = new Date(dateString);
       const now = new Date();
-      const diffInHours = Math.floor((now - date) / (1000 * 60 * 60));
-      if (diffInHours < 1) return 'Há poucos minutos';
-      if (diffInHours === 1) return 'Há 1 hora';
-      return 'Há ' + diffInHours + ' horas';
+      const diffHours = Math.floor((now - date) / (1000 * 60 * 60));
+      if (diffHours < 1) return 'Há poucos minutos';
+      if (diffHours === 1) return 'Há 1 hora';
+      if (diffHours < 24) return 'Há ' + diffHours + ' horas';
+      const days = Math.floor(diffHours / 24);
+      return days === 1 ? 'Há 1 dia' : 'Há ' + days + ' dias';
     }
 
     if (!id) {
-      app.innerHTML = '<div class="error">Link inválido.</div>';
+      app.innerHTML = '<div class="state-card"><div class="state-icon err">!</div><h2>Link inválido</h2><p>Falta o identificador na URL.</p></div>';
     } else {
       try {
         const profile = await loadProfile(id);
         const report = await getLostReport(id);
-        
+
         if (!report) {
-          app.innerHTML = '<div class="error">Esta criança já foi encontrada ou o alerta expirou!</div>' +
-            '<div class="actions"><a href="perdidos.html" class="btn btn-back">Ver outros alertas</a></div>';
+          app.innerHTML =
+            '<div class="state-card">' +
+              '<div class="state-icon safe" aria-hidden="true">' +
+                '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' +
+              '</div>' +
+              '<h2>Alerta encerrado</h2>' +
+              '<p>Esta criança já foi encontrada ou o alerta não está mais ativo.</p>' +
+              '<a class="btn btn-primary" href="perdidos.html" style="width:100%;">Ver mural da comunidade</a>' +
+            '</div>';
         } else {
           render(profile, report);
         }
       } catch (e) {
-        app.innerHTML = '<div class="error">Erro ao carregar dados.<br><small>' + e.message + '</small></div>';
+        app.innerHTML = '<div class="state-card"><div class="state-icon err">!</div><h2>Erro ao carregar</h2><p>' + esc(e.message) + '</p></div>';
       }
     }
 
     function render(profile, report) {
-      const child = profile.data.child || {};
+      const cfg = profile.data || {};
+      const child = cfg.child || {};
       const name = child.name || 'Criança';
       const initial = child.initial || name.charAt(0).toUpperCase();
       const loc = report.last_seen_location || 'Local não informado';
       const time = timeAgo(report.created_at);
-      
-      // Contatos
-      const contacts = profile.data.contacts || [];
-      const mainContact = contacts.find(c => c.phone) || { role: 'Contato', phone: '' };
-      const phoneDigits = digits(mainContact.phone);
 
-      // Links
-      const pageUrl = location.href;
-      const waText = encodeURIComponent('🚨 ATENÇÃO: Criança perdida!\n\nNome: ' + name + '\nVisto por último em: ' + loc + '\n\nSe tiver informações, acesse: ' + pageUrl);
-      const waShareUrl = 'https://wa.me/?text=' + waText;
-      
-      // Link para a página de emergência (Ficha Médica Completa)
-      const base = location.origin + location.pathname.replace(/alerta\.html$/, '');
-      const emergencyUrl = base + 'emergencia.html?id=' + profile.id;
+      const contacts = cfg.contacts || [];
+      const mainContact = contacts.find(function (c) { return c.phone; }) || null;
+      const phoneDigits = mainContact ? digits(mainContact.phone) : '';
 
-      // Resumo Médico (Alergias e Condições)
-      let medSummaryHtml = '';
-      const allergies = (profile.data.allergies?.show && profile.data.allergies.items?.length) ? profile.data.allergies.items : [];
-      const conditions = (profile.data.condition?.show && profile.data.condition.title) ? profile.data.condition : null;
-      
-      if (allergies.length > 0 || conditions) {
-        medSummaryHtml += '<div class="med-summary"><h3>🩺 Atenção Médica</h3>';
-        
-        if (conditions) {
-          medSummaryHtml += '<div class="med-item">' +
-            '<div class="med-icon">⚠️</div>' +
-            '<div class="med-text"><strong>' + escape(conditions.title) + '</strong><br><span>' + escape(conditions.text) + '</span></div>' +
-          '</div>';
+      const alertUrl = location.origin + '/alerta.html?id=' + profile.id;
+      const emergencyUrl = location.origin + '/emergencia.html?id=' + profile.id;
+      const waShare = 'https://wa.me/?text=' + encodeURIComponent(
+        '🚨 ATENÇÃO: Criança desaparecida!\n\nNome: ' + name + '\nVisto por último em: ' + loc + '\n\nSe tiver informações, acesse: ' + alertUrl
+      );
+
+      const allergies = (cfg.allergies && cfg.allergies.show !== false) ? (cfg.allergies.items || []) : [];
+      const condition = (cfg.condition && cfg.condition.show !== false && cfg.condition.title) ? cfg.condition : null;
+
+      let medHtml = '';
+      if (allergies.length || condition) {
+        medHtml = '<div class="med-section">' +
+          '<div class="med-title">🩺 Atenção médica</div>';
+        if (condition) {
+          medHtml += '<div class="med-item"><div><strong>' + esc(condition.title) + '</strong><span>' + esc(condition.text || '') + '</span></div></div>';
         }
-        
-        allergies.forEach(a => {
-          medSummaryHtml += '<div class="med-item">' +
-            '<div class="med-icon">' + escape(a.icon || '🚨') + '</div>' +
-            '<div class="med-text"><strong>' + escape(a.title) + '</strong><br><span>' + escape(a.text) + '</span></div>' +
-          '</div>';
+        allergies.forEach(function (a) {
+          medHtml += '<div class="med-item"><div><strong>' + esc(a.icon || '⚠️') + ' ' + esc(a.title || 'Alergia') + '</strong><span>' + esc(a.text || '') + '</span></div></div>';
         });
-        
-        medSummaryHtml += '</div>';
+        medHtml += '</div>';
       }
 
-      app.innerHTML = '<div class="alert-banner">🚨 CRIANÇA DESAPARECIDA 🚨</div>' +
-        '<div class="hero">' +
-          '<div class="avatar">' + escape(initial) + '</div>' +
-          '<h1>' + escape(name) + '</h1>' +
-          '<div class="location">Visto por último em:<br><strong>' + escape(loc) + '</strong></div>' +
-          '<div class="time">🔴 ' + time + '</div>' +
-        '</div>' +
-        
-        medSummaryHtml + // Resumo médico injetado aqui
+      const callLabel = mainContact
+        ? 'Ligar para ' + (mainContact.name ? (mainContact.role || 'Contato') : (mainContact.role || 'Contato'))
+        : '';
 
-        '<div class="actions">' +
-          (phoneDigits ? '<a href="tel:+55' + phoneDigits + '" class="btn btn-tel">📞 Ligar para ' + escape(mainContact.role) + '</a>' : '') +
-          '<a href="' + waShareUrl + '" target="_blank" class="btn btn-wa">💬 Compartilhar no WhatsApp</a>' +
-          '<a href="' + emergencyUrl + '" class="btn btn-medical">👁️ Ver Ficha Médica Completa</a>' +
-          '<a href="perdidos.html" class="btn btn-back">← Voltar para a lista</a>' +
-        '</div>' +
-        '<div class="info">Ao compartilhar, você ajuda a mobilizar a comunidade local.</div>';
+      app.innerHTML =
+        '<div class="alert-banner" role="alert">🚨 CRIANÇA DESAPARECIDA</div>' +
+        '<div class="card">' +
+          '<div class="hero">' +
+            '<div class="avatar" aria-hidden="true">' + esc(initial) + '</div>' +
+            '<h1>' + esc(name) + '</h1>' +
+            '<div class="location-box">' +
+              '<div class="location-label">Visto(a) por último em</div>' +
+              '<div class="location-value">' + esc(loc) + '</div>' +
+            '</div>' +
+            '<div class="time-badge"><span class="time-dot"></span>' + esc(time) + '</div>' +
+          '</div>' +
+          medHtml +
+          '<div class="actions">' +
+            (phoneDigits ? '<a class="btn btn-primary" href="tel:+55' + phoneDigits + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> ' + esc(callLabel) + '</a>' : '') +
+            '<a class="btn btn-wa" href="' + waShare + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> Compartilhar no WhatsApp</a>' +
+            '<a class="btn btn-secondary" href="' + emergencyUrl + '">Ver ficha médica completa</a>' +
+            '<a class="btn btn-ghost" href="perdidos.html">← Voltar para o mural</a>' +
+          '</div>' +
+          '<div class="info-note">Ao compartilhar, você ajuda a mobilizar a comunidade local.</div>' +
+        '</div>';
     }
   </script>
 </body>

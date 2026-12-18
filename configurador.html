@@ -12,8 +12,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="zelo.css">
+  <link rel="stylesheet" href="emergencia.css">
 
   <style>
+    /* ===== Layout do configurador ===== */
     .site-nav {
       position: sticky; top: 0; z-index: var(--z-nav);
       min-height: var(--nav-height);
@@ -44,7 +46,6 @@
     .nav-title-wrap { display: flex; flex-direction: column; min-width: 0; }
     .nav-title-wrap strong { font-size: 1rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.1; }
     .nav-title-wrap span { font-size: var(--text-xs); color: var(--text-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
     .preview-mobile-btn { display: none; }
 
     .builder-page { padding-block: var(--space-6) var(--space-10); }
@@ -54,7 +55,6 @@
       gap: clamp(24px, 4vw, 48px);
       align-items: start;
     }
-
     .form-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 
     .form-card {
@@ -85,7 +85,6 @@
       flex-shrink: 0;
     }
     .card-title-icon svg { width: 16px; height: 16px; }
-
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     .switch-label {
@@ -222,6 +221,7 @@
       color: var(--accent-text); min-height: 20px;
     }
 
+    /* ===== Pré-visualização (phone) ===== */
     .preview-col { position: sticky; top: 84px; }
     .preview-card {
       background: var(--surface-1);
@@ -256,75 +256,44 @@
       border-radius: 0 0 12px 12px;
       z-index: 6;
     }
-    .phone-screen {
+    .phone-screen.em-page {
       position: absolute; inset: 0;
-      background: #f4f1ec;
+      border-radius: 31px;
       overflow-y: auto;
       overscroll-behavior: contain;
-      border-radius: 31px;
-      display: flex; flex-direction: column;
+      padding: 8px;
     }
+    /* Ajustes de escala só dentro do celular de preview */
+    .phone-screen.em-page--preview .shell { border-radius: 18px; box-shadow: var(--shadow-md); }
+    .em-page--preview .hero { padding: 20px 12px 16px; }
+    .em-page--preview .avatar { width: 76px; height: 76px; font-size: 1.9rem; margin-bottom: 8px; }
+    .em-page--preview .hero h1 { font-size: 1.45rem; }
+    .em-page--preview .hero .sub { font-size: 0.78rem; }
+    .em-page--preview .tiles { gap: 4px; margin-top: 12px; }
+    .em-page--preview .tile { padding: 7px 4px; }
+    .em-page--preview .tile-label { font-size: 0.52rem; }
+    .em-page--preview .tile-value { font-size: 0.82rem; }
+    .em-page--preview .section { padding: 12px; }
+    .em-page--preview .section-head h2 { font-size: 0.82rem; }
+    .em-page--preview .section-icon { width: 26px; height: 26px; border-radius: 8px; }
+    .em-page--preview .section-icon svg { width: 13px; height: 13px; }
+    .em-page--preview .contact-card { padding: 10px; gap: 8px; margin-bottom: 8px; }
+    .em-page--preview .contact-avatar { width: 32px; height: 32px; font-size: 0.85rem; }
+    .em-page--preview .contact-info strong { font-size: 0.82rem; }
+    .em-page--preview .contact-info span { font-size: 0.74rem; }
+    .em-page--preview .contact-actions { gap: 6px; }
+    .em-page--preview .btn-call, .em-page--preview .btn-wa { min-height: 34px; font-size: 0.72rem; padding: 0 6px; gap: 4px; }
+    .em-page--preview .btn-call svg, .em-page--preview .btn-wa svg { width: 13px; height: 13px; }
+    .em-page--preview .alert-card { padding: 9px 10px; gap: 8px; margin-bottom: 8px; }
+    .em-page--preview .alert-icon { width: 32px; height: 32px; font-size: 0.95rem; border-radius: 8px; }
+    .em-page--preview .alert-body strong { font-size: 0.78rem; }
+    .em-page--preview .alert-body span { font-size: 0.74rem; }
+    .em-page--preview .warn-text { font-size: 0.7rem; }
+    .em-page--preview .final-box { margin: 10px 12px 0; padding: 12px; font-size: 0.76rem; }
+    .em-page--preview .foot { padding: 10px 8px 12px; font-size: 0.6rem; }
+    .em-page--preview .action-bar { padding: 9px 10px; font-size: 0.72rem; }
 
-    .pv-hero {
-      background: linear-gradient(160deg, #e63946, #b3202c);
-      color: #fff; padding: 34px 14px 14px; text-align: center;
-    }
-    .pv-sos {
-      display: inline-block; font-size: 9px; font-weight: 800; letter-spacing: 0.14em;
-      background: #fff; color: #c2222e; padding: 2px 8px; border-radius: 999px; margin-bottom: 10px;
-    }
-    .pv-avatar {
-      width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 8px;
-      background: #fff; color: #c2222e; display: grid; place-items: center;
-      font-weight: 800; font-size: 1.3rem; border: 2.5px solid rgba(255,255,255,0.45);
-    }
-    .pv-name { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
-    .pv-sub { font-size: 0.72rem; opacity: 0.92; margin-top: 4px; line-height: 1.4; }
-    .pv-tiles { display: flex; gap: 5px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
-    .pv-tile {
-      background: rgba(255,255,255,0.95); color: #17171a;
-      font-size: 0.65rem; font-weight: 700; padding: 5px 8px; border-radius: 7px;
-    }
-
-    .pv-card {
-      background: #fff; margin: 7px; padding: 11px; border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(15,23,42,0.06);
-    }
-    .pv-card-title {
-      font-size: 0.58rem; font-weight: 800; letter-spacing: 0.08em;
-      text-transform: uppercase; color: #64748b; margin-bottom: 8px;
-    }
-    .pv-contact {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 7px 8px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 5px;
-    }
-    .pv-contact:last-child { margin-bottom: 0; }
-    .pv-contact strong { display: block; font-size: 0.74rem; color: #0f172a; }
-    .pv-num { font-size: 0.66rem; color: #64748b; font-variant-numeric: tabular-nums; }
-    .pv-call {
-      background: #1d3557; color: #fff; font-size: 0.62rem; font-weight: 700;
-      padding: 5px 7px; border-radius: 6px; white-space: nowrap;
-    }
-    .pv-alert {
-      border-left: 3px solid; padding: 7px 8px; border-radius: 7px;
-      margin-bottom: 5px; display: flex; flex-direction: column; gap: 1px;
-    }
-    .pv-alert:last-child { margin-bottom: 0; }
-    .pv-alert strong { font-size: 0.7rem; }
-    .pv-alert span { font-size: 0.68rem; color: #334155; }
-    .pv-ico { margin-right: 4px; }
-    .pv-red { background: #fdecec; border-color: #dc2626; } .pv-red strong { color: #b91c1c; }
-    .pv-orange { background: #fff4e5; border-color: #d97706; } .pv-orange strong { color: #b45309; }
-    .pv-purple { background: #eef2ff; border-color: #4f46e5; } .pv-purple strong { color: #4338ca; }
-    .pv-blue { background: #e9f2fb; border-color: #1d6fb8; } .pv-blue strong { color: #14558f; }
-    .pv-warn {
-      font-size: 0.64rem; font-weight: 700; color: #b45309;
-      margin-top: 6px; line-height: 1.35;
-    }
-    .pv-empty {
-      font-size: 0.68rem; color: #94a3b8; text-align: center; padding: 8px 0; line-height: 1.5;
-    }
-
+    /* ===== Modais ===== */
     .success-card { max-width: 480px; width: 100%; text-align: center; }
     .success-icon {
       width: 56px; height: 56px; border-radius: 16px;
@@ -427,7 +396,7 @@
         </a>
         <div class="nav-title-wrap">
           <strong id="pageTitle">Novo perfil</strong>
-          <span id="pageSub">Preencha os dados que aparecerão na tag NFC</span>
+          <span id="pageSub">Preencha os dados que aparecerão no chaveiro NFC</span>
         </div>
       </div>
       <button class="btn btn-secondary btn-sm preview-mobile-btn" type="button" onclick="abrirPreviewMobile()">Prévia</button>
@@ -498,7 +467,7 @@
             </div>
           </section>
 
-          <!-- Plano de saúde (unificado) -->
+          <!-- Plano de saúde unificado -->
           <section class="form-card">
             <div class="card-top">
               <div class="card-title">
@@ -563,7 +532,7 @@
                 <span class="card-title-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 </span>
-                Alergias / Risco de vida
+                Alergias — não oferecer
               </div>
               <label class="switch-label"><input type="checkbox" id="allergiesShow" checked><span class="switch-track"></span>Mostrar</label>
             </div>
@@ -643,6 +612,11 @@
             <button type="button" class="btn btn-primary" id="saveBtn">Salvar perfil</button>
           </div>
           <div class="inline-error" id="formError" aria-live="polite"></div>
+
+          <p style="text-align:center; margin-top:4px; font-size:var(--text-xs); color:var(--text-muted);">
+            As informações que você marcar como visíveis aparecem na página pública de emergência.
+            <a href="privacidade.html" style="color:var(--accent-text); text-decoration:underline;">Saiba mais</a>
+          </p>
         </div>
 
         <!-- Prévia Desktop -->
@@ -654,18 +628,13 @@
             </div>
             <div class="phone">
               <div class="phone-notch" aria-hidden="true"></div>
-              <div class="phone-screen" id="pvScreen"></div>
+              <div class="phone-screen em-page em-page--preview" id="pvScreen"></div>
             </div>
           </div>
         </aside>
       </div>
     </div>
   </main>
-
-  <p style="text-align:center; margin-top:8px; font-size:var(--text-xs); color:var(--text-muted);">
-  As informações que você marcar como visíveis aparecem na página pública de emergência.
-  <a href="privacidade.html" style="color:var(--accent-text); text-decoration:underline;">Saiba mais</a>
-  </p>
 
   <!-- Modal Prévia Mobile -->
   <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle" aria-hidden="true">
@@ -678,7 +647,7 @@
       </div>
       <div class="phone phone--modal" style="margin:0 auto;">
         <div class="phone-notch" aria-hidden="true"></div>
-        <div class="phone-screen" id="pvScreenMobile"></div>
+        <div class="phone-screen em-page em-page--preview" id="pvScreenMobile"></div>
       </div>
     </div>
   </div>
@@ -695,7 +664,7 @@
       <div class="success-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
       </div>
-      <p style="font-size:var(--text-sm); color:var(--text-muted);">A página de emergência já está pronta para ser gravada na tag NFC ou impressa em QR Code.</p>
+      <p style="font-size:var(--text-sm); color:var(--text-muted);">A página de emergência já está pronta para ser gravada no chaveiro NFC ou impressa em QR Code.</p>
       <div class="success-url" id="successUrl"></div>
       <div class="success-actions">
         <div class="success-row">
@@ -789,12 +758,12 @@
     const ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
 
     const ALLERGY_CHIPS = [
-      { v: '⚠️', label: 'Grave' },
       { v: '🥜', label: 'Alimento' },
       { v: '💊', label: 'Medicamento' },
       { v: '🐝', label: 'Picada' },
       { v: '🌿', label: 'Pólen' },
-      { v: '🐾', label: 'Animal' }
+      { v: '🐾', label: 'Animal' },
+      { v: '⚠️', label: 'Outro' }
     ];
 
     const MED_CHIPS = [
@@ -806,9 +775,20 @@
       { v: '🩹', label: 'Outro' }
     ];
 
+    const E_ICONS = {
+      phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+      alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+      pill: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5 3.5 13.5a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7z"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/></svg>',
+      heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+      chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+      card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>',
+      wa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>'
+    };
+
     let currentUrl = '';
     let qrDataUrl = '';
     let dirty = false;
+    let previewLost = false;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     function showToast(msg) {
@@ -949,7 +929,7 @@
     function addAllergy(data) {
       data = data || {};
       removeEmptyHint(els.allergiesList);
-      const iconValue = data.icon || '⚠️';
+      const iconValue = data.icon || '🥜';
       const el = document.createElement('div');
       el.className = 'list-card';
       el.innerHTML =
@@ -957,8 +937,8 @@
           '<span class="list-card-title">Alergia</span>' +
           '<button type="button" class="btn-remove-item" aria-label="Remover alergia">' + ICON_X + ' Remover</button>' +
         '</div>' +
-        '<div class="field"><span class="field-label">Ícone</span><div class="chips-slot"></div><input type="hidden" class="a-icon" value="' + escapeHtml(iconValue) + '"></div>' +
-        '<div class="field"><label class="field-label">Título</label><input type="text" class="input a-title" aria-label="Título da alergia" placeholder="Alergia grave" value="' + escapeHtml(data.title || '') + '"></div>' +
+        '<div class="field"><span class="field-label">Tipo</span><div class="chips-slot"></div><input type="hidden" class="a-icon" value="' + escapeHtml(iconValue) + '"></div>' +
+        '<div class="field"><label class="field-label">Título</label><input type="text" class="input a-title" aria-label="Título da alergia" placeholder="Ex.: Alergia grave a amendoim" value="' + escapeHtml(data.title || '') + '"></div>' +
         '<div class="field"><label class="field-label">Texto</label><input type="text" class="input a-text" aria-label="Descrição da alergia" placeholder="Amendoim e derivados" value="' + escapeHtml(data.text || '') + '"></div>';
 
       const chipsWrap = buildChips(ALLERGY_CHIPS, iconValue);
@@ -988,7 +968,7 @@
           '<span class="list-card-title">Medicamento</span>' +
           '<button type="button" class="btn-remove-item" aria-label="Remover medicamento">' + ICON_X + ' Remover</button>' +
         '</div>' +
-        '<div class="field"><span class="field-label">Ícone</span><div class="chips-slot"></div><input type="hidden" class="m-icon" value="' + escapeHtml(iconValue) + '"></div>' +
+        '<div class="field"><span class="field-label">Tipo</span><div class="chips-slot"></div><input type="hidden" class="m-icon" value="' + escapeHtml(iconValue) + '"></div>' +
         '<div class="field"><label class="field-label">Nome</label><input type="text" class="input m-title" aria-label="Nome do medicamento" placeholder="Salbutamol" value="' + escapeHtml(data.title || '') + '"></div>' +
         '<div class="field"><label class="field-label">Detalhe (dose / horário)</label><input type="text" class="input m-text" aria-label="Detalhe do medicamento" placeholder="Conforme necessidade" value="' + escapeHtml(data.text || '') + '"></div>';
 
@@ -1010,7 +990,7 @@
 
     function updateEmptyStates() {
       if (!els.contactsList.querySelector('.list-card')) {
-        els.contactsList.innerHTML = '<div class="empty-hint">Nenhum contato ainda. Adicione pelo menos um para que quem encontrar a mochila possa ligar.</div>';
+        els.contactsList.innerHTML = '<div class="empty-hint">Nenhum contato ainda. Adicione pelo menos um para que quem encontrar o chaveiro possa ligar.</div>';
       }
       if (!els.allergiesList.querySelector('.list-card')) {
         els.allergiesList.innerHTML = '<div class="empty-hint">Sem alergias cadastradas. Se a criança não tem nenhuma, deixe assim.</div>';
@@ -1093,74 +1073,140 @@
       };
     }
 
+    /* ===== Preview idêntico à emergencia.html ===== */
+    function emSectionHead(iconKey, color, title) {
+      return '<div class="section-head"><span class="section-icon ' + color + '" aria-hidden="true">' + E_ICONS[iconKey] + '</span><h2>' + escapeHtml(title) + '</h2></div>';
+    }
+
     function buildPreviewHTML(cfg) {
-      const child = cfg.child;
+      const child = cfg.child || {};
       const name = child.name || 'Nome da criança';
       const initial = child.initial || name.charAt(0).toUpperCase();
       const idade = child.birthDate ? calcularIdade(child.birthDate) : child.age;
 
       let tiles = '';
-      if (child.showAge && idade) tiles += '<span class="pv-tile">' + escapeHtml(idade) + '</span>';
-      if (child.showBloodType && child.bloodType) tiles += '<span class="pv-tile">' + escapeHtml(child.bloodType) + '</span>';
-      if (child.showPlanTile && child.planName) tiles += '<span class="pv-tile">' + escapeHtml(child.planName) + '</span>';
-
-      let contactsHtml = '';
-      const visContacts = cfg.contacts.filter(function (c) { return c.phone || c.name || c.role; });
-      if (visContacts.length) {
-        contactsHtml = '<div class="pv-card"><div class="pv-card-title">Ligar para os pais</div>' +
-          visContacts.map(function (c) {
-            const label = c.name ? (c.role || 'Contato') + ' — ' + c.name : (c.role || 'Contato');
-            return '<div class="pv-contact"><div><strong>' + escapeHtml(label) + '</strong>' +
-              (c.phone ? '<span class="pv-num">' + escapeHtml(c.phone) + '</span>' : '') +
-              '</div>' + (c.phone ? '<span class="pv-call">Ligar</span>' : '') + '</div>';
-          }).join('') + '</div>';
+      if (child.showAge !== false && idade) {
+        tiles += '<div class="tile age"><span class="tile-label">Idade</span><span class="tile-value">' + escapeHtml(idade) + '</span></div>';
+      }
+      if (child.showBloodType !== false && child.bloodType) {
+        tiles += '<div class="tile blood"><span class="tile-label">Sangue</span><span class="tile-value">' + escapeHtml(child.bloodType) + '</span></div>';
+      }
+      const planTop = child.planName || cfg.healthPlan?.name || '';
+      if (child.showPlanTile !== false && planTop) {
+        tiles += '<div class="tile plan"><span class="tile-label">Plano</span><span class="tile-value">' + escapeHtml(planTop) + '</span></div>';
       }
 
-      let allergiesHtml = '';
-      if (cfg.allergies.show && cfg.allergies.items.length) {
-        allergiesHtml = '<div class="pv-card"><div class="pv-card-title">Risco de vida</div>' +
-          cfg.allergies.items.map(function (a) {
-            return '<div class="pv-alert pv-red"><strong><span class="pv-ico">' + escapeHtml(a.icon || '⚠️') + '</span>' + escapeHtml(a.title || 'Alergia') + '</strong><span>' + escapeHtml(a.text || '') + '</span></div>';
-          }).join('') + '</div>';
+      const contacts = (cfg.contacts || []).filter(function (c) {
+        return c.show !== false && (c.phone || c.name || c.role);
+      });
+
+      let contactsHTML = '';
+      if (contacts.length) {
+        contactsHTML = '<section class="section">' +
+          emSectionHead('phone', 'green', 'Ligar para os pais') +
+          contacts.map(function (c) {
+            const role = c.role || 'Contato';
+            const label = c.name ? role + ' — ' + c.name : role;
+            const ini = (c.name || c.role || '?').charAt(0).toUpperCase();
+            const callBtn = c.phone
+              ? '<span class="btn-call">' + E_ICONS.phone + ' Ligar</span>' : '';
+            const waBtn = (c.phone && c.whatsapp !== false)
+              ? '<span class="btn-wa">' + E_ICONS.wa + ' WhatsApp</span>' : '';
+            const actions = (callBtn || waBtn)
+              ? '<div class="contact-actions">' + callBtn + waBtn + '</div>' : '';
+            const num = c.phone ? '<span>' + escapeHtml(c.phone) + '</span>' : '';
+            return '<div class="contact-card">' +
+              '<div class="contact-top">' +
+                '<div class="contact-avatar" aria-hidden="true">' + escapeHtml(ini) + '</div>' +
+                '<div class="contact-info"><strong>' + escapeHtml(label) + '</strong>' + num + '</div>' +
+              '</div>' + actions + '</div>';
+          }).join('') +
+        '</section>';
       }
 
-      let medsHtml = '';
-      if (cfg.medications.show && cfg.medications.items.length) {
-        const warn = cfg.medications.warning ? '<div class="pv-warn">⚠️ ' + escapeHtml(cfg.medications.warning) + '</div>' : '';
-        medsHtml = '<div class="pv-card"><div class="pv-card-title">Medicamentos</div>' +
-          cfg.medications.items.map(function (m) {
-            return '<div class="pv-alert pv-orange"><strong><span class="pv-ico">' + escapeHtml(m.icon || '💊') + '</span>' + escapeHtml(m.title || '') + '</strong><span>' + escapeHtml(m.text || '') + '</span></div>';
-          }).join('') + warn + '</div>';
+      const allergiesItems = (cfg.allergies && cfg.allergies.show !== false) ? (cfg.allergies.items || []) : [];
+      let allergiesHTML = '';
+      if (allergiesItems.length) {
+        allergiesHTML = '<section class="section">' +
+          emSectionHead('alert', 'red', 'Alergias — não oferecer') +
+          allergiesItems.map(function (a) {
+            return '<div class="alert-card alert-red">' +
+              '<div class="alert-icon" aria-hidden="true">' + escapeHtml(a.icon || '⚠️') + '</div>' +
+              '<div class="alert-body"><strong>' + escapeHtml(a.title || 'Alergia') + '</strong><span>' + escapeHtml(a.text || '') + '</span></div>' +
+            '</div>';
+          }).join('') +
+        '</section>';
       }
 
-      let condHtml = '';
-      if (cfg.condition.show && cfg.condition.title) {
-        condHtml = '<div class="pv-card"><div class="pv-card-title">Condição de saúde</div>' +
-          '<div class="pv-alert pv-purple"><strong>' + escapeHtml(cfg.condition.title) + '</strong><span>' + escapeHtml(cfg.condition.text || '') + '</span></div></div>';
+      const medsItems = (cfg.medications && cfg.medications.show !== false) ? (cfg.medications.items || []) : [];
+      let medsHTML = '';
+      if (medsItems.length) {
+        const warn = cfg.medications.warning
+          ? '<div class="warn-text">⚠️ ' + escapeHtml(cfg.medications.warning) + '</div>' : '';
+        medsHTML = '<section class="section">' +
+          emSectionHead('pill', 'orange', 'Medicamentos de uso contínuo') +
+          medsItems.map(function (m) {
+            return '<div class="alert-card alert-orange">' +
+              '<div class="alert-icon" aria-hidden="true">' + escapeHtml(m.icon || '💊') + '</div>' +
+              '<div class="alert-body"><strong>' + escapeHtml(m.title || '') + '</strong><span>' + escapeHtml(m.text || '') + '</span></div>' +
+            '</div>';
+          }).join('') + warn +
+        '</section>';
       }
 
-      let commHtml = '';
-      if (cfg.communication.show && cfg.communication.title) {
-        commHtml = '<div class="pv-card"><div class="pv-card-title">Como ajudar</div>' +
-          '<div class="pv-alert pv-blue"><strong>' + escapeHtml(cfg.communication.title) + '</strong><span>' + escapeHtml(cfg.communication.text || '') + '</span></div></div>';
+      let conditionHTML = '';
+      if (cfg.condition && cfg.condition.show !== false && cfg.condition.title) {
+        conditionHTML = '<section class="section">' +
+          emSectionHead('heart', 'purple', 'Condição de saúde') +
+          '<div class="alert-card alert-purple"><div class="alert-body"><strong>' + escapeHtml(cfg.condition.title) + '</strong><span>' + escapeHtml(cfg.condition.text || '') + '</span></div></div>' +
+        '</section>';
       }
 
-      let planHtml = '';
-      if (cfg.healthPlan.show && cfg.healthPlan.name) {
-        planHtml = '<div class="pv-card"><div class="pv-card-title">Plano de saúde</div>' +
-          '<div class="pv-alert pv-blue"><strong>' + escapeHtml(cfg.healthPlan.name) + '</strong><span>' + escapeHtml(cfg.healthPlan.text || '') + '</span></div></div>';
+      let commHTML = '';
+      if (cfg.communication && cfg.communication.show !== false && cfg.communication.title) {
+        commHTML = '<section class="section">' +
+          emSectionHead('chat', 'blue', 'Como ajudar a criança') +
+          '<div class="alert-card alert-blue"><div class="alert-body"><strong>' + escapeHtml(cfg.communication.title) + '</strong><span>' + escapeHtml(cfg.communication.text || '') + '</span></div></div>' +
+        '</section>';
       }
 
-      const body = contactsHtml + allergiesHtml + medsHtml + condHtml + commHtml + planHtml;
+      let planHTML = '';
+      const planDetailName = cfg.healthPlan?.name || planTop;
+      if (cfg.healthPlan && cfg.healthPlan.show !== false && planDetailName) {
+        planHTML = '<section class="section">' +
+          emSectionHead('card', 'blue', 'Plano de saúde') +
+          '<div class="alert-card alert-blue"><div class="alert-body"><strong>' + escapeHtml(planDetailName) + '</strong><span>' + escapeHtml(cfg.healthPlan.text || '') + '</span></div></div>' +
+        '</section>';
+      }
 
-      return '<div class="pv-hero">' +
-          '<span class="pv-sos">SOS</span>' +
-          '<div class="pv-avatar">' + escapeHtml(initial) + '</div>' +
-          '<div class="pv-name">' + escapeHtml(name) + '</div>' +
-          '<div class="pv-sub">' + escapeHtml(child.callMessage || 'Se esta mochila foi encontrada, ligue para os pais agora.') + '</div>' +
-          (tiles ? '<div class="pv-tiles">' + tiles + '</div>' : '') +
-        '</div>' +
-        (body || '<div class="pv-card"><div class="pv-empty">Adicione contatos e informações médicas para ver a prévia.</div></div>');
+      const callMessage = child.callMessage || 'Se esta mochila foi encontrada, ligue para os pais agora.';
+      const lostBanner = previewLost
+        ? '<div class="lost-banner" role="alert">🚨 ESTA CRIANÇA ESTÁ DESAPARECIDA.<br>Ligue para os pais imediatamente.</div>'
+        : '';
+      const heroClass = previewLost ? 'hero hero-lost' : 'hero';
+      const actionBar = contacts.length
+        ? '<div class="action-bar"><span class="dot"></span>Precisa de ajuda? Ligue para os pais abaixo</div>'
+        : '';
+
+      return '<div class="shell">' +
+        lostBanner +
+        '<section class="' + heroClass + '">' +
+          '<div class="sos-pill">SOS</div>' +
+          '<div class="avatar" aria-hidden="true">' + escapeHtml(initial) + '</div>' +
+          '<h1>' + escapeHtml(name) + '</h1>' +
+          '<p class="sub">' + escapeHtml(callMessage) + '</p>' +
+          (tiles ? '<div class="tiles">' + tiles + '</div>' : '') +
+        '</section>' +
+        actionBar +
+        contactsHTML +
+        allergiesHTML +
+        medsHTML +
+        conditionHTML +
+        commHTML +
+        planHTML +
+        '<div class="final-box">Se a criança estiver sozinha, <strong>fique com ela</strong> e ligue para um dos contatos. Em emergência médica, acione o serviço local.</div>' +
+        '<div class="foot">Página gerada pelo Zelo • Chaveiro NFC</div>' +
+      '</div>';
     }
 
     function renderPreview() {
@@ -1274,6 +1320,7 @@
           const profile = await loadProfile(editingId);
           const cfg = profile.data || {};
           const child = cfg.child || {};
+          previewLost = Boolean(profile.is_lost);
 
           els.name.value = child.name || '';
           els.initial.value = child.initial || '';
@@ -1316,6 +1363,7 @@
           els.formError.textContent = 'Erro ao carregar perfil: ' + e.message;
         }
       } else {
+        previewLost = false;
         addContact();
         addAllergy();
         updateEmptyStates();
