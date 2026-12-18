@@ -3,231 +3,836 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#faf7f2">
   <title>Zelo — Configurador</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc2f3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="zelo.css">
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-           background: #e9edf2; color: #1f2933; padding: 16px; line-height: 1.45; }
-    .wrap { max-width: 640px; margin: 0 auto; }
-    header { background: linear-gradient(160deg, #e63946, #b81d1d); color: #fff;
-             border-radius: 20px 20px 0 0; padding: 22px; margin-bottom: 0; }
-    header h1 { font-size: 1.4rem; font-weight: 900; }
-    header p { font-size: 0.9rem; opacity: 0.95; margin-top: 4px; }
-    header a { color: #fff; font-size: 0.85rem; font-weight: 700;
-               text-decoration: none; display: inline-block; margin-top: 10px; opacity: 0.9; }
-    header a:hover { opacity: 1; text-decoration: underline; }
-    form { background: #fff; border-radius: 0 0 20px 20px; padding: 20px; }
-    details { border: 1.5px solid #e4e7eb; border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
-    details > summary { padding: 14px 16px; cursor: pointer; font-weight: 800; list-style: none;
-                        display: flex; align-items: center; gap: 10px; user-select: none; background: #fafbfc; }
-    details > summary::-webkit-details-marker { display: none; }
-    details > summary::after { content: '▸'; margin-left: auto; transition: transform .15s; }
-    details[open] > summary::after { transform: rotate(90deg); }
-    details > .body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-    label { font-size: 0.8rem; font-weight: 700; color: #52606d; display: block; margin-bottom: 4px; }
-    
-    input[type=text], input[type=tel], input[type=date], select, textarea {
-      width: 100%; padding: 10px 12px; border: 1.5px solid #d9dee5; border-radius: 8px;
-      font-size: 0.95rem; font-family: inherit; background: #fafbfc; color: #1f2933;
+    .site-nav {
+      position: sticky; top: 0; z-index: var(--z-nav);
+      min-height: var(--nav-height);
+      display: flex; align-items: center;
+      background: var(--nav-bg);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(16px) saturate(140%);
+      border-bottom: 1px solid var(--nav-border);
     }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: #1d3557; background: #fff; }
-    textarea { resize: vertical; min-height: 60px; }
-    
-    .row { display: flex; flex-direction: column; }
-    .row.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .toggle { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
-    .toggle input { display: none; }
-    .switch { width: 42px; height: 24px; background: #cbd2d9; border-radius: 999px;
-              position: relative; flex-shrink: 0; transition: background .2s; }
-    .switch::after { content: ''; width: 18px; height: 18px; background: #fff; border-radius: 50%;
-                     position: absolute; top: 3px; left: 3px; transition: transform .2s; }
-    .toggle input:checked + .switch { background: #25d366; }
-    .toggle input:checked + .switch::after { transform: translateX(18px); }
-    .toggle .label { font-weight: 600; font-size: 0.9rem; }
-    .list-item { border: 1.5px solid #e4e7eb; border-radius: 10px; padding: 12px;
-                 margin-bottom: 8px; background: #fafbfc; }
-    .list-item .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .list-item .title { font-size: 0.75rem; font-weight: 800; color: #7b8794;
-                        text-transform: uppercase; letter-spacing: 0.5px; }
-    .btn-remove { background: none; border: none; color: #e63946; cursor: pointer;
-                  font-size: 0.85rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; }
-    .btn-remove:hover { background: #fdecec; }
-    .btn-add { background: none; border: 2px dashed #d9dee5; color: #1d3557;
-               font-weight: 700; padding: 10px; border-radius: 10px; cursor: pointer;
-               font-size: 0.88rem; width: 100%; }
-    .btn-add:hover { border-color: #1d3557; background: #f5f8fc; }
-    .save-bar { position: sticky; bottom: 0; background: #fff; padding: 16px 20px;
-                margin: 16px -20px -20px; border-top: 1.5px solid #e4e7eb;
-                border-radius: 0 0 20px 20px; }
-    .btn-save { width: 100%; padding: 14px; background: #1d3557; color: #fff; border: none;
-                border-radius: 12px; font-weight: 900; font-size: 1rem; cursor: pointer; }
-    .btn-save:disabled { opacity: 0.5; cursor: wait; }
-    #result { margin-top: 12px; padding: 14px; border-radius: 12px; font-size: 0.9rem; word-break: break-all; }
-    .result-ok { background: #e7f6ec; color: #1b5e20; }
-    .result-err { background: #fdecec; color: #b81d1d; }
-    .hidden { display: none; }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding-block: 10px;
+    }
+    .nav-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .back-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 36px; padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-1);
+      color: var(--text-secondary);
+      font-size: var(--text-sm); font-weight: 600;
+      text-decoration: none; flex-shrink: 0;
+      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+    .back-link:hover { background: var(--surface-3); color: var(--text); }
+    .back-link svg { width: 15px; height: 15px; }
+    .nav-title-wrap { display: flex; flex-direction: column; min-width: 0; }
+    .nav-title-wrap strong { font-size: 1rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.1; }
+    .nav-title-wrap span { font-size: var(--text-xs); color: var(--text-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .preview-mobile-btn { display: none; }
+
+    .builder-page { padding-block: var(--space-6) var(--space-10); }
+    .builder-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+    }
+
+    .form-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+    .form-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 16px;
+      scroll-margin-top: 84px;
+    }
+    .card-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-faint);
+      flex-wrap: wrap;
+    }
+    .card-title {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 1rem; font-weight: 800; letter-spacing: -0.015em;
+    }
+    .card-title-icon {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      display: grid; place-items: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .card-title-icon svg { width: 16px; height: 16px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .switch-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      cursor: pointer; user-select: none;
+      font-size: var(--text-xs); font-weight: 600; color: var(--text-secondary);
+    }
+    .switch-label input { position: absolute; opacity: 0; pointer-events: none; }
+    .switch-track {
+      width: 36px; height: 20px; border-radius: 999px;
+      background: var(--surface-4);
+      position: relative; flex-shrink: 0;
+      transition: background-color var(--dur-fast) var(--ease-out);
+    }
+    .switch-track::after {
+      content: ""; position: absolute; top: 2px; left: 2px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      transition: transform var(--dur-fast) var(--ease-out);
+    }
+    .switch-label input:checked + .switch-track { background: var(--safe); }
+    .switch-label input:checked + .switch-track::after { transform: translateX(16px); }
+    .switch-label input:focus-visible + .switch-track {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .switches-row { display: flex; gap: 14px; flex-wrap: wrap; padding-top: 8px; }
+    .switches-row--boxed {
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      height: 32px; padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-1);
+      color: var(--text-secondary);
+      font-family: inherit; font-size: var(--text-xs); font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out),
+                  border-color var(--dur-fast) var(--ease-out),
+                  color var(--dur-fast) var(--ease-out),
+                  transform var(--dur-press) var(--ease-out);
+    }
+    .chip:hover { background: var(--surface-3); }
+    .chip:active { transform: scale(0.97); }
+    .chip.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .dynamic-list { display: flex; flex-direction: column; gap: 12px; }
+    .list-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex; flex-direction: column; gap: 10px;
+      scroll-margin-top: 90px;
+    }
+    .list-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .list-card-title {
+      font-size: var(--text-xs); font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .btn-remove-item {
+      display: inline-flex; align-items: center; gap: 4px;
+      height: 28px; padding: 0 8px;
+      border-radius: 7px; border: 1px solid var(--accent-border);
+      background: var(--accent-soft); color: var(--accent-text);
+      font-family: inherit; font-size: 11px; font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out);
+    }
+    .btn-remove-item:hover { background: var(--accent-soft-hover); }
+    .btn-remove-item svg { width: 12px; height: 12px; }
+
+    .btn-add-item {
+      width: 100%; height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1.5px dashed var(--border-strong);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit; font-size: var(--text-sm); font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      cursor: pointer;
+      transition: border-color var(--dur-fast) var(--ease-out),
+                  background-color var(--dur-fast) var(--ease-out),
+                  color var(--dur-fast) var(--ease-out);
+    }
+    .btn-add-item:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+    .btn-add-item svg { width: 15px; height: 15px; }
+
+    .empty-hint {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .save-bar {
+      position: sticky; bottom: 16px; z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-md);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .save-bar-text { font-size: var(--text-xs); color: var(--text-muted); }
+    .save-bar-text.is-dirty { color: var(--accent-text); font-weight: 600; }
+    .inline-error {
+      margin-top: 8px; font-size: var(--text-sm); font-weight: 600;
+      color: var(--accent-text); min-height: 20px;
+    }
+
+    .preview-col { position: sticky; top: 84px; }
+    .preview-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .preview-head {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      font-size: var(--text-xs); color: var(--text-muted); font-weight: 600;
+    }
+    .preview-head strong { color: var(--text); }
+
+    .phone {
+      position: relative;
+      width: 280px; height: 560px;
+      border-radius: 40px;
+      background: #000;
+      border: 9px solid #1c1c1f;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.09), var(--shadow-lg);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .phone--modal { width: 260px; height: min(520px, 68dvh); }
+    .phone-notch {
+      position: absolute; top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 96px; height: 20px;
+      background: #1c1c1f;
+      border-radius: 0 0 12px 12px;
+      z-index: 6;
+    }
+    .phone-screen {
+      position: absolute; inset: 0;
+      background: #f4f1ec;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border-radius: 31px;
+      display: flex; flex-direction: column;
+    }
+
+    .pv-hero {
+      background: linear-gradient(160deg, #e63946, #b3202c);
+      color: #fff; padding: 34px 14px 14px; text-align: center;
+    }
+    .pv-sos {
+      display: inline-block; font-size: 9px; font-weight: 800; letter-spacing: 0.14em;
+      background: #fff; color: #c2222e; padding: 2px 8px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .pv-avatar {
+      width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 8px;
+      background: #fff; color: #c2222e; display: grid; place-items: center;
+      font-weight: 800; font-size: 1.3rem; border: 2.5px solid rgba(255,255,255,0.45);
+    }
+    .pv-name { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+    .pv-sub { font-size: 0.72rem; opacity: 0.92; margin-top: 4px; line-height: 1.4; }
+    .pv-tiles { display: flex; gap: 5px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+    .pv-tile {
+      background: rgba(255,255,255,0.95); color: #17171a;
+      font-size: 0.65rem; font-weight: 700; padding: 5px 8px; border-radius: 7px;
+    }
+
+    .pv-card {
+      background: #fff; margin: 7px; padding: 11px; border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.06);
+    }
+    .pv-card-title {
+      font-size: 0.58rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #64748b; margin-bottom: 8px;
+    }
+    .pv-contact {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 7px 8px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 5px;
+    }
+    .pv-contact:last-child { margin-bottom: 0; }
+    .pv-contact strong { display: block; font-size: 0.74rem; color: #0f172a; }
+    .pv-num { font-size: 0.66rem; color: #64748b; font-variant-numeric: tabular-nums; }
+    .pv-call {
+      background: #1d3557; color: #fff; font-size: 0.62rem; font-weight: 700;
+      padding: 5px 7px; border-radius: 6px; white-space: nowrap;
+    }
+    .pv-alert {
+      border-left: 3px solid; padding: 7px 8px; border-radius: 7px;
+      margin-bottom: 5px; display: flex; flex-direction: column; gap: 1px;
+    }
+    .pv-alert:last-child { margin-bottom: 0; }
+    .pv-alert strong { font-size: 0.7rem; }
+    .pv-alert span { font-size: 0.68rem; color: #334155; }
+    .pv-ico { margin-right: 4px; }
+    .pv-red { background: #fdecec; border-color: #dc2626; } .pv-red strong { color: #b91c1c; }
+    .pv-orange { background: #fff4e5; border-color: #d97706; } .pv-orange strong { color: #b45309; }
+    .pv-purple { background: #eef2ff; border-color: #4f46e5; } .pv-purple strong { color: #4338ca; }
+    .pv-blue { background: #e9f2fb; border-color: #1d6fb8; } .pv-blue strong { color: #14558f; }
+    .pv-warn {
+      font-size: 0.64rem; font-weight: 700; color: #b45309;
+      margin-top: 6px; line-height: 1.35;
+    }
+    .pv-empty {
+      font-size: 0.68rem; color: #94a3b8; text-align: center; padding: 8px 0; line-height: 1.5;
+    }
+
+    .success-card { max-width: 480px; width: 100%; text-align: center; }
+    .success-icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      margin: 0 auto 12px;
+      background: var(--safe-soft); border: 1px solid var(--safe-border);
+      color: var(--safe-bright);
+      display: grid; place-items: center;
+    }
+    .success-icon svg { width: 26px; height: 26px; }
+    .success-url {
+      margin: 12px 0;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      word-break: break-all;
+      text-align: left;
+    }
+    .success-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .success-row { display: flex; gap: 8px; }
+    .success-row .btn { flex: 1; }
+
+    .modal-card {
+      width: 100%; max-width: 460px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(10px) scale(0.97);
+      opacity: 0;
+      transition: transform var(--dur-modal) var(--ease-out), opacity var(--dur-modal) var(--ease-out);
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+    }
+    .modal-backdrop.is-open .modal-card { transform: none; opacity: 1; }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 14px;
+    }
+    .modal-head h3 { font-size: 1.05rem; font-weight: 800; }
+    .modal-close {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--surface-3);
+      color: var(--text-muted); display: grid; place-items: center; cursor: pointer;
+      flex-shrink: 0;
+    }
+    .modal-close:hover { background: var(--surface-4); color: var(--text); }
+    .modal-close svg { width: 15px; height: 15px; }
+    .qr-box {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 12px;
+      display: inline-flex; justify-content: center; margin: 6px auto 10px;
+    }
+    .qr-box img { width: 210px; height: 210px; image-rendering: pixelated; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 24px;
+      transform: translate(-50%, 12px);
+      background: var(--text); color: var(--bg);
+      padding: 10px 16px; border-radius: var(--radius-pill);
+      font-size: var(--text-sm); font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0; pointer-events: none;
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+      z-index: var(--z-toast);
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 920px) {
+      .builder-grid { grid-template-columns: 1fr; }
+      .preview-col { display: none; }
+      .preview-mobile-btn { display: inline-flex; }
+    }
+    @media (max-width: 560px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .nav-title-wrap span { display: none; }
+      .save-bar { bottom: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .modal-card, .toast, .switch-track::after { transition-duration: 100ms !important; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .site-nav, .save-bar { background: var(--surface-1); backdrop-filter: none; -webkit-backdrop-filter: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1 id="pageTitle">⚙️ Criar perfil</h1>
-      <p>Preencha os dados. Só o que você ativar vai aparecer na página da tag.</p>
-      <a href="painel.html">← Voltar ao painel</a>
-    </header>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
-    <form id="form">
-      <details open>
-        <summary>👦 Identificação</summary>
-        <div class="body">
-          <div class="row two">
-            <div>
-              <label>Nome Completo</label>
-              <input type="text" id="name" placeholder="Ex: Mariana Veiga de Arruda" oninput="gerarIniciais()">
-            </div>
-            <div>
-              <label>Inicial (Avatar)</label>
-              <input type="text" id="initial" maxlength="2" placeholder="MA">
-            </div>
-          </div>
-          <div class="row two">
-            <div>
-              <label>Data de Nascimento</label>
-              <input type="date" id="birthDate">
-            </div>
-            <div>
-              <label>Tipo sanguíneo</label>
-              <select id="blood">
-                <option value="">Selecione...</option>
-                <option value="A+">A+</option>
-                <option value="A-">A-</option>
-                <option value="B+">B+</option>
-                <option value="B-">B-</option>
-                <option value="AB+">AB+</option>
-                <option value="AB-">AB-</option>
-                <option value="O+">O+</option>
-                <option value="O-">O-</option>
-                <option value="Não sabe">Não sabe</option>
-              </select>
-            </div>
-          </div>
-          <div class="row">
-            <label>Plano de saúde (nome curto, aparece no topo)</label>
-            <select id="planName">
-              <option value="">Nenhum / Não informar</option>
-              <option value="Unimed">Unimed</option>
-              <option value="Bradesco">Bradesco Saúde</option>
-              <option value="SulAmérica">SulAmérica</option>
-              <option value="Amil">Amil</option>
-              <option value="Hapvida">Hapvida</option>
-              <option value="NotreDame">NotreDame</option>
-              <option value="Porto Seguro">Porto Seguro</option>
-              <option value="Outro">Outro</option>
-            </select>
-          </div>
-          <div class="row">
-            <label>Mensagem principal</label>
-            <textarea id="callMessage" rows="2">Se esta mochila foi encontrada, ligue para os pais agora.</textarea>
-          </div>
-          <div style="display:flex; gap:16px; flex-wrap:wrap; padding-top:6px;">
-            <label class="toggle"><input type="checkbox" id="showAge" checked><span class="switch"></span><span class="label">Mostrar idade</span></label>
-            <label class="toggle"><input type="checkbox" id="showBlood" checked><span class="switch"></span><span class="label">Mostrar sangue</span></label>
-            <label class="toggle"><input type="checkbox" id="showPlan" checked><span class="switch"></span><span class="label">Mostrar plano</span></label>
-          </div>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a class="back-link" href="painel.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Painel
+        </a>
+        <div class="nav-title-wrap">
+          <strong id="pageTitle">Novo perfil</strong>
+          <span id="pageSub">Preencha os dados que aparecerão na tag NFC</span>
         </div>
-      </details>
-
-      <details open>
-        <summary>📞 Contatos</summary>
-        <div class="body">
-          <div id="contacts-list"></div>
-          <button type="button" class="btn-add" onclick="addContact()">+ Adicionar contato</button>
-        </div>
-      </details>
-
-      <details open>
-        <summary>🚨 Alergias</summary>
-        <div class="body">
-          <label class="toggle"><input type="checkbox" id="allergiesShow" checked><span class="switch"></span><span class="label">Mostrar no site</span></label>
-          <div id="allergies-list"></div>
-          <button type="button" class="btn-add" onclick="addAllergy()">+ Adicionar alergia</button>
-        </div>
-      </details>
-
-      <details>
-        <summary>💊 Medicamentos</summary>
-        <div class="body">
-          <label class="toggle"><input type="checkbox" id="medsShow" checked><span class="switch"></span><span class="label">Mostrar no site</span></label>
-          <div id="meds-list"></div>
-          <button type="button" class="btn-add" onclick="addMed()">+ Adicionar medicamento</button>
-          <div class="row"><label>Aviso (aparece em amarelo)</label>
-            <input type="text" id="medsWarning" value="Não administrar sem orientação dos pais ou médica.">
-          </div>
-        </div>
-      </details>
-
-      <details>
-        <summary>🩺 Condição de saúde</summary>
-        <div class="body">
-          <label class="toggle"><input type="checkbox" id="condShow" checked><span class="switch"></span><span class="label">Mostrar no site</span></label>
-          <div class="row"><label>Título</label><input type="text" id="condTitle" placeholder="Asma leve"></div>
-          <div class="row"><label>Texto</label><textarea id="condText" rows="2" placeholder="Uso de bombinha conforme necessidade."></textarea></div>
-        </div>
-      </details>
-
-      <details>
-        <summary>🗣️ Como ajudar</summary>
-        <div class="body">
-          <label class="toggle"><input type="checkbox" id="commShow" checked><span class="switch"></span><span class="label">Mostrar no site</span></label>
-          <div class="row"><label>Título</label><input type="text" id="commTitle" placeholder="Fala normalmente"></div>
-          <div class="row"><label>Texto</label><textarea id="commText" rows="2" placeholder="Pode ficar tímido — fale com calma."></textarea></div>
-        </div>
-      </details>
-
-      <details>
-        <summary>💳 Plano (detalhe)</summary>
-        <div class="body">
-          <label class="toggle"><input type="checkbox" id="planShow" checked><span class="switch"></span><span class="label">Mostrar no site</span></label>
-          <div class="row"><label>Nome do plano</label><input type="text" id="planDetailName" placeholder="Unimed (fictício)"></div>
-          <div class="row"><label>Observação</label><textarea id="planText" rows="2" placeholder="Carteirinha na mochila — número com os pais."></textarea></div>
-        </div>
-      </details>
-
-      <div class="save-bar">
-        <button type="button" class="btn-save" id="saveBtn">💾 Salvar perfil</button>
-        <div id="result" class="hidden"></div>
       </div>
-    </form>
+      <button class="btn btn-secondary btn-sm preview-mobile-btn" type="button" onclick="abrirPreviewMobile()">Prévia</button>
+    </div>
+  </header>
+
+  <main id="main" class="builder-page">
+    <div class="container">
+      <div class="builder-grid">
+        <!-- FORMULÁRIO -->
+        <div class="form-col" id="formCol">
+
+          <!-- Identificação -->
+          <section class="form-card">
+            <div class="card-top">
+              <div class="card-title">
+                <span class="card-title-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+                Identificação
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label" for="name">Nome completo</label>
+                <input type="text" id="name" class="input" placeholder="Ex.: Beatriz de Oliveira Veiga" autocomplete="name">
+              </div>
+              <div class="field">
+                <label class="field-label" for="initial">Inicial (avatar)</label>
+                <input type="text" id="initial" class="input" maxlength="2" placeholder="Automática" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label" for="birthDate">Data de nascimento</label>
+                <input type="date" id="birthDate" class="input">
+              </div>
+              <div class="field">
+                <label class="field-label" for="blood">Tipo sanguíneo</label>
+                <select id="blood" class="select">
+                  <option value="">Selecione...</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
+                  <option value="Não sabe">Não sabe</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="callMessage">Mensagem principal</label>
+              <textarea id="callMessage" class="textarea" rows="2">Se esta mochila foi encontrada, ligue para os pais agora.</textarea>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Exibir no topo da página</span>
+              <div class="switches-row">
+                <label class="switch-label"><input type="checkbox" id="showAge" checked><span class="switch-track"></span>Idade</label>
+                <label class="switch-label"><input type="checkbox" id="showBlood" checked><span class="switch-track"></span>Tipo sanguíneo</label>
+              </div>
+            </div>
+          </section>
+
+          <!-- Plano de saúde (unificado) -->
+          <section class="form-card">
+            <div class="card-top">
+              <div class="card-title">
+                <span class="card-title-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                </span>
+                Plano de saúde
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label" for="planSelect">Qual o plano?</label>
+                <select id="planSelect" class="select">
+                  <option value="">Nenhum / Não informar</option>
+                  <option value="Unimed">Unimed</option>
+                  <option value="Bradesco">Bradesco Saúde</option>
+                  <option value="SulAmérica">SulAmérica</option>
+                  <option value="Amil">Amil</option>
+                  <option value="Hapvida">Hapvida</option>
+                  <option value="NotreDame">NotreDame</option>
+                  <option value="Porto Seguro">Porto Seguro</option>
+                  <option value="Outro">Outro</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="planText">Observação (opcional)</label>
+                <input type="text" id="planText" class="input" placeholder="Ex.: Carteirinha na mochila — número com os pais">
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Onde exibir</span>
+              <div class="switches-row switches-row--boxed">
+                <label class="switch-label"><input type="checkbox" id="showPlan" checked><span class="switch-track"></span>Mostrar no topo (tile)</label>
+                <label class="switch-label"><input type="checkbox" id="planShow" checked><span class="switch-track"></span>Mostrar seção detalhada</label>
+              </div>
+            </div>
+          </section>
+
+          <!-- Contatos -->
+          <section class="form-card">
+            <div class="card-top">
+              <div class="card-title">
+                <span class="card-title-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                Contatos dos pais
+              </div>
+            </div>
+            <div id="contactsList" class="dynamic-list"></div>
+            <button type="button" class="btn-add-item" id="btnAddContact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Adicionar contato
+            </button>
+          </section>
+
+          <!-- Alergias -->
+          <section class="form-card">
+            <div class="card-top">
+              <div class="card-title">
+                <span class="card-title-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </span>
+                Alergias / Risco de vida
+              </div>
+              <label class="switch-label"><input type="checkbox" id="allergiesShow" checked><span class="switch-track"></span>Mostrar</label>
+            </div>
+            <div id="allergiesList" class="dynamic-list"></div>
+            <button type="button" class="btn-add-item" id="btnAddAllergy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Adicionar alergia
+            </button>
+          </section>
+
+          <!-- Medicamentos -->
+          <section class="form-card">
+            <div class="card-top">
+              <div class="card-title">
+                <span class="card-title-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20.5 3.5 13.5a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7z"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/></svg>
+                </span>
+                Medicamentos de uso contínuo
+              </div>
+              <label class="switch-label"><input type="checkbox" id="medsShow" checked><span class="switch-track"></span>Mostrar</label>
+            </div>
+            <div id="medsList" class="dynamic-list"></div>
+            <button type="button" class="btn-add-item" id="btnAddMed">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Adicionar medicamento
+            </button>
+            <div class="field">
+              <label class="field-label" for="medsWarning">Aviso de segurança</label>
+              <input type="text" id="medsWarning" class="input" value="Não administrar sem orientação dos pais ou médica.">
+            </div>
+          </section>
+
+          <!-- Condição -->
+          <section class="form-card">
+            <div class="card-top">
+              <div class="card-title">
+                <span class="card-title-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </span>
+                Condição de saúde
+              </div>
+              <label class="switch-label"><input type="checkbox" id="condShow" checked><span class="switch-track"></span>Mostrar</label>
+            </div>
+            <div class="field">
+              <label class="field-label" for="condTitle">Título</label>
+              <input type="text" id="condTitle" class="input" placeholder="Asma leve">
+            </div>
+            <div class="field">
+              <label class="field-label" for="condText">Descrição</label>
+              <textarea id="condText" class="textarea" rows="2" placeholder="Uso de bombinha conforme necessidade."></textarea>
+            </div>
+          </section>
+
+          <!-- Como ajudar -->
+          <section class="form-card">
+            <div class="card-top">
+              <div class="card-title">
+                <span class="card-title-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </span>
+                Como ajudar a criança
+              </div>
+              <label class="switch-label"><input type="checkbox" id="commShow" checked><span class="switch-track"></span>Mostrar</label>
+            </div>
+            <div class="field">
+              <label class="field-label" for="commTitle">Título</label>
+              <input type="text" id="commTitle" class="input" placeholder="Fala normalmente">
+            </div>
+            <div class="field">
+              <label class="field-label" for="commText">Descrição</label>
+              <textarea id="commText" class="textarea" rows="2" placeholder="Pode ficar tímido com estranhos — fale com calma."></textarea>
+            </div>
+          </section>
+
+          <div class="save-bar">
+            <div class="save-bar-text" id="saveHint">Tudo salvo — você pode editar depois.</div>
+            <button type="button" class="btn btn-primary" id="saveBtn">Salvar perfil</button>
+          </div>
+          <div class="inline-error" id="formError" aria-live="polite"></div>
+        </div>
+
+        <!-- Prévia Desktop -->
+        <aside class="preview-col" aria-label="Pré-visualização da página de emergência">
+          <div class="preview-card">
+            <div class="preview-head">
+              <span>Pré-visualização ao vivo</span>
+              <strong>Página de emergência</strong>
+            </div>
+            <div class="phone">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-screen" id="pvScreen"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Prévia Mobile -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle" aria-hidden="true">
+    <div class="modal-card" style="max-width: 340px;">
+      <div class="modal-head">
+        <h3 id="previewModalTitle">Pré-visualização</h3>
+        <button class="modal-close" type="button" onclick="fecharPreviewMobile()" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="phone phone--modal" style="margin:0 auto;">
+        <div class="phone-notch" aria-hidden="true"></div>
+        <div class="phone-screen" id="pvScreenMobile"></div>
+      </div>
+    </div>
   </div>
 
+  <!-- Modal Sucesso -->
+  <div class="modal-backdrop" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle" aria-hidden="true">
+    <div class="modal-card success-card">
+      <div class="modal-head">
+        <h3 id="successTitle">Perfil salvo</h3>
+        <button class="modal-close" type="button" onclick="fecharSucesso()" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="success-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <p style="font-size:var(--text-sm); color:var(--text-muted);">A página de emergência já está pronta para ser gravada na tag NFC ou impressa em QR Code.</p>
+      <div class="success-url" id="successUrl"></div>
+      <div class="success-actions">
+        <div class="success-row">
+          <button class="btn btn-primary" type="button" id="btnCopySuccess">Copiar link</button>
+          <button class="btn btn-secondary" type="button" id="btnOpenSuccess">Abrir página</button>
+        </div>
+        <div class="success-row">
+          <button class="btn btn-secondary" type="button" id="btnQrSuccess">Ver QR Code</button>
+          <a class="btn btn-ghost" href="painel.html">Voltar ao painel</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal QR -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle" aria-hidden="true">
+    <div class="modal-card" style="text-align:center;">
+      <div class="modal-head">
+        <h3 id="qrTitle">QR Code</h3>
+        <button class="modal-close" type="button" onclick="fecharQR()" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p style="font-size:var(--text-sm); color:var(--text-muted); margin-bottom:10px;">Escaneie ou imprima como plano B para celulares sem NFC.</p>
+      <div class="qr-box"><img id="qrImage" alt="QR Code"></div>
+      <div class="success-url" id="qrUrlText" style="text-align:center;"></div>
+      <button class="btn btn-secondary" type="button" style="width:100%;" onclick="baixarQR()">Baixar PNG</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+
   <script type="module">
-    import { saveProfile, loadProfile, updateProfile } from './supabase.js';
+    import { supabase, saveProfile, loadProfile, updateProfile } from './supabase.js';
 
-    let contactIdx = 0, allergyIdx = 0, medIdx = 0;
-    let editId = new URLSearchParams(location.search).get('id');
-
-    function esc(s) {
-      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) {
+      window.location.href = 'login.html';
+      throw new Error('Sem sessão');
     }
 
-    // Gera iniciais (ex: Beatriz de Oliveira Veiga -> BV)
-    window.gerarIniciais = function() {
-      const nome = document.getElementById('name').value.trim();
-      if (!nome) {
-        document.getElementById('initial').value = '';
-        return;
-      }
-      const partes = nome.split(/\s+/).filter(p => !['de','da','do','dos','das','e'].includes(p.toLowerCase()));
-      if (partes.length === 0) return;
-      
-      const primeiraLetra = partes[0][0].toUpperCase();
-      // Pega a segunda palavra (se existir e não for a única) ou a última
-      const segundaLetra = partes.length > 1 ? partes[partes.length - 1][0].toUpperCase() : '';
-      
-      document.getElementById('initial').value = primeiraLetra + segundaLetra;
+    const queryId = new URLSearchParams(location.search).get('id');
+    let editingId = queryId || null;
+
+    const els = {
+      pageTitle: document.getElementById('pageTitle'),
+      pageSub: document.getElementById('pageSub'),
+      formCol: document.getElementById('formCol'),
+      name: document.getElementById('name'),
+      initial: document.getElementById('initial'),
+      birthDate: document.getElementById('birthDate'),
+      blood: document.getElementById('blood'),
+      callMessage: document.getElementById('callMessage'),
+      showAge: document.getElementById('showAge'),
+      showBlood: document.getElementById('showBlood'),
+      planSelect: document.getElementById('planSelect'),
+      planText: document.getElementById('planText'),
+      showPlan: document.getElementById('showPlan'),
+      planShow: document.getElementById('planShow'),
+      contactsList: document.getElementById('contactsList'),
+      btnAddContact: document.getElementById('btnAddContact'),
+      allergiesShow: document.getElementById('allergiesShow'),
+      allergiesList: document.getElementById('allergiesList'),
+      btnAddAllergy: document.getElementById('btnAddAllergy'),
+      medsShow: document.getElementById('medsShow'),
+      medsList: document.getElementById('medsList'),
+      btnAddMed: document.getElementById('btnAddMed'),
+      medsWarning: document.getElementById('medsWarning'),
+      condShow: document.getElementById('condShow'),
+      condTitle: document.getElementById('condTitle'),
+      condText: document.getElementById('condText'),
+      commShow: document.getElementById('commShow'),
+      commTitle: document.getElementById('commTitle'),
+      commText: document.getElementById('commText'),
+      saveBtn: document.getElementById('saveBtn'),
+      saveHint: document.getElementById('saveHint'),
+      formError: document.getElementById('formError'),
+      pvScreen: document.getElementById('pvScreen'),
+      pvScreenMobile: document.getElementById('pvScreenMobile'),
+      previewModal: document.getElementById('previewModal'),
+      successModal: document.getElementById('successModal'),
+      successUrl: document.getElementById('successUrl'),
+      qrModal: document.getElementById('qrModal'),
+      qrImage: document.getElementById('qrImage'),
+      qrUrlText: document.getElementById('qrUrlText'),
+      toast: document.getElementById('toast')
     };
 
-    
+    const ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+
+    const ALLERGY_CHIPS = [
+      { v: '⚠️', label: 'Grave' },
+      { v: '🥜', label: 'Alimento' },
+      { v: '💊', label: 'Medicamento' },
+      { v: '🐝', label: 'Picada' },
+      { v: '🌿', label: 'Pólen' },
+      { v: '🐾', label: 'Animal' }
+    ];
+
+    const MED_CHIPS = [
+      { v: '💊', label: 'Comprimido' },
+      { v: '💨', label: 'Inalador' },
+      { v: '💧', label: 'Gotas' },
+      { v: '💉', label: 'Injeção' },
+      { v: '🧴', label: 'Xarope' },
+      { v: '🩹', label: 'Outro' }
+    ];
+
+    let currentUrl = '';
+    let qrDataUrl = '';
+    let dirty = false;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add('is-show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(function () { els.toast.classList.remove('is-show'); }, 2200);
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, function (c) {
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+      });
+    }
+
+    function setDirty(v) {
+      dirty = v;
+      els.saveHint.textContent = v ? 'Você tem alterações não salvas.' : 'Tudo salvo — você pode editar depois.';
+      els.saveHint.classList.toggle('is-dirty', v);
+    }
+
+    function maskPhone(v) {
+      v = String(v || '').replace(/\D/g, '').slice(0, 11);
+      if (!v) return '';
+      if (v.length <= 2) return '(' + v;
+      if (v.length <= 6) return '(' + v.slice(0, 2) + ') ' + v.slice(2);
+      if (v.length <= 10) return '(' + v.slice(0, 2) + ') ' + v.slice(2, 6) + '-' + v.slice(6);
+      return '(' + v.slice(0, 2) + ') ' + v.slice(2, 7) + '-' + v.slice(7);
+    }
 
     function calcularIdade(dataNascimento) {
       if (!dataNascimento) return '';
@@ -235,256 +840,574 @@
       const nasc = new Date(dataNascimento + 'T00:00:00');
       let idade = hoje.getFullYear() - nasc.getFullYear();
       const m = hoje.getMonth() - nasc.getMonth();
-      if (m < 0 || (m === 0 && hoje.getDate() < nasc.getDate())) {
-        idade--;
-      }
+      if (m < 0 || (m === 0 && hoje.getDate() < nasc.getDate())) idade--;
       return idade > 0 ? idade + ' anos' : 'Menos de 1 ano';
     }
 
-    window.addContact = function(data = {}) {
-      const i = contactIdx++;
-      const html = `
-        <div class="list-item">
-          <div class="head"><span class="title">Contato ${i+1}</span>
-            <button type="button" class="btn-remove" onclick="this.closest('.list-item').remove()">Remover</button></div>
-          <div class="row two">
-            <div><label>Papel</label><input type="text" class="c-role" value="${esc(data.role||'')}" placeholder="Mãe / Pai"></div>
-            <div><label>Nome</label><input type="text" class="c-name" value="${esc(data.name||'')}" placeholder="Maria"></div>
-          </div>
-          <div class="row" style="margin-top:8px;"><label>Telefone (com DDD)</label>
-            <input type="tel" class="c-phone" value="${esc(data.phone||'')}" placeholder="(11) 99999-1111"></div>
-          <div style="margin-top:8px;">
-            <label class="toggle"><input type="checkbox" class="c-wa" ${data.whatsapp !== false ? 'checked' : ''}><span class="switch"></span><span class="label">Mostrar WhatsApp</span></label>
-          </div>
-        </div>`;
-      document.getElementById('contacts-list').insertAdjacentHTML('beforeend', html);
-    };
+    function gerarIniciais() {
+      const nome = els.name.value.trim();
+      if (!nome) { els.initial.value = ''; return; }
+      const partes = nome.split(/\s+/).filter(function (p) {
+        return !['de','da','do','dos','das','e'].includes(p.toLowerCase());
+      });
+      if (!partes.length) return;
+      const primeira = partes[0][0].toUpperCase();
+      const segunda = partes.length > 1 ? partes[1][0].toUpperCase() : '';
+      els.initial.value = primeira + segunda;
+    }
 
-    window.addAllergy = function(data = {}) {
-      const i = allergyIdx++;
-      const html = `
-        <div class="list-item">
-          <div class="head"><span class="title">Alergia ${i+1}</span>
-            <button type="button" class="btn-remove" onclick="this.closest('.list-item').remove()">Remover</button></div>
-          <div class="row two">
-            <div><label>Ícone</label><input type="text" class="a-icon" maxlength="3" value="${esc(data.icon||'⚠️')}"></div>
-            <div><label>Título</label><input type="text" class="a-title" value="${esc(data.title||'')}" placeholder="Alergia grave"></div>
-          </div>
-          <div class="row" style="margin-top:8px;"><label>Texto</label>
-            <input type="text" class="a-text" value="${esc(data.text||'')}" placeholder="Amendoim e derivados"></div>
-        </div>`;
-      document.getElementById('allergies-list').insertAdjacentHTML('beforeend', html);
-    };
+    function scrollToEl(el) {
+      el.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
+    }
 
-    window.addMed = function(data = {}) {
-      const i = medIdx++;
-      const html = `
-        <div class="list-item">
-          <div class="head"><span class="title">Medicamento ${i+1}</span>
-            <button type="button" class="btn-remove" onclick="this.closest('.list-item').remove()">Remover</button></div>
-          <div class="row two">
-            <div><label>Ícone</label><input type="text" class="m-icon" maxlength="3" value="${esc(data.icon||'💊')}"></div>
-            <div><label>Nome</label><input type="text" class="m-title" value="${esc(data.title||'')}" placeholder="Salbutamol"></div>
-          </div>
-          <div class="row" style="margin-top:8px;"><label>Detalhe (dose / horário)</label>
-            <input type="text" class="m-text" value="${esc(data.text||'')}" placeholder="Conforme necessidade"></div>
-        </div>`;
-      document.getElementById('meds-list').insertAdjacentHTML('beforeend', html);
-    };
+    function focusNewItem(el, selector) {
+      const input = el.querySelector(selector);
+      if (input) input.focus({ preventScroll: true });
+      scrollToEl(el);
+    }
 
-    async function init() {
-      if (editId) {
-        document.getElementById('pageTitle').textContent = '✏️ Editar perfil';
-        document.getElementById('saveBtn').textContent = '💾 Atualizar perfil';
-        
-        try {
-          const profile = await loadProfile(editId);
-          const cfg = profile.data;
+    function buildChips(options, hiddenValue) {
+      const wrap = document.createElement('div');
+      wrap.className = 'chips';
+      options.forEach(function (opt) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (opt.v === hiddenValue ? ' is-active' : '');
+        b.dataset.value = opt.v;
+        b.setAttribute('aria-pressed', opt.v === hiddenValue ? 'true' : 'false');
+        b.textContent = opt.v + ' ' + opt.label;
+        wrap.appendChild(b);
+      });
+      return wrap;
+    }
 
-          document.getElementById('name').value = cfg.child?.name || '';
-          document.getElementById('initial').value = cfg.child?.initial || '';
-          document.getElementById('birthDate').value = cfg.child?.birthDate || '';
-          
-          // Garante que o select de sangue pegue o valor certo (se existir)
-          const bloodSelect = document.getElementById('blood');
-          if (cfg.child?.bloodType) {
-            // Adiciona a opção se por algum motivo ela não existir no select
-            if (![...bloodSelect.options].some(o => o.value === cfg.child.bloodType)) {
-              bloodSelect.insertAdjacentHTML('beforeend', `<option value="${esc(cfg.child.bloodType)}">${esc(cfg.child.bloodType)}</option>`);
-            }
-            bloodSelect.value = cfg.child.bloodType;
-          }
+    function wireChips(wrap, hiddenInput) {
+      function sync() {
+        wrap.querySelectorAll('.chip').forEach(function (c) {
+          const active = c.dataset.value === hiddenInput.value;
+          c.classList.toggle('is-active', active);
+          c.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
+      wrap.addEventListener('click', function (e) {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        hiddenInput.value = chip.dataset.value;
+        sync();
+        renderPreview();
+        setDirty(true);
+      });
+      sync();
+    }
 
-          // Garante que o select de plano pegue o valor certo
-          const planSelect = document.getElementById('planName');
-          if (cfg.child?.planName) {
-            if (![...planSelect.options].some(o => o.value === cfg.child.planName)) {
-              planSelect.insertAdjacentHTML('beforeend', `<option value="${esc(cfg.child.planName)}">${esc(cfg.child.planName)}</option>`);
-            }
-            planSelect.value = cfg.child.planName;
-          }
+    function removeEmptyHint(container) {
+      const h = container.querySelector('.empty-hint');
+      if (h) h.remove();
+    }
 
-          document.getElementById('callMessage').value = cfg.child?.callMessage || 'Se esta mochila foi encontrada, ligue para os pais agora.';
-          document.getElementById('showAge').checked = cfg.child?.showAge !== false;
-          document.getElementById('showBlood').checked = cfg.child?.showBloodType !== false;
-          document.getElementById('showPlan').checked = cfg.child?.showPlanTile !== false;
+    function addContact(data) {
+      data = data || {};
+      removeEmptyHint(els.contactsList);
+      const el = document.createElement('div');
+      el.className = 'list-card';
+      el.innerHTML =
+        '<div class="list-card-head">' +
+          '<span class="list-card-title">Contato</span>' +
+          '<button type="button" class="btn-remove-item" aria-label="Remover contato">' + ICON_X + ' Remover</button>' +
+        '</div>' +
+        '<div class="grid-2">' +
+          '<div class="field"><label class="field-label">Papel</label><input type="text" class="input c-role" aria-label="Papel do contato" placeholder="Mãe / Pai" value="' + escapeHtml(data.role || '') + '"></div>' +
+          '<div class="field"><label class="field-label">Nome</label><input type="text" class="input c-name" aria-label="Nome do contato" placeholder="Maria" value="' + escapeHtml(data.name || '') + '"></div>' +
+        '</div>' +
+        '<div class="field"><label class="field-label">Telefone (com DDD)</label><input type="tel" class="input c-phone" aria-label="Telefone do contato" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-1111" value="' + escapeHtml(data.phone || '') + '"></div>' +
+        '<div style="display:flex; gap:14px; flex-wrap:wrap;">' +
+          '<label class="switch-label"><input type="checkbox" class="c-wa"' + (data.whatsapp !== false ? ' checked' : '') + '><span class="switch-track"></span>Mostrar WhatsApp</label>' +
+        '</div>';
 
-          document.getElementById('allergiesShow').checked = cfg.allergies?.show !== false;
-          document.getElementById('medsShow').checked = cfg.medications?.show !== false;
-          document.getElementById('condShow').checked = cfg.condition?.show !== false;
-          document.getElementById('commShow').checked = cfg.communication?.show !== false;
-          document.getElementById('planShow').checked = cfg.healthPlan?.show !== false;
+      const phoneInput = el.querySelector('.c-phone');
+      phoneInput.value = maskPhone(phoneInput.value);
+      phoneInput.addEventListener('input', function () { phoneInput.value = maskPhone(phoneInput.value); });
 
-          document.getElementById('medsWarning').value = cfg.medications?.warning || 'Não administrar sem orientação dos pais ou médica.';
-          document.getElementById('condTitle').value = cfg.condition?.title || '';
-          document.getElementById('condText').value = cfg.condition?.text || '';
-          document.getElementById('commTitle').value = cfg.communication?.title || '';
-          document.getElementById('commText').value = cfg.communication?.text || '';
-          document.getElementById('planDetailName').value = cfg.healthPlan?.name || '';
-          document.getElementById('planText').value = cfg.healthPlan?.text || '';
+      el.querySelector('.btn-remove-item').addEventListener('click', function () {
+        el.remove();
+        updateEmptyStates();
+        renderPreview();
+        setDirty(true);
+      });
+      el.addEventListener('input', renderPreview);
+      el.addEventListener('change', renderPreview);
+      els.contactsList.appendChild(el);
+      renderPreview();
+      return el;
+    }
 
-          document.getElementById('contacts-list').innerHTML = '';
-          if (cfg.contacts && cfg.contacts.length) {
-            cfg.contacts.forEach(c => addContact(c));
-          } else { addContact(); }
+    function addAllergy(data) {
+      data = data || {};
+      removeEmptyHint(els.allergiesList);
+      const iconValue = data.icon || '⚠️';
+      const el = document.createElement('div');
+      el.className = 'list-card';
+      el.innerHTML =
+        '<div class="list-card-head">' +
+          '<span class="list-card-title">Alergia</span>' +
+          '<button type="button" class="btn-remove-item" aria-label="Remover alergia">' + ICON_X + ' Remover</button>' +
+        '</div>' +
+        '<div class="field"><span class="field-label">Ícone</span><div class="chips-slot"></div><input type="hidden" class="a-icon" value="' + escapeHtml(iconValue) + '"></div>' +
+        '<div class="field"><label class="field-label">Título</label><input type="text" class="input a-title" aria-label="Título da alergia" placeholder="Alergia grave" value="' + escapeHtml(data.title || '') + '"></div>' +
+        '<div class="field"><label class="field-label">Texto</label><input type="text" class="input a-text" aria-label="Descrição da alergia" placeholder="Amendoim e derivados" value="' + escapeHtml(data.text || '') + '"></div>';
 
-          document.getElementById('allergies-list').innerHTML = '';
-          if (cfg.allergies?.items && cfg.allergies.items.length) {
-            cfg.allergies.items.forEach(a => addAllergy(a));
-          } else { addAllergy(); }
+      const chipsWrap = buildChips(ALLERGY_CHIPS, iconValue);
+      el.querySelector('.chips-slot').replaceWith(chipsWrap);
+      wireChips(chipsWrap, el.querySelector('.a-icon'));
 
-          document.getElementById('meds-list').innerHTML = '';
-          if (cfg.medications?.items && cfg.medications.items.length) {
-            cfg.medications.items.forEach(m => addMed(m));
-          }
+      el.querySelector('.btn-remove-item').addEventListener('click', function () {
+        el.remove();
+        updateEmptyStates();
+        renderPreview();
+        setDirty(true);
+      });
+      el.addEventListener('input', renderPreview);
+      els.allergiesList.appendChild(el);
+      renderPreview();
+      return el;
+    }
 
-        } catch (e) {
-          alert('Erro ao carregar o perfil para edição.');
-          console.error(e);
-        }
-      } else {
-        addContact();
-        addAllergy();
+    function addMed(data) {
+      data = data || {};
+      removeEmptyHint(els.medsList);
+      const iconValue = data.icon || '💊';
+      const el = document.createElement('div');
+      el.className = 'list-card';
+      el.innerHTML =
+        '<div class="list-card-head">' +
+          '<span class="list-card-title">Medicamento</span>' +
+          '<button type="button" class="btn-remove-item" aria-label="Remover medicamento">' + ICON_X + ' Remover</button>' +
+        '</div>' +
+        '<div class="field"><span class="field-label">Ícone</span><div class="chips-slot"></div><input type="hidden" class="m-icon" value="' + escapeHtml(iconValue) + '"></div>' +
+        '<div class="field"><label class="field-label">Nome</label><input type="text" class="input m-title" aria-label="Nome do medicamento" placeholder="Salbutamol" value="' + escapeHtml(data.title || '') + '"></div>' +
+        '<div class="field"><label class="field-label">Detalhe (dose / horário)</label><input type="text" class="input m-text" aria-label="Detalhe do medicamento" placeholder="Conforme necessidade" value="' + escapeHtml(data.text || '') + '"></div>';
+
+      const chipsWrap = buildChips(MED_CHIPS, iconValue);
+      el.querySelector('.chips-slot').replaceWith(chipsWrap);
+      wireChips(chipsWrap, el.querySelector('.m-icon'));
+
+      el.querySelector('.btn-remove-item').addEventListener('click', function () {
+        el.remove();
+        updateEmptyStates();
+        renderPreview();
+        setDirty(true);
+      });
+      el.addEventListener('input', renderPreview);
+      els.medsList.appendChild(el);
+      renderPreview();
+      return el;
+    }
+
+    function updateEmptyStates() {
+      if (!els.contactsList.querySelector('.list-card')) {
+        els.contactsList.innerHTML = '<div class="empty-hint">Nenhum contato ainda. Adicione pelo menos um para que quem encontrar a mochila possa ligar.</div>';
+      }
+      if (!els.allergiesList.querySelector('.list-card')) {
+        els.allergiesList.innerHTML = '<div class="empty-hint">Sem alergias cadastradas. Se a criança não tem nenhuma, deixe assim.</div>';
+      }
+      if (!els.medsList.querySelector('.list-card')) {
+        els.medsList.innerHTML = '<div class="empty-hint">Sem medicamentos de uso contínuo.</div>';
       }
     }
 
-    init();
+    function collectConfig() {
+      const contacts = [...els.contactsList.querySelectorAll('.list-card')].map(function (el) {
+        return {
+          role: el.querySelector('.c-role').value.trim(),
+          name: el.querySelector('.c-name').value.trim(),
+          phone: el.querySelector('.c-phone').value.trim(),
+          whatsapp: el.querySelector('.c-wa').checked,
+          color: 'azul',
+          show: true
+        };
+      }).filter(function (c) { return c.role || c.name || c.phone; });
 
-    document.getElementById('saveBtn').addEventListener('click', async () => {
-      const btn = document.getElementById('saveBtn');
-      const result = document.getElementById('result');
+      const allergies = [...els.allergiesList.querySelectorAll('.list-card')].map(function (el) {
+        return {
+          icon: el.querySelector('.a-icon').value || '⚠️',
+          title: el.querySelector('.a-title').value.trim(),
+          text: el.querySelector('.a-text').value.trim()
+        };
+      }).filter(function (a) { return a.title || a.text; });
 
-      const contacts = [...document.querySelectorAll('#contacts-list .list-item')].map(el => ({
-        role: el.querySelector('.c-role').value.trim(),
-        name: el.querySelector('.c-name').value.trim(),
-        phone: el.querySelector('.c-phone').value.trim(),
-        whatsapp: el.querySelector('.c-wa').checked,
-        color: 'azul',
-        show: true
-      })).filter(c => c.role || c.name || c.phone);
+      const meds = [...els.medsList.querySelectorAll('.list-card')].map(function (el) {
+        return {
+          icon: el.querySelector('.m-icon').value || '💊',
+          title: el.querySelector('.m-title').value.trim(),
+          text: el.querySelector('.m-text').value.trim()
+        };
+      }).filter(function (m) { return m.title || m.text; });
 
-      const allergies = [...document.querySelectorAll('#allergies-list .list-item')].map(el => ({
-        icon: el.querySelector('.a-icon').value.trim() || '⚠️',
-        title: el.querySelector('.a-title').value.trim(),
-        text: el.querySelector('.a-text').value.trim()
-      })).filter(a => a.title || a.text);
+      const birthDateValue = els.birthDate.value;
+      const planValue = els.planSelect.value;
 
-      const meds = [...document.querySelectorAll('#meds-list .list-item')].map(el => ({
-        icon: el.querySelector('.m-icon').value.trim() || '💊',
-        title: el.querySelector('.m-title').value.trim(),
-        text: el.querySelector('.m-text').value.trim()
-      })).filter(m => m.title || m.text);
-
-      const birthDateValue = document.getElementById('birthDate').value;
-      const idadeCalculada = calcularIdade(birthDateValue);
-
-      const config = {
+      return {
         child: {
-          name: document.getElementById('name').value.trim(),
-          initial: document.getElementById('initial').value.trim(),
+          name: els.name.value.trim(),
+          initial: els.initial.value.trim(),
           birthDate: birthDateValue,
-          age: idadeCalculada, 
-          bloodType: document.getElementById('blood').value,
-          planName: document.getElementById('planName').value,
-          callMessage: document.getElementById('callMessage').value.trim(),
-          showAge: document.getElementById('showAge').checked,
-          showBloodType: document.getElementById('showBlood').checked,
-          showPlanTile: document.getElementById('showPlan').checked
+          age: calcularIdade(birthDateValue),
+          bloodType: els.blood.value,
+          planName: planValue,
+          callMessage: els.callMessage.value.trim(),
+          showAge: els.showAge.checked,
+          showBloodType: els.showBlood.checked,
+          showPlanTile: els.showPlan.checked
         },
-        contacts,
-        allergies: { show: document.getElementById('allergiesShow').checked, items: allergies },
+        contacts: contacts,
+        allergies: { show: els.allergiesShow.checked, items: allergies },
         medications: {
-          show: document.getElementById('medsShow').checked,
+          show: els.medsShow.checked,
           items: meds,
-          warning: document.getElementById('medsWarning').value.trim()
+          warning: els.medsWarning.value.trim()
         },
         condition: {
-          show: document.getElementById('condShow').checked,
-          title: document.getElementById('condTitle').value.trim(),
-          text: document.getElementById('condText').value.trim()
+          show: els.condShow.checked,
+          title: els.condTitle.value.trim(),
+          text: els.condText.value.trim()
         },
         communication: {
-          show: document.getElementById('commShow').checked,
-          title: document.getElementById('commTitle').value.trim(),
-          text: document.getElementById('commText').value.trim()
+          show: els.commShow.checked,
+          title: els.commTitle.value.trim(),
+          text: els.commText.value.trim()
         },
         healthPlan: {
-          show: document.getElementById('planShow').checked,
-          name: document.getElementById('planDetailName').value.trim(),
-          text: document.getElementById('planText').value.trim()
+          show: els.planShow.checked,
+          name: planValue,
+          text: els.planText.value.trim()
         },
         finalMessage: {
           show: true,
           text: 'Se a criança estiver sozinha, <strong>fique com ela</strong> e ligue para um dos contatos. Em emergência médica, acione o serviço local.'
         }
       };
+    }
 
-      if (!config.child.name) {
-        result.className = 'result-err';
-        result.textContent = 'Preencha ao menos o nome da criança.';
-        result.classList.remove('hidden');
+    function buildPreviewHTML(cfg) {
+      const child = cfg.child;
+      const name = child.name || 'Nome da criança';
+      const initial = child.initial || name.charAt(0).toUpperCase();
+      const idade = child.birthDate ? calcularIdade(child.birthDate) : child.age;
+
+      let tiles = '';
+      if (child.showAge && idade) tiles += '<span class="pv-tile">' + escapeHtml(idade) + '</span>';
+      if (child.showBloodType && child.bloodType) tiles += '<span class="pv-tile">' + escapeHtml(child.bloodType) + '</span>';
+      if (child.showPlanTile && child.planName) tiles += '<span class="pv-tile">' + escapeHtml(child.planName) + '</span>';
+
+      let contactsHtml = '';
+      const visContacts = cfg.contacts.filter(function (c) { return c.phone || c.name || c.role; });
+      if (visContacts.length) {
+        contactsHtml = '<div class="pv-card"><div class="pv-card-title">Ligar para os pais</div>' +
+          visContacts.map(function (c) {
+            const label = c.name ? (c.role || 'Contato') + ' — ' + c.name : (c.role || 'Contato');
+            return '<div class="pv-contact"><div><strong>' + escapeHtml(label) + '</strong>' +
+              (c.phone ? '<span class="pv-num">' + escapeHtml(c.phone) + '</span>' : '') +
+              '</div>' + (c.phone ? '<span class="pv-call">Ligar</span>' : '') + '</div>';
+          }).join('') + '</div>';
+      }
+
+      let allergiesHtml = '';
+      if (cfg.allergies.show && cfg.allergies.items.length) {
+        allergiesHtml = '<div class="pv-card"><div class="pv-card-title">Risco de vida</div>' +
+          cfg.allergies.items.map(function (a) {
+            return '<div class="pv-alert pv-red"><strong><span class="pv-ico">' + escapeHtml(a.icon || '⚠️') + '</span>' + escapeHtml(a.title || 'Alergia') + '</strong><span>' + escapeHtml(a.text || '') + '</span></div>';
+          }).join('') + '</div>';
+      }
+
+      let medsHtml = '';
+      if (cfg.medications.show && cfg.medications.items.length) {
+        const warn = cfg.medications.warning ? '<div class="pv-warn">⚠️ ' + escapeHtml(cfg.medications.warning) + '</div>' : '';
+        medsHtml = '<div class="pv-card"><div class="pv-card-title">Medicamentos</div>' +
+          cfg.medications.items.map(function (m) {
+            return '<div class="pv-alert pv-orange"><strong><span class="pv-ico">' + escapeHtml(m.icon || '💊') + '</span>' + escapeHtml(m.title || '') + '</strong><span>' + escapeHtml(m.text || '') + '</span></div>';
+          }).join('') + warn + '</div>';
+      }
+
+      let condHtml = '';
+      if (cfg.condition.show && cfg.condition.title) {
+        condHtml = '<div class="pv-card"><div class="pv-card-title">Condição de saúde</div>' +
+          '<div class="pv-alert pv-purple"><strong>' + escapeHtml(cfg.condition.title) + '</strong><span>' + escapeHtml(cfg.condition.text || '') + '</span></div></div>';
+      }
+
+      let commHtml = '';
+      if (cfg.communication.show && cfg.communication.title) {
+        commHtml = '<div class="pv-card"><div class="pv-card-title">Como ajudar</div>' +
+          '<div class="pv-alert pv-blue"><strong>' + escapeHtml(cfg.communication.title) + '</strong><span>' + escapeHtml(cfg.communication.text || '') + '</span></div></div>';
+      }
+
+      let planHtml = '';
+      if (cfg.healthPlan.show && cfg.healthPlan.name) {
+        planHtml = '<div class="pv-card"><div class="pv-card-title">Plano de saúde</div>' +
+          '<div class="pv-alert pv-blue"><strong>' + escapeHtml(cfg.healthPlan.name) + '</strong><span>' + escapeHtml(cfg.healthPlan.text || '') + '</span></div></div>';
+      }
+
+      const body = contactsHtml + allergiesHtml + medsHtml + condHtml + commHtml + planHtml;
+
+      return '<div class="pv-hero">' +
+          '<span class="pv-sos">SOS</span>' +
+          '<div class="pv-avatar">' + escapeHtml(initial) + '</div>' +
+          '<div class="pv-name">' + escapeHtml(name) + '</div>' +
+          '<div class="pv-sub">' + escapeHtml(child.callMessage || 'Se esta mochila foi encontrada, ligue para os pais agora.') + '</div>' +
+          (tiles ? '<div class="pv-tiles">' + tiles + '</div>' : '') +
+        '</div>' +
+        (body || '<div class="pv-card"><div class="pv-empty">Adicione contatos e informações médicas para ver a prévia.</div></div>');
+    }
+
+    function renderPreview() {
+      const cfg = collectConfig();
+      const html = buildPreviewHTML(cfg);
+      if (els.pvScreen) els.pvScreen.innerHTML = html;
+      if (els.pvScreenMobile) els.pvScreenMobile.innerHTML = html;
+    }
+
+    function openModal(el) {
+      el.classList.add('is-open');
+      el.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.overflow = 'hidden';
+    }
+    function closeModal(el) {
+      el.classList.remove('is-open');
+      el.setAttribute('aria-hidden', 'true');
+      if (!document.querySelector('.modal-backdrop.is-open')) {
+        document.documentElement.style.overflow = '';
+      }
+    }
+
+    window.abrirPreviewMobile = function () {
+      renderPreview();
+      openModal(els.previewModal);
+    };
+    window.fecharPreviewMobile = function () { closeModal(els.previewModal); };
+    window.fecharSucesso = function () { closeModal(els.successModal); };
+    window.fecharQR = function () { closeModal(els.qrModal); };
+
+    function abrirSucesso(url) {
+      els.successUrl.textContent = url;
+      document.getElementById('btnOpenSuccess').onclick = function () {
+        window.open(url, '_blank', 'noopener');
+      };
+      document.getElementById('btnCopySuccess').onclick = async function () {
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast('Link copiado!');
+        } catch {
+          showToast('Não foi possível copiar.');
+        }
+      };
+      document.getElementById('btnQrSuccess').onclick = function () { abrirQR(url); };
+      openModal(els.successModal);
+    }
+
+    async function abrirQR(url) {
+      qrDataUrl = '';
+      els.qrUrlText.textContent = url;
+      els.qrImage.removeAttribute('src');
+      openModal(els.qrModal);
+      try {
+        qrDataUrl = await QRCode.toDataURL(url, {
+          width: 800, margin: 2, errorCorrectionLevel: 'M',
+          color: { dark: '#09090b', light: '#ffffff' }
+        });
+        els.qrImage.src = qrDataUrl;
+      } catch (e) {
+        els.qrUrlText.textContent = 'Erro ao gerar QR: ' + e.message;
+      }
+    }
+
+    window.baixarQR = function () {
+      if (!qrDataUrl) return showToast('QR ainda não carregado.');
+      const a = document.createElement('a');
+      a.href = qrDataUrl;
+      a.download = 'zelo-qrcode.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    };
+
+    document.querySelectorAll('.modal-backdrop').forEach(function (bd) {
+      bd.addEventListener('click', function (e) {
+        if (e.target === bd) closeModal(bd);
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.is-open').forEach(closeModal);
+      }
+    });
+
+    function ensurePlanOption(value) {
+      if (!value) return;
+      const exists = [...els.planSelect.options].some(function (o) { return o.value === value; });
+      if (!exists) {
+        const opt = document.createElement('option');
+        opt.value = value;
+        opt.textContent = value;
+        els.planSelect.appendChild(opt);
+      }
+      els.planSelect.value = value;
+    }
+
+    async function init() {
+      const today = new Date();
+      const localMax = today.getFullYear() + '-' +
+        String(today.getMonth() + 1).padStart(2, '0') + '-' +
+        String(today.getDate()).padStart(2, '0');
+      els.birthDate.max = localMax;
+
+      if (editingId) {
+        els.pageTitle.textContent = 'Editar perfil';
+        els.pageSub.textContent = 'Alterações atualizam a página pública na hora';
+        els.saveBtn.textContent = 'Atualizar perfil';
+
+        try {
+          const profile = await loadProfile(editingId);
+          const cfg = profile.data || {};
+          const child = cfg.child || {};
+
+          els.name.value = child.name || '';
+          els.initial.value = child.initial || '';
+          els.birthDate.value = child.birthDate || '';
+          els.blood.value = child.bloodType || '';
+          els.callMessage.value = child.callMessage || 'Se esta mochila foi encontrada, ligue para os pais agora.';
+          els.showAge.checked = child.showAge !== false;
+          els.showBlood.checked = child.showBloodType !== false;
+          els.showPlan.checked = child.showPlanTile !== false;
+
+          ensurePlanOption(child.planName || cfg.healthPlan?.name || '');
+          els.planText.value = cfg.healthPlan?.text || '';
+          els.planShow.checked = cfg.healthPlan?.show !== false;
+
+          els.allergiesShow.checked = cfg.allergies?.show !== false;
+          els.medsShow.checked = cfg.medications?.show !== false;
+          els.condShow.checked = cfg.condition?.show !== false;
+          els.commShow.checked = cfg.communication?.show !== false;
+
+          els.medsWarning.value = cfg.medications?.warning || 'Não administrar sem orientação dos pais ou médica.';
+          els.condTitle.value = cfg.condition?.title || '';
+          els.condText.value = cfg.condition?.text || '';
+          els.commTitle.value = cfg.communication?.title || '';
+          els.commText.value = cfg.communication?.text || '';
+
+          els.contactsList.innerHTML = '';
+          if (cfg.contacts && cfg.contacts.length) cfg.contacts.forEach(addContact);
+          else addContact();
+
+          els.allergiesList.innerHTML = '';
+          if (cfg.allergies?.items && cfg.allergies.items.length) cfg.allergies.items.forEach(addAllergy);
+
+          els.medsList.innerHTML = '';
+          if (cfg.medications?.items && cfg.medications.items.length) cfg.medications.items.forEach(addMed);
+
+          updateEmptyStates();
+          renderPreview();
+          setDirty(false);
+        } catch (e) {
+          els.formError.textContent = 'Erro ao carregar perfil: ' + e.message;
+        }
+      } else {
+        addContact();
+        addAllergy();
+        updateEmptyStates();
+        renderPreview();
+        setDirty(false);
+      }
+    }
+
+    els.name.addEventListener('input', function () {
+      gerarIniciais();
+      renderPreview();
+    });
+
+    ['initial','birthDate','blood','callMessage','planText','medsWarning',
+     'condTitle','condText','commTitle','commText'
+    ].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', renderPreview);
+      el.addEventListener('change', renderPreview);
+    });
+
+    ['showAge','showBlood','showPlan','planShow','allergiesShow','medsShow','condShow','commShow'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('change', renderPreview);
+    });
+
+    els.planSelect.addEventListener('change', renderPreview);
+
+    els.formCol.addEventListener('input', function () { setDirty(true); });
+    els.formCol.addEventListener('change', function () { setDirty(true); });
+
+    els.btnAddContact.addEventListener('click', function () {
+      const el = addContact();
+      focusNewItem(el, '.c-role');
+      setDirty(true);
+    });
+    els.btnAddAllergy.addEventListener('click', function () {
+      const el = addAllergy();
+      focusNewItem(el, '.a-title');
+      setDirty(true);
+    });
+    els.btnAddMed.addEventListener('click', function () {
+      const el = addMed();
+      focusNewItem(el, '.m-title');
+      setDirty(true);
+    });
+
+    els.saveBtn.addEventListener('click', async function () {
+      const cfg = collectConfig();
+      els.formError.textContent = '';
+
+      if (!cfg.child.name) {
+        els.formError.textContent = 'Preencha ao menos o nome da criança.';
+        els.name.focus();
         return;
       }
 
-      btn.disabled = true;
-      btn.textContent = 'Salvando...';
-      result.classList.add('hidden');
+      const hasPhone = cfg.contacts.some(function (c) { return c.phone.replace(/\D/g, '').length >= 8; });
+      if (!hasPhone) {
+        els.formError.textContent = 'Adicione pelo menos um contato com telefone válido.';
+        const firstPhone = els.contactsList.querySelector('.c-phone');
+        if (firstPhone) firstPhone.focus();
+        return;
+      }
+
+      els.saveBtn.disabled = true;
+      els.saveBtn.textContent = 'Salvando...';
 
       try {
         let profile;
-        if (editId) {
-          profile = await updateProfile(editId, config);
+        if (editingId) {
+          profile = await updateProfile(editingId, cfg);
         } else {
-          profile = await saveProfile(config);
+          profile = await saveProfile(cfg);
         }
 
-        // Pega a URL correta independente de estar com .html ou não
-        const url = new URL('emergencia.html?id=' + profile.id, window.location.href).href;
-        
-        result.className = 'result-ok';
-        result.innerHTML = `✅ Perfil salvo!<br><strong>URL da tag:</strong><br><code>${esc(url)}</code><br><br><a href="${url}" target="_blank" style="color:#1b5e20; font-weight:800;">Abrir página de emergência →</a>`;
-        result.classList.remove('hidden');
-        btn.textContent = '✅ Salvo';
-      } catch (e) {
-        result.className = 'result-err';
-        result.textContent = 'Erro: ' + e.message;
-        result.classList.remove('hidden');
-        btn.disabled = false;
-        btn.textContent = editId ? '💾 Atualizar perfil' : '💾 Salvar perfil';
-        console.error(e);
-      }
-    });
-  </script>
-  <script type="module">
-    import { supabase } from './supabase.js';
+        if (!editingId) {
+          editingId = profile.id;
+          history.replaceState(null, '', 'configurador.html?id=' + profile.id);
+          els.pageTitle.textContent = 'Editar perfil';
+          els.pageSub.textContent = 'Alterações atualizam a página pública na hora';
+          els.saveBtn.textContent = 'Atualizar perfil';
+        }
 
-    // Verifica se o usuário está logado no Supabase
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (!session) {
-        // Se não estiver logado, chuta para a tela de login
-        window.location.href = 'login.html';
+        currentUrl = location.origin + '/emergencia.html?id=' + profile.id;
+        setDirty(false);
+        abrirSucesso(currentUrl);
+      } catch (e) {
+        els.formError.textContent = 'Erro ao salvar: ' + e.message;
+      } finally {
+        els.saveBtn.disabled = false;
+        els.saveBtn.textContent = editingId ? 'Atualizar perfil' : 'Salvar perfil';
       }
     });
+
+    init();
   </script>
 </body>
 </html>

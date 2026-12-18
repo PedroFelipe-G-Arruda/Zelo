@@ -3,116 +3,385 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#faf7f2">
   <title>Zelo — Mural da Comunidade</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc2f3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="zelo.css">
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #09090b; color: #f4f4f5; padding: 20px; line-height: 1.5; }
-    .wrap { max-width: 900px; margin: 0 auto; }
-    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #27272a; }
-    header h1 { font-size: 1.5rem; font-weight: 900; color: #e63946; }
-    header a { color: #a1a1aa; text-decoration: none; font-size: 0.9rem; }
-    .tabs { display: flex; gap: 12px; margin-bottom: 24px; }
-    .tab-btn { background: transparent; border: 2px solid #27272a; color: #a1a1aa; padding: 12px 24px; border-radius: 100px; font-weight: 800; font-size: 1rem; cursor: pointer; transition: all 0.2s ease; }
-    .tab-btn:hover { background: #18181b; color: #fff; }
-    .tab-btn.active-lost { background: rgba(230, 57, 70, 0.1); border-color: #e63946; color: #ff8a93; }
-    .tab-btn.active-safe { background: rgba(37, 211, 102, 0.1); border-color: #25d366; color: #25d366; }
-    .intro { background: #18181b; border-left: 4px solid #e63946; padding: 16px; border-radius: 8px; margin-bottom: 24px; }
-    .intro p { color: #a1a1aa; font-size: 0.95rem; }
-    .intro-safe { border-left-color: #25d366; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-    .card { background: #18181b; border: 1px solid #27272a; border-radius: 16px; overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; }
-    .card-top { background: linear-gradient(135deg, #e63946, #b81d1d); padding: 20px; text-align: center; }
-    .card-top-safe { background: linear-gradient(135deg, #25d366, #1da851); }
-    .avatar { width: 80px; height: 80px; background: #fff; color: #b81d1d; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 900; margin: 0 auto; }
-    .card-top-safe .avatar { color: #1da851; }
-    .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
-    .name { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
-    .time { font-size: 0.8rem; color: #e63946; font-weight: 700; margin-bottom: 12px; }
-    .time-safe { color: #25d366; }
-    .location { font-size: 0.9rem; color: #a1a1aa; margin-bottom: 16px; flex: 1; }
-    .location strong { color: #e4e4e7; }
-    .btn-view { display: block; text-align: center; background: #27272a; color: #fff; padding: 12px; border-radius: 8px; font-weight: 700; }
-    .empty { text-align: center; padding: 60px 20px; color: #a1a1aa; grid-column: 1 / -1; }
+    .site-nav {
+      position: sticky; top: 0; z-index: var(--z-nav);
+      height: var(--nav-height);
+      display: flex; align-items: center;
+      background: var(--nav-bg);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(16px) saturate(140%);
+      border-bottom: 1px solid var(--nav-border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-brand {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-weight: 800; font-size: 1.12rem; letter-spacing: -0.02em;
+      text-decoration: none; color: var(--text);
+    }
+    .nav-brand svg { width: 22px; height: 22px; color: var(--accent); }
+    .nav-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 12px; border-radius: var(--radius-sm);
+      font-size: var(--text-sm); font-weight: 600; color: var(--text-secondary);
+      text-decoration: none;
+      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+    .nav-link:hover { background: var(--hover); color: var(--text); }
+
+    .mural-page { padding-block: var(--space-7) var(--space-9); }
+    .mural-head {
+      display: flex; flex-direction: column; gap: 10px;
+      max-width: 640px; margin-bottom: var(--space-6);
+    }
+    .mural-head h1 {
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      font-weight: 800; letter-spacing: -0.03em; line-height: 1.15;
+    }
+
+    .tabs {
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .tab-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      height: 38px; padding: 0 16px;
+      border-radius: var(--radius-pill);
+      border: none; background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit; font-size: var(--text-sm); font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+    .tab-btn:hover { color: var(--text); background: var(--hover); }
+    .tab-btn.is-active-lost {
+      background: var(--accent); color: #fff;
+      box-shadow: var(--shadow-accent);
+    }
+    .tab-btn.is-active-safe {
+      background: var(--safe); color: #fff;
+      box-shadow: 0 4px 12px -4px rgba(22, 163, 74, 0.45);
+    }
+    .tab-count {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 20px; height: 20px; padding: 0 6px;
+      border-radius: 999px;
+      font-size: 11px; font-weight: 800;
+      background: rgba(255,255,255,0.22);
+    }
+    .tab-btn:not(.is-active-lost):not(.is-active-safe) .tab-count {
+      background: var(--surface-3); color: var(--text-muted);
+    }
+
+    .intro-box {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      line-height: 1.55;
+      box-shadow: var(--shadow-sm);
+    }
+    .intro-box.is-safe { border-left-color: var(--safe); }
+    .intro-box strong { color: var(--text); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .child-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column;
+      text-decoration: none; color: inherit;
+      transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+      animation: cardIn 300ms var(--ease-out) both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .child-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--border-strong);
+        box-shadow: var(--shadow-md);
+      }
+    }
+
+    .card-banner {
+      padding: 20px;
+      text-align: center;
+      background: linear-gradient(160deg, #dc2f3d, #a81c28);
+    }
+    .card-banner.safe { background: linear-gradient(160deg, #16a34a, #15803d); }
+    .card-avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      margin: 0 auto;
+      background: #fff;
+      color: #b91c1c;
+      display: grid; place-items: center;
+      font-size: 1.8rem; font-weight: 800;
+    }
+    .card-banner.safe .card-avatar { color: #15803d; }
+
+    .card-body {
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 8px; flex: 1;
+    }
+    .card-name {
+      font-size: 1.12rem; font-weight: 800; letter-spacing: -0.015em;
+    }
+    .card-status {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.78rem; font-weight: 800;
+      color: var(--accent-text);
+    }
+    .card-status.safe { color: var(--safe-bright); }
+    .card-status .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: currentColor;
+    }
+    .card-location {
+      font-size: var(--text-sm); color: var(--text-muted);
+      line-height: 1.45; flex: 1;
+    }
+    .card-location strong { color: var(--text); }
+    .card-cta {
+      margin-top: 6px;
+      height: 40px; border-radius: var(--radius-sm);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: var(--text-sm); font-weight: 700;
+      background: var(--accent-soft); color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+    }
+    .card-cta.safe {
+      background: var(--safe-soft); color: var(--safe-bright);
+      border-color: var(--safe-border);
+    }
+
+    .skeleton-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .sk-banner { height: 112px; background: var(--surface-3); }
+    .sk-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .sk-line { height: 12px; border-radius: 6px; background: var(--surface-3); }
+    .sk-line.w-50 { width: 50%; }
+    .sk-line.w-75 { width: 75%; }
+    .sk-line.w-full { width: 100%; }
+    .sk-btn { height: 40px; border-radius: var(--radius-sm); background: var(--surface-2); margin-top: 6px; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 52px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .empty-icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      margin: 0 auto 12px;
+      background: var(--surface-3);
+      color: var(--text-muted);
+      display: grid; place-items: center;
+    }
+    .empty-state h2 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+    .empty-state p { font-size: var(--text-sm); color: var(--text-muted); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .child-card { animation: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>🛡️ Mural da Comunidade</h1>
-      <a href="index.html">← Voltar ao site</a>
-    </header>
-
-    <div class="tabs">
-      <button class="tab-btn active-lost" id="tab-lost" onclick="mudarAba('lost')">🚨 Desaparecidas</button>
-      <button class="tab-btn" id="tab-safe" onclick="mudarAba('safe')">✅ Encontradas</button>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Zelo</span>
+      </a>
+      <nav class="nav-actions" aria-label="Navegação">
+        <a class="nav-link" href="index.html">Início</a>
+        <a class="btn btn-secondary btn-sm" href="login.html">Entrar</a>
+      </nav>
     </div>
+  </header>
 
-    <div id="intro-box" class="intro">
-      <p><strong>Ajuda comunitária.</strong> Veja as crianças reportadas como perdidas.</p>
+  <main class="mural-page">
+    <div class="container">
+      <div class="mural-head">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Comunidade</p>
+        <h1>Mural de crianças</h1>
+        <p class="lead">Alertas compartilhados por responsáveis que usam o Zelo. Se você tiver informação, entre em contato imediatamente.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Status dos alertas">
+        <button class="tab-btn is-active-lost" id="tabLost" role="tab" aria-selected="true" onclick="mudarAba('lost')">
+          Desaparecidas <span class="tab-count" id="countLost">—</span>
+        </button>
+        <button class="tab-btn" id="tabSafe" role="tab" aria-selected="false" onclick="mudarAba('safe')">
+          Encontradas <span class="tab-count" id="countSafe">—</span>
+        </button>
+      </div>
+
+      <div class="intro-box" id="introBox">
+        <strong>Ajuda comunitária.</strong> Abaixo estão as crianças reportadas como perdidas. Se tiver qualquer informação, ligue para os pais ou compartilhe o alerta.
+      </div>
+
+      <div class="grid" id="grid" aria-live="polite">
+        <div class="skeleton-card"><div class="sk-banner"></div><div class="sk-body"><div class="sk-line w-50"></div><div class="sk-line w-75"></div><div class="sk-line w-full"></div><div class="sk-btn"></div></div></div>
+        <div class="skeleton-card"><div class="sk-banner"></div><div class="sk-body"><div class="sk-line w-50"></div><div class="sk-line w-75"></div><div class="sk-line w-full"></div><div class="sk-btn"></div></div></div>
+        <div class="skeleton-card"><div class="sk-banner"></div><div class="sk-body"><div class="sk-line w-50"></div><div class="sk-line w-75"></div><div class="sk-line w-full"></div><div class="sk-btn"></div></div></div>
+      </div>
     </div>
-
-    <div id="list" class="grid"></div>
-  </div>
+  </main>
 
   <script type="module">
     import { listLostChildren, listFoundChildren } from './supabase.js';
-    const list = document.getElementById('list');
+
+    const grid = document.getElementById('grid');
+    const tabLost = document.getElementById('tabLost');
+    const tabSafe = document.getElementById('tabSafe');
+    const introBox = document.getElementById('introBox');
+    const countLost = document.getElementById('countLost');
+    const countSafe = document.getElementById('countSafe');
+
     let currentTab = 'lost';
 
-    window.mudarAba = function(tab) {
-      currentTab = tab;
-      document.getElementById('tab-lost').className = tab === 'lost' ? 'tab-btn active-lost' : 'tab-btn';
-      document.getElementById('tab-safe').className = tab === 'safe' ? 'tab-btn active-safe' : 'tab-btn';
-      document.getElementById('intro-box').className = tab === 'lost' ? 'intro' : 'intro intro-safe';
-      loadData();
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, function (c) {
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+      });
     }
 
-    async function loadData() {
-      list.innerHTML = '<div class="empty">Buscando dados...</div>';
-      try {
-        let reports = currentTab === 'lost' ? await listLostChildren() : await listFoundChildren();
-        console.log("Dados do mural:", reports); // <-- Verifique no console (F12) o que está chegando
+    function timeAgo(dateString) {
+      if (!dateString) return '';
+      const date = new Date(dateString);
+      const now = new Date();
+      const diffHours = Math.floor((now - date) / (1000 * 60 * 60));
+      if (diffHours < 1) return 'Há poucos minutos';
+      if (diffHours === 1) return 'Há 1 hora';
+      if (diffHours < 24) return 'Há ' + diffHours + ' horas';
+      const days = Math.floor(diffHours / 24);
+      return days === 1 ? 'Há 1 dia' : 'Há ' + days + ' dias';
+    }
 
-        if (!reports || reports.length === 0) {
-          list.innerHTML = '<div class="empty"><h2>Nenhum registro encontrado.</h2></div>';
+    window.mudarAba = function (tab) {
+      currentTab = tab;
+      const isLost = tab === 'lost';
+
+      tabLost.className = 'tab-btn' + (isLost ? ' is-active-lost' : '');
+      tabSafe.className = 'tab-btn' + (!isLost ? ' is-active-safe' : '');
+      tabLost.setAttribute('aria-selected', isLost ? 'true' : 'false');
+      tabSafe.setAttribute('aria-selected', !isLost ? 'true' : 'false');
+
+      introBox.className = 'intro-box' + (!isLost ? ' is-safe' : '');
+      introBox.innerHTML = isLost
+        ? '<strong>Ajuda comunitária.</strong> Abaixo estão as crianças reportadas como perdidas. Se tiver qualquer informação, ligue para os pais ou compartilhe o alerta.'
+        : '<strong>Finais felizes.</strong> Estas crianças foram reportadas como perdidas e já foram encontradas em segurança. Obrigado a todos que ajudaram a compartilhar.';
+
+      loadData();
+    };
+
+    async function loadData() {
+      grid.innerHTML =
+        '<div class="skeleton-card"><div class="sk-banner"></div><div class="sk-body"><div class="sk-line w-50"></div><div class="sk-line w-75"></div><div class="sk-line w-full"></div><div class="sk-btn"></div></div></div>' +
+        '<div class="skeleton-card"><div class="sk-banner"></div><div class="sk-body"><div class="sk-line w-50"></div><div class="sk-line w-75"></div><div class="sk-line w-full"></div><div class="sk-btn"></div></div></div>';
+
+      try {
+        const lostData = await listLostChildren();
+        const foundData = await listFoundChildren();
+
+        countLost.textContent = lostData.length;
+        countSafe.textContent = foundData.length;
+
+        const reports = currentTab === 'lost' ? lostData : foundData;
+
+        if (!reports || !reports.length) {
+          const isLost = currentTab === 'lost';
+          grid.innerHTML =
+            '<div class="empty-state">' +
+              '<div class="empty-icon" aria-hidden="true">' +
+                (isLost
+                  ? '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
+                  : '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>') +
+              '</div>' +
+              (isLost
+                ? '<h2>Nenhuma criança desaparecida</h2><p>Fique tranquilo. Todos os alertas ativos foram resolvidos.</p>'
+                : '<h2>Nenhum registro recente</h2><p>Nenhuma criança foi marcada como encontrada recentemente.</p>') +
+            '</div>';
           return;
         }
 
-        list.innerHTML = reports.map(function(r) {
-          // O Supabase retorna a tabela relacionada no campo 'profile'
-          const profile = r.profile; 
-          if (!profile) return ''; 
+        grid.innerHTML = reports.map(function (r, idx) {
+          const profile = r.profile || r.profiles;
+          if (!profile) return '';
 
           const name = profile.child_name || 'Criança';
           const initial = name.charAt(0).toUpperCase();
           const loc = r.last_seen_location || 'Local não informado';
-          
-          if (currentTab === 'lost') {
-            return '<a href="alerta.html?id=' + profile.id + '" class="card">' +
-                '<div class="card-top"><div class="avatar">' + initial + '</div></div>' +
-                '<div class="card-body">' +
-                  '<div class="name">' + name + '</div>' +
-                  '<div class="time">🔴 Perdida</div>' +
-                  '<div class="location">Visto por último: <br><strong>' + loc + '</strong></div>' +
-                  '<div class="btn-view">Ver Detalhes</div>' +
-                '</div>' +
-              '</a>';
-          } else {
-            return '<div class="card">' +
-                '<div class="card-top card-top-safe"><div class="avatar">' + initial + '</div></div>' +
-                '<div class="card-body">' +
-                  '<div class="name">' + name + '</div>' +
-                  '<div class="time time-safe">✅ Encontrada</div>' +
-                  '<div class="location">Estava em: <strong>' + loc + '</strong></div>' +
-                  '<div class="btn-view">Em segurança</div>' +
-                '</div>' +
-              '</div>';
+          const isLost = currentTab === 'lost';
+          const time = isLost ? timeAgo(r.created_at) : timeAgo(r.resolved_at);
+          const delay = Math.min(idx * 45, 270);
+
+          if (isLost) {
+            return '<a class="child-card" href="alerta.html?id=' + encodeURIComponent(profile.id) + '" style="animation-delay:' + delay + 'ms">' +
+              '<div class="card-banner"><div class="card-avatar" aria-hidden="true">' + esc(initial) + '</div></div>' +
+              '<div class="card-body">' +
+                '<div class="card-name">' + esc(name) + '</div>' +
+                '<div class="card-status"><span class="dot"></span>Desaparecida • ' + esc(time) + '</div>' +
+                '<div class="card-location">Visto(a) por último em:<br><strong>' + esc(loc) + '</strong></div>' +
+                '<div class="card-cta">Ver detalhes e ajudar</div>' +
+              '</div>' +
+            '</a>';
           }
+
+          return '<div class="child-card" style="animation-delay:' + delay + 'ms">' +
+            '<div class="card-banner safe"><div class="card-avatar" aria-hidden="true">' + esc(initial) + '</div></div>' +
+            '<div class="card-body">' +
+              '<div class="card-name">' + esc(name) + '</div>' +
+              '<div class="card-status safe"><span class="dot"></span>Encontrada • ' + esc(time) + '</div>' +
+              '<div class="card-location">Estava em:<br><strong>' + esc(loc) + '</strong></div>' +
+              '<div class="card-cta safe">Em segurança</div>' +
+            '</div>' +
+          '</div>';
         }).join('');
+
       } catch (e) {
-        list.innerHTML = '<div class="empty" style="color: #e63946;">Erro: ' + e.message + '</div>';
+        grid.innerHTML = '<div class="empty-state"><h2>Erro ao carregar</h2><p>' + esc(e.message) + '</p></div>';
       }
     }
+
     loadData();
   </script>
 </body>
