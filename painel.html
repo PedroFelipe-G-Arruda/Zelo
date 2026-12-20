@@ -527,13 +527,13 @@
       <p class="modal-desc" style="text-align:center;">Digite o código de convite enviado pelo outro responsável para adicionar o perfil ao seu painel.</p>
       <form id="redeemForm" novalidate>
         <div class="code-wrap">
-          <input type="text" id="redeemInput" class="code-input" placeholder="ZELO-XXXX" maxlength="12" autocomplete="off" spellcheck="false" required>
+          <input type="text" id="redeemInput" class="code-input" placeholder="ZELO-XXXXXXXX" maxlength="16" autocomplete="off" spellcheck="false" required>
           <button type="button" class="paste-btn" onclick="colarCodigo()">Colar</button>
         </div>
         <button type="submit" class="btn btn-primary" id="btnRedeem" style="width:100%; margin-top:12px;">Vincular perfil</button>
         <div class="inline-msg" id="redeemMsg" aria-live="polite"></div>
       </form>
-      <p style="font-size:var(--text-xs); color:var(--text-faint); text-align:center; margin-top:8px;">Formato <strong>ZELO-XXXX</strong> · expira em 7 dias · uso único</p>
+      <p style="font-size:var(--text-xs); color:var(--text-faint); text-align:center; margin-top:8px;">Formato <strong>ZELO-XXXXXXXX</strong> · expira em 7 dias · uso único</p>
     </div>
   </div>
 
@@ -608,7 +608,7 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 
   <script type="module">
     import {
@@ -969,16 +969,16 @@
       openModal(document.getElementById('qrModal'));
 
       try {
-        const dataUrl = await QRCode.toDataURL(url, {
-          width: 800, margin: 2, errorCorrectionLevel: 'M',
-          color: { dark: '#09090b', light: '#ffffff' }
-        });
-        currentQR.dataUrl = dataUrl;
-        img.src = dataUrl;
+        const qr = qrcode(0, 'M');
+        qr.addData(url);
+        qr.make();
+        currentQR.dataUrl = qr.createDataURL(8, 4);
+        img.src = currentQR.dataUrl;
       } catch (e) {
         document.getElementById('qrUrl').textContent = 'Erro ao gerar QR: ' + e.message;
       }
     };
+
     window.fecharQRCode = function () { closeModal(document.getElementById('qrModal')); };
     window.baixarQR = function () {
       if (!currentQR.dataUrl) return showToast('QR ainda não carregado.');
@@ -1178,7 +1178,7 @@
         const text = await navigator.clipboard.readText();
         if (text) {
           const input = document.getElementById('redeemInput');
-          input.value = text.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 12);
+          input.value = text.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 16);
           input.focus();
         }
       } catch {

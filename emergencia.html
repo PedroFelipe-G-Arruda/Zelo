@@ -41,7 +41,7 @@
     function waLink(p, name) {
       const d = digits(p);
       const full = d.startsWith('55') && d.length >= 12 ? d : '55' + d;
-      return 'https://wa.me/' + full + '?text=' + encodeURIComponent('Olá, encontrei a mochila do ' + name);
+      return 'https://wa.me/' + full + '?text=' + encodeURIComponent('Olá, encontrei a mochila de ' + name);
     }
 
     function calcularIdade(dataNascimento) {

@@ -297,6 +297,10 @@
           <button type="button" class="link-btn" id="btnForgot">Esqueci minha senha</button>
         </div>
         <button type="submit" class="btn btn-primary auth-submit" id="btnLogin">Entrar</button>
+        <p class="auth-hint hidden" id="resendWrap" style="margin-top:8px;">
+          Não recebeu o e-mail?
+          <button type="button" class="link-btn" id="btnResend">Reenviar confirmação</button>
+        </p>
       </form>
 
       <form id="signupForm" class="auth-form hidden" novalidate>
@@ -372,6 +376,42 @@
     const recoveryForm = $('recoveryForm');
     const authSubtitle = $('authSubtitle');
 
+    const resendWrap = document.getElementById('resendWrap');
+    const btnResend = document.getElementById('btnResend');
+
+    function mostrarReenviar(email) {
+      if (!resendWrap) return;
+      resendWrap.classList.remove('hidden');
+      btnResend.dataset.email = email || '';
+    }
+
+    if (btnResend) {
+      btnResend.addEventListener('click', async function () {
+        const email = btnResend.dataset.email || $('loginEmail').value.trim();
+        if (!email) {
+          showMsg('Digite seu e-mail para reenviar a confirmação.', 'err');
+          return;
+        }
+        btnResend.disabled = true;
+        btnResend.textContent = 'Reenviando...';
+        try {
+          const redirectTo = new URL('login.html', window.location.href).href;
+          const { error } = await supabase.auth.resend({
+            type: 'signup',
+            email: email,
+            options: { emailRedirectTo: redirectTo }
+          });
+          if (error) showMsg('Não foi possível reenviar: ' + error.message, 'err');
+          else showMsg('E-mail de confirmação reenviado.', 'ok');
+        } catch (e) {
+          showMsg('Erro ao reenviar confirmação.', 'err');
+        } finally {
+          btnResend.disabled = false;
+          btnResend.textContent = 'Reenviar confirmação';
+        }
+      });
+    }
+
     let recoveryMode = false;
 
     function showMsg(text, kind) {
@@ -384,9 +424,9 @@
       btn.textContent = isLoading ? loadingText : defaultText;
     }
 
-    function trocarAba(aba) {
+    function trocarAba(aba, opts) {
       if (recoveryMode) return;
-      showMsg('');
+      if (!opts || opts.clearMsg !== false) showMsg('');
 
       const isLogin = aba === 'login';
       $('tabLogin').classList.toggle('is-active', isLogin);
@@ -471,6 +511,7 @@
       if (error) {
         const isUnconfirmed = /email.*confirm/i.test(error.message || '');
         showMsg(isUnconfirmed ? 'Confirme seu e-mail antes de entrar.' : 'E-mail ou senha incorretos.', 'err');
+        if (isUnconfirmed) mostrarReenviar(email);
         setBtnLoading(btn, false, '', 'Entrar');
         return;
       }
@@ -521,9 +562,10 @@
           return;
         }
 
+        trocarAba('login', { clearMsg: false });
         showMsg('Conta criada! Verifique seu e-mail para confirmar e depois faça login.', 'ok');
-        trocarAba('login');
         $('loginEmail').value = email;
+        mostrarReenviar(email);
         setBtnLoading(btn, false, '', 'Criar conta');
       } catch (err) {
         showMsg('Erro ao criar conta.', 'err');

@@ -697,7 +697,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 
   <script type="module">
     import { supabase, saveProfile, loadProfile, updateProfile } from './supabase.js';
@@ -1260,10 +1260,10 @@
       els.qrImage.removeAttribute('src');
       openModal(els.qrModal);
       try {
-        qrDataUrl = await QRCode.toDataURL(url, {
-          width: 800, margin: 2, errorCorrectionLevel: 'M',
-          color: { dark: '#09090b', light: '#ffffff' }
-        });
+        const qr = qrcode(0, 'M');
+        qr.addData(url);
+        qr.make();
+        qrDataUrl = qr.createDataURL(8, 4);
         els.qrImage.src = qrDataUrl;
       } catch (e) {
         els.qrUrlText.textContent = 'Erro ao gerar QR: ' + e.message;

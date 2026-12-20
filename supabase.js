@@ -185,7 +185,10 @@ export async function createInvite(profileId, role) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error('Não autenticado');
 
-  const code = 'ZELO-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const code = 'ZELO-' + Array.from({ length: 8 }, function () {
+    return alphabet[Math.floor(Math.random() * alphabet.length)];
+  }).join('');
   const expiresAt = new Date();
   expiresAt.setDate(expiresAt.getDate() + 7);
 
@@ -223,3 +226,36 @@ export async function logout() {
   const { error } = await supabase.auth.signOut();
   if (error) throw error;
 }
+
+const resendWrap = document.getElementById('resendWrap');
+const btnResend = document.getElementById('btnResend');
+
+function mostrarReenviar(email) {
+  resendWrap.classList.remove('hidden');
+  btnResend.dataset.email = email || '';
+}
+
+btnResend.addEventListener('click', async function () {
+  const email = btnResend.dataset.email || $('loginEmail').value.trim();
+  if (!email) {
+    showMsg('Digite seu e-mail para reenviar a confirmação.', 'err');
+    return;
+  }
+  btnResend.disabled = true;
+  btnResend.textContent = 'Reenviando...';
+  try {
+    const redirectTo = new URL('login.html', window.location.href).href;
+    const { error } = await supabase.auth.resend({
+      type: 'signup',
+      email: email,
+      options: { emailRedirectTo: redirectTo }
+    });
+    if (error) showMsg('Não foi possível reenviar: ' + error.message, 'err');
+    else showMsg('E-mail de confirmação reenviado.', 'ok');
+  } catch (e) {
+    showMsg('Erro ao reenviar confirmação.', 'err');
+  } finally {
+    btnResend.disabled = false;
+    btnResend.textContent = 'Reenviar confirmação';
+  }
+});
