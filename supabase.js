@@ -235,27 +235,27 @@ function mostrarReenviar(email) {
   btnResend.dataset.email = email || '';
 }
 
-btnResend.addEventListener('click', async function () {
-  const email = btnResend.dataset.email || $('loginEmail').value.trim();
-  if (!email) {
-    showMsg('Digite seu e-mail para reenviar a confirmação.', 'err');
-    return;
-  }
-  btnResend.disabled = true;
-  btnResend.textContent = 'Reenviando...';
-  try {
-    const redirectTo = new URL('login.html', window.location.href).href;
-    const { error } = await supabase.auth.resend({
-      type: 'signup',
-      email: email,
-      options: { emailRedirectTo: redirectTo }
-    });
-    if (error) showMsg('Não foi possível reenviar: ' + error.message, 'err');
-    else showMsg('E-mail de confirmação reenviado.', 'ok');
-  } catch (e) {
-    showMsg('Erro ao reenviar confirmação.', 'err');
-  } finally {
-    btnResend.disabled = false;
-    btnResend.textContent = 'Reenviar confirmação';
-  }
-});
+// btnResend.addEventListener('click', async function () {
+//   const email = btnResend.dataset.email || $('loginEmail').value.trim();
+//   if (!email) {
+//     showMsg('Digite seu e-mail para reenviar a confirmação.', 'err');
+//     return;
+//   }
+//   btnResend.disabled = true;
+//   btnResend.textContent = 'Reenviando...';
+//   try {
+//     const redirectTo = new URL('login.html', window.location.href).href;
+//     const { error } = await supabase.auth.resend({
+//       type: 'signup',
+//       email: email,
+//       options: { emailRedirectTo: redirectTo }
+//     });
+//     if (error) showMsg('Não foi possível reenviar: ' + error.message, 'err');
+//     else showMsg('E-mail de confirmação reenviado.', 'ok');
+//   } catch (e) {
+//     showMsg('Erro ao reenviar confirmação.', 'err');
+//   } finally {
+//     btnResend.disabled = false;
+//     btnResend.textContent = 'Reenviar confirmação';
+//   }
+// });
