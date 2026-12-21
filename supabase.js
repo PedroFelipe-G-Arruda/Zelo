@@ -5,6 +5,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_YngN8yIYIjew45Y1mNgahw_L0VCLEW6';
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+
 // ==========================================
 // PERFIS
 // ==========================================
@@ -64,7 +65,6 @@ export async function listProfiles() {
 
   if (error) throw error;
 
-  // Ordem determinística: nunca muda quando is_lost é atualizado
   return (data || []).sort((a, b) => {
     const ta = new Date(a.created_at).getTime();
     const tb = new Date(b.created_at).getTime();
@@ -189,6 +189,7 @@ export async function createInvite(profileId, role) {
   const code = 'ZELO-' + Array.from({ length: 8 }, function () {
     return alphabet[Math.floor(Math.random() * alphabet.length)];
   }).join('');
+
   const expiresAt = new Date();
   expiresAt.setDate(expiresAt.getDate() + 7);
 
@@ -196,7 +197,7 @@ export async function createInvite(profileId, role) {
     .from('profile_invites')
     .insert([{
       profile_id: profileId,
-      code,
+      code: code,
       role: role || 'Responsável',
       created_by: user.id,
       expires_at: expiresAt.toISOString()
@@ -226,36 +227,3 @@ export async function logout() {
   const { error } = await supabase.auth.signOut();
   if (error) throw error;
 }
-
-const resendWrap = document.getElementById('resendWrap');
-const btnResend = document.getElementById('btnResend');
-
-function mostrarReenviar(email) {
-  resendWrap.classList.remove('hidden');
-  btnResend.dataset.email = email || '';
-}
-
-// btnResend.addEventListener('click', async function () {
-//   const email = btnResend.dataset.email || $('loginEmail').value.trim();
-//   if (!email) {
-//     showMsg('Digite seu e-mail para reenviar a confirmação.', 'err');
-//     return;
-//   }
-//   btnResend.disabled = true;
-//   btnResend.textContent = 'Reenviando...';
-//   try {
-//     const redirectTo = new URL('login.html', window.location.href).href;
-//     const { error } = await supabase.auth.resend({
-//       type: 'signup',
-//       email: email,
-//       options: { emailRedirectTo: redirectTo }
-//     });
-//     if (error) showMsg('Não foi possível reenviar: ' + error.message, 'err');
-//     else showMsg('E-mail de confirmação reenviado.', 'ok');
-//   } catch (e) {
-//     showMsg('Erro ao reenviar confirmação.', 'err');
-//   } finally {
-//     btnResend.disabled = false;
-//     btnResend.textContent = 'Reenviar confirmação';
-//   }
-// });
