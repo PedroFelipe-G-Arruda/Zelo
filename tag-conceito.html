@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zelo — Tag NFC Premium (Awwwards Style)</title>
+  <style>
+    /* ===== Reset ===== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fafaf9;
+      --ink: #0a0a0a;
+      --ink-soft: #4a4a4a;
+      --muted: #9a9a9a;
+      --accent: #0a0a0a;
+      --surface: #ffffff;
+      --border: rgba(10, 10, 10, 0.08);
+      --shadow: rgba(10, 10, 10, 0.10);
+      --shadow-deep: rgba(10, 10, 10, 0.16);
+      --radius-lg: 40px;
+      --radius-sm: 12px;
+      --ease: cubic-bezier(0.23, 1, 0.32, 1);
+      --dur: 700ms;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* ===== Header ===== */
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 1.2s var(--ease) forwards 0.3s;
+    }
+
+    .brand {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 5vw, 2.6rem);
+      font-weight: 300;
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    h1 span {
+      font-weight: 600;
+    }
+
+    /* ===== Cena 3D ===== */
+    .stage {
+      position: relative;
+      width: 360px;
+      height: 500px;
+      perspective: 1600px;
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeUp 1.4s var(--ease) forwards 0.6s;
+    }
+
+    /* Sombra no chão */
+    .floor-shadow {
+      position: absolute;
+      bottom: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 30px;
+      background: radial-gradient(ellipse at center, rgba(10,10,10,0.12), transparent 70%);
+      filter: blur(16px);
+      pointer-events: none;
+      opacity: 0;
+      animation: fadeIn 1s var(--ease) forwards 0.9s;
+      transition: all 500ms var(--ease);
+    }
+
+    /* Tag 3D */
+    .tag {
+      position: absolute;
+      top: 35px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 210px;
+      height: 290px;
+      transform-style: preserve-3d;
+      transition: transform 750ms var(--ease);
+      cursor: pointer;
+    }
+
+    .tag:hover {
+      transform: translateX(-50%) rotateX(10deg) rotateY(-14deg) scale(1.02);
+    }
+
+    .tag:active {
+      transform: translateX(-50%) rotateX(8deg) rotateY(-10deg) scale(0.97);
+    }
+
+    /* Face frente */
+    .face-front {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%) translateZ(32px);
+      width: 180px;
+      height: 240px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8f8f8 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow:
+        0 30px 60px -20px var(--shadow-deep),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Brilho premium */
+    .face-front::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.7) 0%,
+        rgba(255,255,255,0) 45%,
+        rgba(255,255,255,0.5) 100%
+      );
+      transform: rotate(-45deg) translateX(-120%);
+      animation: shine 5s infinite linear;
+      pointer-events: none;
+    }
+
+    @keyframes shine {
+      0% { transform: rotate(-45deg) translateX(-120%) translateY(-120%); }
+      100% { transform: rotate(-45deg) translateX(220%) translateY(220%); }
+    }
+
+    /* Ícone NFC minimal */
+    .nfc-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(10,10,10,0.04);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 8px 24px rgba(10,10,10,0.06);
+    }
+
+    .nfc-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--ink);
+      border-radius: 50%;
+      position: absolute;
+      top: 12px;
+      left: 12px;
+    }
+
+    .nfc-ring {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      opacity: 0.5;
+    }
+
+    .nfc-ring.nfc-ring-2 {
+      width: 22px;
+      height: 22px;
+      opacity: 0.3;
+    }
+
+    .tag-letter {
+      font-size: 2.8rem;
+      font-weight: 200;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      z-index: 2;
+      margin-top: 18px;
+    }
+
+    .tag-caption {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      z-index: 2;
+      margin-top: -5px;
+    }
+
+    /* Faces laterais */
+    .face-side {
+      position: absolute;
+      top: 0;
+      width: 220px;
+      height: 240px;
+      background: #eaeaea;
+      border: 1px solid var(--border);
+      transform: translateZ(32px);
+      box-shadow: inset 0 0 30px rgba(0,0,0,0.02);
+    }
+
+    .face-right {
+      right: -7px;
+      transform: translateZ(32px) rotateY(90deg);
+      transform-origin: right center;
+    }
+
+    .face-left {
+      left: -7px;
+      transform: translateZ(32px) rotateY(-90deg);
+      transform-origin: left center;
+    }
+
+    /* Faces topo e inferior */
+    .face-cap {
+      position: absolute;
+      left: 50%;
+      width: 180px;
+      height: 30px;
+      background: #f5f5f5;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transform: translateZ(32px);
+      box-shadow: inset 0 1px 0 rgba(0,0,0,0.03);
+    }
+
+    .face-top {
+      top: -22px;
+      transform: translateX(-50%) rotateX(90deg) translateZ(32px);
+      transform-origin: top center;
+    }
+
+    .face-bottom {
+      bottom: -22px;
+      transform: translateX(-50%) rotateX(-90deg) translateZ(32px);
+      transform-origin: bottom center;
+    }
+
+    /* Anilha */
+    .tag-ring {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(36px);
+      width: 18px;
+      height: 18px;
+      border: 2px solid #b3b3b3;
+      border-radius: 50%;
+      opacity: 0.6;
+    }
+
+    /* Clipe */
+    .tag-clip {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(34px);
+      width: 46px;
+      height: 10px;
+      background: #d4d4d4;
+      border-radius: 6px;
+      opacity: 0.7;
+    }
+
+    /* ===== Conteúdo ===== */
+    .content {
+      max-width: 600px;
+      text-align: center;
+      padding: 0 24px;
+      opacity: 0;
+      animation: fadeUp 1.2s var(--ease) forwards 1s;
+    }
+
+    .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      max-width: 480px;
+      margin: 0 auto 28px;
+    }
+
+    /* ===== Controles ===== */
+    .controls {
+      margin-top: 32px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 1.2s var(--ease) forwards 1.2s;
+    }
+
+    .btn {
+      padding: 11px 24px;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 300ms var(--ease);
+      box-shadow: 0 4px 16px rgba(10,10,10,0.04);
+    }
+
+    .btn:hover {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px -8px var(--shadow);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .btn-primary:hover {
+      background: #1a1a1a;
+    }
+
+    .coords {
+      font-size: 0.68rem;
+      font-family: "Courier New", monospace;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 5px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(10,10,10,0.04);
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      margin-top: 32px;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0;
+      animation: fadeIn 1.5s var(--ease) forwards 1.5s;
+    }
+
+    /* ===== Animações ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ===== Mobile ===== */
+    @media (max-width: 480px) {
+      .stage { width: 300px; height: 420px; }
+      .tag { width: 170px; height: 240px; top: 25px; }
+      .face-front { width: 150px; height: 200px; }
+      .tag-letter { font-size: 2.2rem; }
+      .nfc-badge { width: 48px; height: 48px; }
+      h1 { font-size: 2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tag, .floor-shadow, .face-front::before { transition: none; animation: none; }
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="brand">Zelo · NFC</span>
+    <h1>Tag de <span>Emergência</span></h1>
+  </header>
+
+  <div class="stage" id="stage">
+    <div class="floor-shadow" id="shadow"></div>
+
+    <div class="tag" id="tag" role="button" tabindex="0" aria-label="Simular leitura da tag NFC">
+      <div class="face-left"></div>
+      <div class="face-right"></div>
+      <div class="face-cap face-top"></div>
+      <div class="face-cap face-bottom"></div>
+
+      <div class="face-front">
+        <div class="nfc-badge">
+          <div class="nfc-dot"></div>
+          <div class="nfc-ring"></div>
+          <div class="nfc-ring nfc-ring-2"></div>
+        </div>
+        <div class="tag-letter">Z</div>
+        <div class="tag-caption">NFC · Contato de emergência</div>
+      </div>
+
+      <div class="tag-ring"></div>
+      <div class="tag-clip"></div>
+    </div>
+  </div>
+
+  <div class="content">
+    <span class="eyebrow">Design de produto</span>
+    <p class="lead">
+      Tag NFC minimalista e sofisticada para mochilas infantis. Aproxime o celular e acesse instantaneamente os contatos de emergência.
+    </p>
+  </div>
+
+  <div class="controls">
+    <button class="btn btn-primary" id="btnReset">Resetar visão</button>
+    <button class="btn" id="btnAuto">Girar automaticamente</button>
+    <span class="coords" id="coords">Passe o mouse sobre a tag</span>
+  </div>
+
+  <footer>Zelo · Tecnologia que acolhe</footer>
+
+  <script>
+    (function() {
+      const stage = document.getElementById('stage');
+      const tag = document.getElementById('tag');
+      const shadow = document.getElementById('shadow');
+      const coords = document.getElementById('coords');
+      const btnReset = document.getElementById('btnReset');
+      const btnAuto = document.getElementById('btnAuto');
+
+      const baseRX = 4;
+      const baseRY = -6;
+      let autoRotate = false;
+      let autoAngle = 0;
+
+      function updateTilt(rx, ry) {
+        tag.style.transform = `translateX(-50%) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        if (shadow) {
+          shadow.style.transform = `translateX(-50%) rotateX(${rx * 0.5}deg) rotateY(${ry * 0.4}deg)`;
+          shadow.style.opacity = 0.3 + Math.abs(rx) * 0.01;
+        }
+        coords.textContent = `RX: ${rx.toFixed(1)}°  RY: ${ry.toFixed(1)}°`;
+      }
+
+      btnReset.addEventListener('click', () => {
+        autoRotate = false;
+        btnAuto.textContent = 'Girar automaticamente';
+        updateTilt(baseRX, baseRY);
+      });
+
+      btnAuto.addEventListener('click', () => {
+        autoRotate = !autoRotate;
+        btnAuto.textContent = autoRotate ? 'Parar giro' : 'Girar automaticamente';
+      });
+
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        stage.addEventListener('pointermove', (e) => {
+          if (autoRotate) return;
+          const rect = tag.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          const rx = baseRX + (0.5 - py) * 14;
+          const ry = baseRY + (px - 0.5) * 18;
+          updateTilt(rx, ry);
+        });
+        stage.addEventListener('pointerleave', () => {
+          if (!autoRotate) updateTilt(baseRX, baseRY);
+        });
+      }
+
+      function animate() {
+        if (autoRotate) {
+          autoAngle += 1.2;
+          const rx = baseRX + Math.sin(autoAngle * 0.01) * 8;
+          const ry = baseRY + Math.sin(autoAngle * 0.014) * 14;
+          updateTilt(rx, ry);
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+
+      updateTilt(baseRX, baseRY);
+
+      tag.addEventListener('click', (e) => {
+        e.preventDefault();
+        const original = tag.style.transform;
+        tag.style.transform = original + ' scale(0.96)';
+        setTimeout(() => {
+          tag.style.transform = original;
+          alert('✅ Tag NFC lida.\nAbrindo página de emergência...');
+        }, 150);
+      });
+    })();
+  </script>
+</body>
+</html>
