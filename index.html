@@ -1551,6 +1551,47 @@
       });
     })();
   </script>
+
+  <script>
+    (function () {
+      var toastTimer = null;
+      function showDemoToast(msg) {
+        var el = document.getElementById('demoToast');
+        if (!el) {
+          el = document.createElement('div');
+          el.id = 'demoToast';
+          el.setAttribute('role', 'status');
+          el.setAttribute('aria-live', 'polite');
+          el.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);background:#241e18;color:#faf7f2;padding:10px 16px;border-radius:999px;font-size:0.85rem;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:2000;max-width:90vw;text-align:center;';
+          document.body.appendChild(el);
+        }
+        el.textContent = msg;
+        requestAnimationFrame(function () {
+          el.style.opacity = '1';
+          el.style.transform = 'translate(-50%,0)';
+        });
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transform = 'translate(-50%,12px)';
+        }, 2400);
+      }
+
+      document.querySelectorAll('[data-emergency-slot]').forEach(function (slot) {
+        if (slot.dataset.demoBound === '1') return;
+        slot.dataset.demoBound = '1';
+        slot.addEventListener('click', function (e) {
+          var btn = e.target.closest('.btn-call, .btn-wa');
+          if (!btn) return;
+          e.preventDefault();
+          e.stopPropagation();
+          var tipo = btn.classList.contains('btn-wa') ? 'WhatsApp' : 'ligação';
+          showDemoToast('Demonstração: na versão real, este botão abriria o ' + tipo + '.');
+        });
+      });
+    })();
+  </script>
+
 </body>
 
 </html>
