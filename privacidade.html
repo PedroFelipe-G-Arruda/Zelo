@@ -1,57 +1,99 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#faf7f2">
   <title>Zelo — Privacidade e termos</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc2f3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc2f3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="zelo.css">
 
   <style>
     .site-nav {
-      position: sticky; top: 0; z-index: var(--z-nav);
+      position: sticky;
+      top: 0;
+      z-index: var(--z-nav);
       height: var(--nav-height);
-      display: flex; align-items: center;
+      display: flex;
+      align-items: center;
       background: var(--nav-bg);
       -webkit-backdrop-filter: blur(16px) saturate(140%);
       backdrop-filter: blur(16px) saturate(140%);
       border-bottom: 1px solid var(--nav-border);
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .nav-brand {
-      display: inline-flex; align-items: center; gap: 9px;
-      font-weight: 800; font-size: 1.12rem; letter-spacing: -0.02em;
-      text-decoration: none; color: var(--text);
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
-    .nav-brand svg { width: 22px; height: 22px; color: var(--accent); }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav-brand svg {
+      width: 22px;
+      height: 22px;
+      color: var(--accent);
+    }
+
     .nav-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 12px; border-radius: var(--radius-sm);
-      font-size: var(--text-sm); font-weight: 600; color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-secondary);
       text-decoration: none;
       transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
     }
-    .nav-link:hover { background: var(--hover); color: var(--text); }
+
+    .nav-link:hover {
+      background: var(--hover);
+      color: var(--text);
+    }
 
     .legal-wrap {
       max-width: 760px;
       margin: 0 auto;
       padding: clamp(32px, 5vw, 56px) 20px clamp(48px, 7vw, 88px);
     }
+
     .legal-head {
       margin-bottom: 32px;
       text-align: center;
     }
-    .legal-head .eyebrow { margin-bottom: 10px; }
+
+    .legal-head .eyebrow {
+      margin-bottom: 10px;
+    }
+
     .legal-head h1 {
       font-size: clamp(1.75rem, 3vw, 2.3rem);
-      font-weight: 800; letter-spacing: -0.03em; line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
     }
+
     .legal-head p {
       font-size: var(--text-sm);
       color: var(--text-muted);
@@ -64,24 +106,47 @@
       border-radius: var(--radius-xl);
       padding: clamp(22px, 4vw, 32px);
       box-shadow: var(--shadow-sm);
-      display: flex; flex-direction: column; gap: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
     }
+
     .legal-section h2 {
       font-size: 1.05rem;
       font-weight: 800;
       letter-spacing: -0.015em;
       margin-bottom: 8px;
-      display: flex; align-items: center; gap: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .legal-section h2 svg { width: 18px; height: 18px; color: var(--accent); flex-shrink: 0; }
+
+    .legal-section h2 svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
     .legal-section p,
     .legal-section li {
       font-size: var(--text-sm);
       color: var(--text-secondary);
       line-height: 1.65;
     }
-    .legal-section ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
-    .legal-section strong { color: var(--text); }
+
+    .legal-section ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .legal-section strong {
+      color: var(--text);
+    }
+
     .legal-section code {
       font-family: var(--font-mono);
       font-size: 0.85em;
@@ -98,8 +163,14 @@
       padding: 14px 16px;
       margin-top: 8px;
     }
-    .highlight strong { color: var(--safe-bright); }
-    .highlight p { color: var(--text-secondary); }
+
+    .highlight strong {
+      color: var(--safe-bright);
+    }
+
+    .highlight p {
+      color: var(--text-secondary);
+    }
 
     .warn {
       background: var(--accent-soft);
@@ -108,8 +179,14 @@
       padding: 14px 16px;
       margin-top: 8px;
     }
-    .warn strong { color: var(--accent-text); }
-    .warn p { color: var(--text-secondary); }
+
+    .warn strong {
+      color: var(--accent-text);
+    }
+
+    .warn p {
+      color: var(--text-secondary);
+    }
 
     .legal-foot {
       text-align: center;
@@ -119,25 +196,49 @@
       line-height: 1.6;
     }
 
-    .site-footer { border-top: 1px solid var(--border); padding-block: 30px; }
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-block: 30px;
+    }
+
     .footer-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 18px; flex-wrap: wrap;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
       font-size: var(--text-sm);
       color: var(--text-muted);
     }
-    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
-    .footer-links a { color: var(--text-muted); text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
-    .footer-links a:hover { color: var(--text); }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color var(--dur-fast) var(--ease-out);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
   </style>
 </head>
+
 <body>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
   <header class="site-nav">
     <div class="container nav-inner">
       <a class="nav-brand" href="index.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
         <span>Zelo</span>
       </a>
       <nav class="nav-actions" aria-label="Navegação">
@@ -160,29 +261,45 @@
 
         <section class="legal-section">
           <h2>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            O que é o Zelo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            Contato
           </h2>
-          <p>O Zelo é uma ferramenta de identificação e contato rápido para mochilas escolares. A tag NFC e o QR Code apontam para uma página pública de emergência que mostra as informações escolhidas pelo responsável.</p>
-          <div class="warn">
-            <strong>O Zelo não é um rastreador.</strong>
-            <p>Não coletamos localização em tempo real, não usamos GPS e não informamos automaticamente onde a criança está. A tag só funciona quando alguém encosta o celular ou escaneia o QR Code.</p>
-          </div>
+          <p>Dúvidas sobre privacidade, solicitações de exclusão de dados ou relatos de uso indevido podem ser enviadas
+            para:</p>
+          <ul>
+            <li><strong>E-mail:</strong> <a href="mailto:suportezelobr@gmail.com"
+                style="color:var(--accent-text); text-decoration:underline;">suportezelobr@gmail.com</a></li>
+            <li><strong>WhatsApp:</strong> <a
+                href="https://wa.me/5565996022396?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20o%20Zelo"
+                target="_blank" rel="noopener" style="color:var(--accent-text); text-decoration:underline;">(65)
+                99602-2396</a></li>
+          </ul>
+          <p style="margin-top:10px;">Tempo médio de resposta: até 2 dias úteis durante o período de testes (Alpha).</p>
         </section>
 
         <section class="legal-section">
           <h2>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
             O que é público e o que é privado
           </h2>
-          <p><strong>Público</strong> — aparece na página de emergência para qualquer pessoa que acessar o link ou escanear o QR Code:</p>
+          <p><strong>Público</strong> — aparece na página de emergência para qualquer pessoa que acessar o link ou
+            escanear o QR Code:</p>
           <ul>
             <li>Primeiro nome (ou nome como você cadastrou) e inicial do avatar</li>
             <li>Idade, tipo sanguíneo e plano de saúde (se você optar por mostrar)</li>
             <li>Contatos dos pais com botões de ligar e WhatsApp</li>
             <li>Alergias, medicamentos, condição de saúde e instruções de como ajudar (se você ativar)</li>
           </ul>
-          <p style="margin-top:12px;"><strong>Privado</strong> — fica salvo apenas no banco de dados e não aparece na página pública:</p>
+          <p style="margin-top:12px;"><strong>Privado</strong> — fica salvo apenas no banco de dados e não aparece na
+            página pública:</p>
           <ul>
             <li>Endereço residencial (o Zelo não pede endereço)</li>
             <li>Número da carteirinha do plano de saúde</li>
@@ -193,25 +310,41 @@
 
         <section class="legal-section">
           <h2>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
             Mural de crianças desaparecidas
           </h2>
-          <p>Quando um responsável marca uma criança como perdida no painel, um alerta é publicado no mural público <code>perdidos.html</code> com:</p>
+          <p>Quando um responsável marca uma criança como perdida no painel, um alerta é publicado no mural público
+            <code>perdidos.html</code> com:
+          </p>
           <ul>
             <li>Nome como cadastrado</li>
             <li>Local informado como último visto</li>
             <li>Horário do alerta</li>
             <li>Link para a página de alerta compartilhável (<code>alerta.html</code>)</li>
           </ul>
-          <p style="margin-top:10px;">O alerta fica ativo até que o responsável marque a criança como <strong>Seguro</strong> ou o perfil seja removido. O responsável pode encerrar o alerta a qualquer momento.</p>
+          <p style="margin-top:10px;">O alerta fica ativo até que o responsável marque a criança como
+            <strong>Seguro</strong> ou o perfil seja removido. O responsável pode encerrar o alerta a qualquer momento.
+          </p>
         </section>
 
         <section class="legal-section">
           <h2>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
             Quem pode ver e editar cada perfil
           </h2>
-          <p>O perfil é criado pelo responsável que fez o cadastro. Outros responsáveis (pai, mãe, avós, babá) podem ser vinculados por um <strong>código de convite</strong> gerado pelo responsável principal.</p>
+          <p>O perfil é criado pelo responsável que fez o cadastro. Outros responsáveis (pai, mãe, avós, babá) podem ser
+            vinculados por um <strong>código de convite</strong> gerado pelo responsável principal.</p>
           <ul>
             <li>Somente quem está vinculado ao perfil consegue ver, editar, marcar como perdido ou excluir</li>
             <li>Somente o responsável principal pode remover outros responsáveis</li>
@@ -221,7 +354,13 @@
 
         <section class="legal-section">
           <h2>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+              <path d="M10 11v6" />
+              <path d="M14 11v6" />
+            </svg>
             Seus direitos (LGPD)
           </h2>
           <p>Conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode:</p>
@@ -234,45 +373,69 @@
           </ul>
           <div class="highlight">
             <strong>Base legal para o tratamento:</strong>
-            <p>Os dados são tratados com base no <strong>consentimento do responsável legal</strong> e na <strong>proteção da vida e da incolumidade física da criança</strong>, quando a página de emergência é acessada.</p>
+            <p>Os dados são tratados com base no <strong>consentimento do responsável legal</strong> e na
+              <strong>proteção da vida e da incolumidade física da criança</strong>, quando a página de emergência é
+              acessada.
+            </p>
           </div>
         </section>
 
         <section class="legal-section">
           <h2>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+              <line x1="8" y1="21" x2="16" y2="21" />
+              <line x1="12" y1="17" x2="12" y2="21" />
+            </svg>
             Segurança e armazenamento
           </h2>
-          <p>Os dados ficam hospedados em infraestrutura do <strong>Supabase</strong> com regras de segurança em nível de linha (RLS). Apenas o dono do perfil e responsáveis vinculados podem editar as informações.</p>
-          <p style="margin-top:10px;">A página pública de emergência é acessível sem login por qualquer pessoa com o link ou a tag física. Isso é intencional: o objetivo é permitir que quem encontra a mochila consiga entrar em contato rapidamente.</p>
-          <p style="margin-top:10px;">Por isso, <strong>não cadastre informações que você não deseja tornar públicas</strong> — o Zelo foi desenhado para mostrar apenas o necessário em uma emergência.</p>
+          <p>Os dados ficam hospedados em infraestrutura do <strong>Supabase</strong> com regras de segurança em nível
+            de linha (RLS). Apenas o dono do perfil e responsáveis vinculados podem editar as informações.</p>
+          <p style="margin-top:10px;">A página pública de emergência é acessível sem login por qualquer pessoa com o
+            link ou a tag física. Isso é intencional: o objetivo é permitir que quem encontra a mochila consiga entrar
+            em contato rapidamente.</p>
+          <p style="margin-top:10px;">Por isso, <strong>não cadastre informações que você não deseja tornar
+              públicas</strong> — o Zelo foi desenhado para mostrar apenas o necessário em uma emergência.</p>
         </section>
 
         <section class="legal-section">
           <h2>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
             Responsabilidades
           </h2>
           <ul>
             <li>O responsável é responsável pelas informações cadastradas e pela veracidade delas.</li>
             <li>O Zelo não substitui atendimento médico, serviços de emergência ou autoridades policiais.</li>
             <li>Em caso de desaparecimento, acione também a polícia (190) e órgãos locais de proteção à criança.</li>
-            <li>O Zelo não se responsabiliza pelo uso indevido das informações por terceiros que acessem a tag ou o QR Code.</li>
+            <li>O Zelo não se responsabiliza pelo uso indevido das informações por terceiros que acessem a tag ou o QR
+              Code.</li>
           </ul>
         </section>
 
         <section class="legal-section">
           <h2>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
             Contato
           </h2>
-          <p>Dúvidas sobre privacidade, solicitações de exclusão de dados ou relatos de uso indevido podem ser enviadas pelo e-mail de suporte informado no rodapé do site.</p>
+          <p>Dúvidas sobre privacidade, solicitações de exclusão de dados ou relatos de uso indevido podem ser enviadas
+            pelo e-mail de suporte informado no rodapé do site.</p>
         </section>
 
       </div>
 
       <p class="legal-foot">
-        Este documento pode ser atualizado conforme o produto evoluir. A data de última atualização aparece no topo desta página.
+        Este documento pode ser atualizado conforme o produto evoluir. A data de última atualização aparece no topo
+        desta página.
       </p>
     </div>
   </main>
@@ -284,9 +447,13 @@
         <a href="index.html">Início</a>
         <a href="como-usar.html">Como usar</a>
         <a href="perdidos.html">Mural de perdidos</a>
+        <a href="https://wa.me/5565996022396?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20o%20Zelo" target="_blank"
+          rel="noopener">Suporte WhatsApp</a>
+        <a href="mailto:suportezelobr@gmail.com">suportezelobr@gmail.com</a>
         <a href="login.html">Entrar</a>
       </nav>
     </div>
   </footer>
 </body>
+
 </html>

@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#faf7f2">
   <title>Zelo — Painel</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc2f3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc2f3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="zelo.css">
 
   <style>
@@ -26,80 +30,209 @@
       backdrop-filter: blur(16px) saturate(140%);
       border-bottom: 1px solid var(--nav-border);
     }
+
     .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; padding-block: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 10px;
     }
+
     .nav-brand {
-      display: inline-flex; align-items: center; gap: 12px;
-      text-decoration: none; color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
     }
+
     /* Correção do ícone da marca: quadrado vermelho sólido + escudo branco */
     .nav-brand-icon {
-      width: 38px; height: 38px; border-radius: 11px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: var(--accent);
       border: 1px solid var(--accent);
-      display: grid; place-items: center;
+      display: grid;
+      place-items: center;
       color: #ffffff;
       flex-shrink: 0;
       box-shadow: 0 3px 10px rgba(220, 47, 61, 0.25);
     }
+
     .nav-brand-icon svg {
-      width: 20px; height: 20px;
+      width: 20px;
+      height: 20px;
       stroke: #ffffff;
       color: #ffffff;
     }
-    .nav-brand h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--text); }
-    .nav-brand span.brand-sub { font-size: var(--text-xs); color: var(--text-muted); font-weight: 500; display: block; margin-top: 2px; }
 
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .page { padding-block: var(--space-7) var(--space-9); }
-    .page-head {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      gap: 16px; margin-bottom: var(--space-5); flex-wrap: wrap;
+    .nav-brand h1 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--text);
     }
-    .page-title-wrap { display: flex; flex-direction: column; gap: 4px; }
-    .page-title-row { display: flex; align-items: center; gap: 10px; }
-    .page-title { font-size: var(--text-xl); font-weight: 800; letter-spacing: -0.025em; }
+
+    .nav-brand span.brand-sub {
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      font-weight: 500;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .page {
+      padding-block: var(--space-7) var(--space-9);
+    }
+
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: var(--space-5);
+      flex-wrap: wrap;
+    }
+
+    .page-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .page-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-title {
+      font-size: var(--text-xl);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
     .count-pill {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-width: 26px; height: 24px; padding: 0 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 24px;
+      padding: 0 8px;
       border-radius: var(--radius-pill);
-      background: var(--surface-1); border: 1px solid var(--border);
-      font-family: var(--font-mono); font-size: var(--text-xs);
-      font-weight: 700; color: var(--text-muted);
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      color: var(--text-muted);
       font-variant-numeric: tabular-nums;
     }
-    .page-sub { font-size: var(--text-sm); color: var(--text-muted); }
 
-    .profiles-list { display: flex; flex-direction: column; gap: 14px; }
+    .page-sub {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    .profiles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
 
     .skeleton-card {
       background: var(--surface-1);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 20px;
-      display: flex; flex-direction: column; gap: 16px;
-      overflow: hidden; position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow: hidden;
+      position: relative;
     }
+
     .skeleton-card::after {
-      content: ""; position: absolute; inset: 0;
+      content: "";
+      position: absolute;
+      inset: 0;
       background: linear-gradient(100deg, transparent 20%, rgba(60, 45, 30, 0.05) 50%, transparent 80%);
       transform: translateX(-100%);
       animation: shimmer 1.6s infinite;
     }
-    @keyframes shimmer { 100% { transform: translateX(100%); } }
-    .sk-top { display: flex; align-items: center; gap: 14px; }
-    .sk-avatar { width: 54px; height: 54px; border-radius: 50%; background: var(--surface-3); flex-shrink: 0; }
-    .sk-lines { flex: 1; display: flex; flex-direction: column; gap: 8px; }
-    .sk-line { height: 12px; border-radius: 6px; background: var(--surface-3); }
-    .sk-line.w-40 { width: 40%; }
-    .sk-line.w-25 { width: 25%; }
-    .sk-line.w-70 { width: 70%; }
-    .sk-bar { height: 42px; border-radius: var(--radius-sm); background: var(--surface-2); }
-    .sk-actions { display: flex; gap: 8px; }
-    .sk-btn { height: 38px; flex: 1; border-radius: var(--radius-sm); background: var(--surface-3); }
+
+    @keyframes shimmer {
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    .sk-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .sk-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--surface-3);
+      flex-shrink: 0;
+    }
+
+    .sk-lines {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sk-line {
+      height: 12px;
+      border-radius: 6px;
+      background: var(--surface-3);
+    }
+
+    .sk-line.w-40 {
+      width: 40%;
+    }
+
+    .sk-line.w-25 {
+      width: 25%;
+    }
+
+    .sk-line.w-70 {
+      width: 70%;
+    }
+
+    .sk-bar {
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+    }
+
+    .sk-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sk-btn {
+      height: 38px;
+      flex: 1;
+      border-radius: var(--radius-sm);
+      background: var(--surface-3);
+    }
 
     .empty-state {
       background: var(--surface-1);
@@ -107,18 +240,41 @@
       border-radius: var(--radius-xl);
       padding: 56px 24px;
       text-align: center;
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
       box-shadow: var(--shadow-sm);
     }
+
     .empty-icon {
-      width: 58px; height: 58px; border-radius: 16px;
-      background: var(--surface-3); border: 1px solid var(--border);
-      display: grid; place-items: center;
-      color: var(--text-muted); margin-bottom: 6px;
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      margin-bottom: 6px;
     }
-    .empty-icon svg { width: 26px; height: 26px; }
-    .empty-state h2 { font-size: var(--text-lg); font-weight: 800; letter-spacing: -0.015em; }
-    .empty-state p { font-size: var(--text-sm); color: var(--text-muted); max-width: 42ch; }
+
+    .empty-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .empty-state h2 {
+      font-size: var(--text-lg);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .empty-state p {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      max-width: 42ch;
+    }
 
     .error-state {
       background: var(--accent-soft);
@@ -126,10 +282,22 @@
       border-radius: var(--radius-lg);
       padding: 24px;
       text-align: center;
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
     }
-    .error-state strong { color: var(--accent-text); font-size: var(--text-base); }
-    .error-state small { color: var(--text-muted); font-family: var(--font-mono); font-size: var(--text-xs); }
+
+    .error-state strong {
+      color: var(--accent-text);
+      font-size: var(--text-base);
+    }
+
+    .error-state small {
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+    }
 
     .profile-card {
       background: var(--surface-1);
@@ -137,89 +305,212 @@
       border-radius: var(--radius-lg);
       padding: 20px;
       box-shadow: var(--shadow-sm);
-      display: flex; flex-direction: column; gap: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
       transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
     }
+
     @media (hover: hover) and (pointer: fine) {
-      .profile-card:hover { border-color: var(--border-strong); }
+      .profile-card:hover {
+        border-color: var(--border-strong);
+      }
     }
+
     .profile-card.is-lost {
       border-color: var(--accent-border);
       box-shadow: 0 0 0 1px var(--accent-border), var(--shadow-md);
     }
 
-    .profile-head { display: flex; align-items: center; gap: 14px; }
+    .profile-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
     .profile-avatar {
-      width: 54px; height: 54px; border-radius: 50%;
-      background: var(--surface-3); border: 1px solid var(--border-strong);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--surface-3);
+      border: 1px solid var(--border-strong);
       color: var(--text);
-      display: grid; place-items: center;
-      font-weight: 800; font-size: 1.25rem; flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      flex-shrink: 0;
       transition: background-color var(--dur-pop) var(--ease-out), border-color var(--dur-pop) var(--ease-out), color var(--dur-pop) var(--ease-out);
     }
+
     .profile-card.is-lost .profile-avatar {
-      background: var(--accent); border-color: var(--accent); color: #fff;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
-    .profile-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-    .profile-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .profile-name { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.015em; }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--safe); flex-shrink: 0; }
+
+    .profile-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .profile-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .profile-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--safe);
+      flex-shrink: 0;
+    }
+
     .profile-card.is-lost .status-dot {
       background: var(--accent);
       box-shadow: 0 0 0 4px var(--accent-soft);
     }
-    .profile-date { font-size: var(--text-xs); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+    .profile-date {
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
 
     .url-bar {
-      display: flex; align-items: center; gap: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 6px 6px 6px 12px;
       flex-wrap: wrap;
     }
+
     .url-text {
-      flex: 1; min-width: 180px;
-      font-family: var(--font-mono); font-size: 0.76rem;
-      color: var(--text-muted); word-break: break-all; line-height: 1.35;
+      flex: 1;
+      min-width: 180px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      word-break: break-all;
+      line-height: 1.35;
     }
-    .url-tools { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+    .url-tools {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
 
     .btn-mini {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      height: 32px; padding: 0 10px; border-radius: 7px;
-      border: 1px solid transparent; background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
       color: var(--text-secondary);
-      font-family: inherit; font-size: var(--text-xs); font-weight: 600;
-      cursor: pointer; white-space: nowrap;
+      font-family: inherit;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
       transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
     }
-    .btn-mini svg { width: 14px; height: 14px; }
-    .btn-mini:hover { background: var(--hover); color: var(--text); }
-    .btn-mini:active { transform: scale(0.96); }
-    .btn-mini.is-done { color: var(--safe-bright); background: var(--safe-soft); }
 
-    .profile-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .profile-actions .btn { flex: 1; min-width: 92px; min-height: 38px; font-size: var(--text-sm); padding-inline: 12px; }
-    .profile-actions .btn-icon { flex: 0 0 auto; width: 38px; min-width: 38px; padding: 0; }
+    .btn-mini svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .btn-mini:hover {
+      background: var(--hover);
+      color: var(--text);
+    }
+
+    .btn-mini:active {
+      transform: scale(0.96);
+    }
+
+    .btn-mini.is-done {
+      color: var(--safe-bright);
+      background: var(--safe-soft);
+    }
+
+    .profile-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .profile-actions .btn {
+      flex: 1;
+      min-width: 92px;
+      min-height: 38px;
+      font-size: var(--text-sm);
+      padding-inline: 12px;
+    }
+
+    .profile-actions .btn-icon {
+      flex: 0 0 auto;
+      width: 38px;
+      min-width: 38px;
+      padding: 0;
+    }
 
     .btn-lost-share {
-      width: 100%; min-height: 40px;
+      width: 100%;
+      min-height: 40px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--safe-border);
       background: var(--safe-soft);
       color: var(--safe-bright);
-      font-family: inherit; font-size: var(--text-sm); font-weight: 700;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       cursor: pointer;
       transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
     }
-    .btn-lost-share svg { width: 15px; height: 15px; }
-    .btn-lost-share:hover { background: var(--safe-soft-hover); }
-    .btn-lost-share:active { transform: scale(0.98); }
+
+    .btn-lost-share svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .btn-lost-share:hover {
+      background: var(--safe-soft-hover);
+    }
+
+    .btn-lost-share:active {
+      transform: scale(0.98);
+    }
 
     .modal-card {
-      width: 100%; max-width: 460px;
+      width: 100%;
+      max-width: 460px;
       background: var(--surface-1);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
@@ -231,120 +522,275 @@
       max-height: calc(100dvh - 32px);
       overflow-y: auto;
     }
-    .modal-backdrop.is-open .modal-card { transform: none; opacity: 1; }
+
+    .modal-backdrop.is-open .modal-card {
+      transform: none;
+      opacity: 1;
+    }
 
     .modal-head {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
     }
-    .modal-head h3 { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.015em; }
+
+    .modal-head h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
     .modal-close {
-      width: 32px; height: 32px; border-radius: 50%;
-      border: 1px solid var(--border); background: var(--surface-3);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-3);
       color: var(--text-muted);
-      display: grid; place-items: center;
-      cursor: pointer; flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
       transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
     }
-    .modal-close:hover { background: var(--surface-4); color: var(--text); }
-    .modal-close:active { transform: scale(0.94); }
-    .modal-close svg { width: 15px; height: 15px; }
 
-    .modal-desc { font-size: var(--text-sm); color: var(--text-muted); line-height: 1.55; margin-bottom: 16px; }
-    .modal-actions { display: flex; gap: 8px; margin-top: 16px; }
-    .modal-actions .btn { flex: 1; }
+    .modal-close:hover {
+      background: var(--surface-4);
+      color: var(--text);
+    }
 
-    .qr-card { text-align: center; }
+    .modal-close:active {
+      transform: scale(0.94);
+    }
+
+    .modal-close svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .modal-desc {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .modal-actions .btn {
+      flex: 1;
+    }
+
+    .qr-card {
+      text-align: center;
+    }
+
     .qr-box {
       background: #fff;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 14px;
-      display: inline-flex; justify-content: center;
+      display: inline-flex;
+      justify-content: center;
       margin: 4px auto 12px;
     }
-    .qr-box img { width: 220px; height: 220px; image-rendering: pixelated; }
+
+    .qr-box img {
+      width: 220px;
+      height: 220px;
+      image-rendering: pixelated;
+    }
+
     .qr-url {
-      font-family: var(--font-mono); font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       color: var(--text-muted);
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 8px 10px; word-break: break-all;
+      padding: 8px 10px;
+      word-break: break-all;
       margin-bottom: 14px;
     }
-    .qr-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .qr-actions .btn { min-height: 40px; padding: 0 8px; font-size: var(--text-xs); }
+
+    .qr-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .qr-actions .btn {
+      min-height: 40px;
+      padding: 0 8px;
+      font-size: var(--text-xs);
+    }
 
     .redeem-icon {
-      width: 52px; height: 52px; border-radius: 14px;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
       margin: 0 auto 12px;
-      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       color: var(--accent);
-      display: grid; place-items: center;
+      display: grid;
+      place-items: center;
     }
-    .redeem-icon svg { width: 22px; height: 22px; }
-    .code-wrap { position: relative; }
+
+    .redeem-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .code-wrap {
+      position: relative;
+    }
+
     .code-input {
-      width: 100%; height: 58px;
+      width: 100%;
+      height: 58px;
       padding: 0 72px 0 16px;
       text-align: center;
       font-family: var(--font-mono);
-      font-size: 1.35rem; font-weight: 700;
-      letter-spacing: 0.14em; text-transform: uppercase;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       background: var(--bg);
       border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-md);
       color: var(--text);
       transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
     }
-    .code-input::placeholder { color: var(--text-faint); letter-spacing: 0.08em; }
+
+    .code-input::placeholder {
+      color: var(--text-faint);
+      letter-spacing: 0.08em;
+    }
+
     .code-input:focus {
       outline: none;
       border-color: var(--accent-border);
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
+
     .paste-btn {
-      position: absolute; right: 8px; top: 50%;
+      position: absolute;
+      right: 8px;
+      top: 50%;
       transform: translateY(-50%);
-      height: 38px; padding: 0 12px;
+      height: 38px;
+      padding: 0 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface-3);
       color: var(--text-secondary);
-      font-family: inherit; font-size: var(--text-xs); font-weight: 600;
+      font-family: inherit;
+      font-size: var(--text-xs);
+      font-weight: 600;
       cursor: pointer;
       transition: background-color var(--dur-fast) var(--ease-out);
     }
-    .paste-btn:hover { background: var(--surface-4); color: var(--text); }
+
+    .paste-btn:hover {
+      background: var(--surface-4);
+      color: var(--text);
+    }
 
     .inline-msg {
-      margin-top: 10px; font-size: var(--text-sm); font-weight: 600; min-height: 20px;
+      margin-top: 10px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      min-height: 20px;
     }
-    .inline-msg.is-err { color: var(--accent-text); }
-    .inline-msg.is-ok { color: var(--safe-bright); }
 
-    .guardians-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .inline-msg.is-err {
+      color: var(--accent-text);
+    }
+
+    .inline-msg.is-ok {
+      color: var(--safe-bright);
+    }
+
+    .guardians-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
     .guardian-row {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
     }
-    .guardian-row strong { font-size: var(--text-sm); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .guardian-sub { font-size: var(--text-xs); color: var(--text-muted); margin-top: 2px; word-break: break-word; }
-    .guardian-id { font-family: var(--font-mono); font-size: 11px; color: var(--text-faint); margin-top: 2px; }
-    .tag-mini {
-      font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px;
-      text-transform: uppercase; letter-spacing: 0.04em;
-    }
-    .tag-mini.primary { background: var(--safe-soft); color: var(--safe-bright); }
-    .tag-mini.you { background: var(--surface-4); color: var(--text-secondary); }
 
-    .invite-divider { border-top: 1px solid var(--border); margin: 16px 0; }
-    .invite-row { display: flex; gap: 8px; }
-    .invite-row .select { flex: 1; }
+    .guardian-row strong {
+      font-size: var(--text-sm);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .guardian-sub {
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .guardian-id {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-faint);
+      margin-top: 2px;
+    }
+
+    .tag-mini {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tag-mini.primary {
+      background: var(--safe-soft);
+      color: var(--safe-bright);
+    }
+
+    .tag-mini.you {
+      background: var(--surface-4);
+      color: var(--text-secondary);
+    }
+
+    .invite-divider {
+      border-top: 1px solid var(--border);
+      margin: 16px 0;
+    }
+
+    .invite-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .invite-row .select {
+      flex: 1;
+    }
+
     .invite-result {
       margin-top: 12px;
       background: var(--safe-soft);
@@ -354,53 +800,107 @@
       font-size: var(--text-sm);
       color: var(--text-secondary);
     }
+
     .invite-code {
-      display: block; margin: 8px 0; padding: 10px;
+      display: block;
+      margin: 8px 0;
+      padding: 10px;
       text-align: center;
       font-family: var(--font-mono);
-      font-size: 1.25rem; font-weight: 700;
+      font-size: 1.25rem;
+      font-weight: 700;
       letter-spacing: 0.12em;
       background: var(--bg);
       border: 1px dashed var(--safe-border);
       border-radius: var(--radius-sm);
       color: var(--safe-bright);
     }
-    .invite-actions { display: flex; gap: 8px; margin-top: 10px; }
-    .invite-actions .btn { flex: 1; min-height: 38px; font-size: var(--text-xs); }
+
+    .invite-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .invite-actions .btn {
+      flex: 1;
+      min-height: 38px;
+      font-size: var(--text-xs);
+    }
 
     .toast {
-      position: fixed; left: 50%; bottom: 24px;
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
       transform: translate(-50%, 12px);
       background: var(--text);
       color: var(--bg);
       padding: 10px 16px;
       border-radius: var(--radius-pill);
-      font-size: var(--text-sm); font-weight: 600;
+      font-size: var(--text-sm);
+      font-weight: 600;
       box-shadow: var(--shadow-md);
-      opacity: 0; pointer-events: none;
+      opacity: 0;
+      pointer-events: none;
       transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
       z-index: var(--z-toast);
     }
-    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
 
     @media (max-width: 560px) {
-      .nav-brand span.brand-sub { display: none; }
-      .nav-actions .btn span { display: none; }
-      .nav-actions .btn { padding-inline: 12px; }
-      .qr-actions { grid-template-columns: 1fr; }
-      .profile-actions .btn { min-width: calc(50% - 4px); }
-      .profile-actions .btn-icon { min-width: 38px; flex: 0 0 auto; }
+      .nav-brand span.brand-sub {
+        display: none;
+      }
+
+      .nav-actions .btn span {
+        display: none;
+      }
+
+      .nav-actions .btn {
+        padding-inline: 12px;
+      }
+
+      .qr-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-actions .btn {
+        min-width: calc(50% - 4px);
+      }
+
+      .profile-actions .btn-icon {
+        min-width: 38px;
+        flex: 0 0 auto;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .skeleton-card::after { animation: none; display: none; }
-      .modal-card, .modal-backdrop, .toast { transition-duration: 120ms !important; }
+      .skeleton-card::after {
+        animation: none;
+        display: none;
+      }
+
+      .modal-card,
+      .modal-backdrop,
+      .toast {
+        transition-duration: 120ms !important;
+      }
     }
+
     @media (prefers-reduced-transparency: reduce) {
-      .site-nav { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .site-nav {
+        background: var(--bg);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
     }
   </style>
 </head>
+
 <body>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
@@ -408,7 +908,10 @@
     <div class="container nav-inner">
       <a class="nav-brand" href="index.html">
         <span class="nav-brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
         </span>
         <div>
           <h1>Zelo</h1>
@@ -418,15 +921,28 @@
 
       <div class="nav-actions">
         <button class="btn btn-secondary btn-sm" type="button" onclick="abrirModalCodigo()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
           <span>Código</span>
         </button>
         <a class="btn btn-primary btn-sm" href="configurador.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
           <span>Novo perfil</span>
         </a>
         <button class="btn btn-ghost btn-sm" type="button" title="Sair" onclick="fazerLogout()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
           <span>Sair</span>
         </button>
       </div>
@@ -456,7 +972,9 @@
           </div>
           <div class="sk-bar"></div>
           <div class="sk-actions">
-            <div class="sk-btn"></div><div class="sk-btn"></div><div class="sk-btn"></div>
+            <div class="sk-btn"></div>
+            <div class="sk-btn"></div>
+            <div class="sk-btn"></div>
           </div>
         </div>
         <div class="skeleton-card">
@@ -469,18 +987,26 @@
           </div>
           <div class="sk-bar"></div>
           <div class="sk-actions">
-            <div class="sk-btn"></div><div class="sk-btn"></div><div class="sk-btn"></div>
+            <div class="sk-btn"></div>
+            <div class="sk-btn"></div>
+            <div class="sk-btn"></div>
           </div>
         </div>
       </div>
-      <p class="panel-help">
-        Precisa de ajuda? <a href="como-usar.html">Veja o guia de uso</a> ·
-        <a href="privacidade.html">Privacidade e termos</a>
+      <p
+        style="text-align:center; margin-top:28px; font-size:var(--text-xs); color:var(--text-muted); line-height:1.7;">
+        Precisa de ajuda?
+        <a href="como-usar.html" style="color:var(--accent-text); text-decoration:underline;">Guia de uso</a> ·
+        <a href="https://wa.me/5565996022396?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20o%20Zelo" target="_blank"
+          rel="noopener" style="color:var(--accent-text); text-decoration:underline;">WhatsApp</a> ·
+        <a href="mailto:suportezelobr@gmail.com" style="color:var(--accent-text); text-decoration:underline;">E-mail</a>
+        ·
+        <a href="privacidade.html" style="color:var(--accent-text); text-decoration:underline;">Privacidade</a>
       </p>
     </div>
   </main>
 
-  
+
 
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -490,59 +1016,96 @@
       <div class="modal-head">
         <h3 id="qrTitle">QR Code</h3>
         <button class="modal-close" type="button" onclick="fecharQRCode()" aria-label="Fechar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
         </button>
       </div>
-      <p class="modal-desc" style="margin-bottom:12px;">Plano B para celulares sem NFC ou com NFC desligado. Imprima e cole na mochila.</p>
+      <p class="modal-desc" style="margin-bottom:12px;">Plano B para celulares sem NFC ou com NFC desligado. Imprima e
+        cole na mochila.</p>
       <div class="qr-box"><img id="qrImage" alt="QR Code do perfil"></div>
       <div class="qr-url" id="qrUrl"></div>
       <div class="qr-actions">
         <button class="btn btn-primary" type="button" onclick="baixarQR()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
           Baixar PNG
         </button>
         <button class="btn btn-secondary" type="button" onclick="imprimirQR()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
           Imprimir
         </button>
         <button class="btn btn-secondary" type="button" onclick="copiarQRUrl()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
           Copiar
         </button>
       </div>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="redeemModal" role="dialog" aria-modal="true" aria-labelledby="redeemTitle" aria-hidden="true">
+  <div class="modal-backdrop" id="redeemModal" role="dialog" aria-modal="true" aria-labelledby="redeemTitle"
+    aria-hidden="true">
     <div class="modal-card">
       <div class="modal-head">
         <h3 id="redeemTitle">Vincular criança</h3>
         <button class="modal-close" type="button" onclick="fecharModalCodigo()" aria-label="Fechar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
         </button>
       </div>
       <div class="redeem-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+        </svg>
       </div>
-      <p class="modal-desc" style="text-align:center;">Digite o código de convite enviado pelo outro responsável para adicionar o perfil ao seu painel.</p>
+      <p class="modal-desc" style="text-align:center;">Digite o código de convite enviado pelo outro responsável para
+        adicionar o perfil ao seu painel.</p>
       <form id="redeemForm" novalidate>
         <div class="code-wrap">
-          <input type="text" id="redeemInput" class="code-input" placeholder="ZELO-XXXXXXXX" maxlength="16" autocomplete="off" spellcheck="false" required>
+          <input type="text" id="redeemInput" class="code-input" placeholder="ZELO-XXXXXXXX" maxlength="16"
+            autocomplete="off" spellcheck="false" required>
           <button type="button" class="paste-btn" onclick="colarCodigo()">Colar</button>
         </div>
-        <button type="submit" class="btn btn-primary" id="btnRedeem" style="width:100%; margin-top:12px;">Vincular perfil</button>
+        <button type="submit" class="btn btn-primary" id="btnRedeem" style="width:100%; margin-top:12px;">Vincular
+          perfil</button>
         <div class="inline-msg" id="redeemMsg" aria-live="polite"></div>
       </form>
-      <p style="font-size:var(--text-xs); color:var(--text-faint); text-align:center; margin-top:8px;">Formato <strong>ZELO-XXXXXXXX</strong> · expira em 7 dias · uso único</p>
+      <p style="font-size:var(--text-xs); color:var(--text-faint); text-align:center; margin-top:8px;">Formato
+        <strong>ZELO-XXXXXXXX</strong> · expira em 7 dias · uso único</p>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="guardiansModal" role="dialog" aria-modal="true" aria-labelledby="guardiansTitle" aria-hidden="true">
+  <div class="modal-backdrop" id="guardiansModal" role="dialog" aria-modal="true" aria-labelledby="guardiansTitle"
+    aria-hidden="true">
     <div class="modal-card">
       <div class="modal-head">
         <h3 id="guardiansTitle">Responsáveis</h3>
         <button class="modal-close" type="button" onclick="fecharModalResponsaveis()" aria-label="Fechar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
         </button>
       </div>
 
@@ -550,7 +1113,10 @@
         <div class="skeleton-card" style="padding:12px;">
           <div class="sk-top">
             <div class="sk-avatar" style="width:36px;height:36px;"></div>
-            <div class="sk-lines"><div class="sk-line w-40"></div><div class="sk-line w-70"></div></div>
+            <div class="sk-lines">
+              <div class="sk-line w-40"></div>
+              <div class="sk-line w-70"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -572,32 +1138,45 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" id="lostModal" role="dialog" aria-modal="true" aria-labelledby="lostTitle" aria-hidden="true">
+  <div class="modal-backdrop" id="lostModal" role="dialog" aria-modal="true" aria-labelledby="lostTitle"
+    aria-hidden="true">
     <div class="modal-card">
       <div class="modal-head">
         <h3 id="lostTitle">Marcar como perdido</h3>
         <button class="modal-close" type="button" onclick="fecharModalPerdido()" aria-label="Fechar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
         </button>
       </div>
-      <p class="modal-desc" id="lostDesc">Informe onde a criança foi vista por último. O alerta será publicado imediatamente no mural público.</p>
+      <p class="modal-desc" id="lostDesc">Informe onde a criança foi vista por último. O alerta será publicado
+        imediatamente no mural público.</p>
       <div class="field">
         <label class="field-label" for="lostLocation">Último local visto</label>
-        <input type="text" id="lostLocation" class="input" placeholder="Ex.: Escola Municipal, saída às 17h" maxlength="140">
+        <input type="text" id="lostLocation" class="input" placeholder="Ex.: Escola Municipal, saída às 17h"
+          maxlength="140">
       </div>
       <div class="modal-actions">
         <button class="btn btn-ghost" type="button" onclick="fecharModalPerdido()">Cancelar</button>
-        <button class="btn btn-primary" type="button" id="btnConfirmLost" onclick="confirmarPerdido()">Publicar alerta</button>
+        <button class="btn btn-primary" type="button" id="btnConfirmLost" onclick="confirmarPerdido()">Publicar
+          alerta</button>
       </div>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-hidden="true">
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle"
+    aria-hidden="true">
     <div class="modal-card">
       <div class="modal-head">
         <h3 id="confirmTitle">Confirmar</h3>
         <button class="modal-close" type="button" onclick="fecharConfirmacao()" aria-label="Fechar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
         </button>
       </div>
       <p class="modal-desc" id="confirmDesc" style="margin-bottom:0;"></p>
@@ -659,7 +1238,7 @@
 
     function escape(s) {
       return String(s ?? '').replace(/[&<>"']/g, function (c) {
-        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
       });
     }
 
@@ -717,15 +1296,15 @@
         if (!profiles.length) {
           list.innerHTML =
             '<div class="empty-state">' +
-              '<div class="empty-icon" aria-hidden="true">' +
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10"/><path d="M20 10V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v4"/><path d="M2 10h20"/><path d="M9 14h6"/></svg>' +
-              '</div>' +
-              '<h2>Nenhum perfil ainda</h2>' +
-              '<p>Crie o primeiro perfil para gerar a página de emergência e o link da tag NFC. Se outra pessoa já criou, use um código de convite.</p>' +
-              '<div style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap; justify-content:center;">' +
-                '<a class="btn btn-primary" href="configurador.html">Criar primeiro perfil</a>' +
-                '<button class="btn btn-secondary" type="button" onclick="abrirModalCodigo()">Tenho um código</button>' +
-              '</div>' +
+            '<div class="empty-icon" aria-hidden="true">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10"/><path d="M20 10V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v4"/><path d="M2 10h20"/><path d="M9 14h6"/></svg>' +
+            '</div>' +
+            '<h2>Nenhum perfil ainda</h2>' +
+            '<p>Crie o primeiro perfil para gerar a página de emergência e o link da tag NFC. Se outra pessoa já criou, use um código de convite.</p>' +
+            '<div style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap; justify-content:center;">' +
+            '<a class="btn btn-primary" href="configurador.html">Criar primeiro perfil</a>' +
+            '<button class="btn btn-secondary" type="button" onclick="abrirModalCodigo()">Tenho um código</button>' +
+            '</div>' +
             '</div>';
           return;
         }
@@ -749,45 +1328,45 @@
 
           return '<article class="profile-card' + (isLost ? ' is-lost' : '') + '" data-id="' + p.id + '">' +
             '<div class="profile-head">' +
-              '<div class="profile-avatar" aria-hidden="true">' + escape(initial) + '</div>' +
-              '<div class="profile-meta">' +
-                '<div class="profile-name-row">' +
-                  '<span class="profile-name">' + escape(name) + '</span>' +
-                  badge +
-                  '<span class="status-dot" title="' + (isLost ? 'Perdido' : 'Seguro') + '"></span>' +
-                '</div>' +
-                '<span class="profile-date">Criado em ' + date + '</span>' +
-              '</div>' +
+            '<div class="profile-avatar" aria-hidden="true">' + escape(initial) + '</div>' +
+            '<div class="profile-meta">' +
+            '<div class="profile-name-row">' +
+            '<span class="profile-name">' + escape(name) + '</span>' +
+            badge +
+            '<span class="status-dot" title="' + (isLost ? 'Perdido' : 'Seguro') + '"></span>' +
+            '</div>' +
+            '<span class="profile-date">Criado em ' + date + '</span>' +
+            '</div>' +
             '</div>' +
 
             '<div class="url-bar">' +
-              '<span class="url-text">' + escape(url) + '</span>' +
-              '<div class="url-tools">' +
-                '<button class="btn-mini" type="button" data-copy-url="' + escape(url) + '">' + IC.copy + ' Copiar</button>' +
-                '<button class="btn-mini" type="button" data-qr-url="' + escape(url) + '" data-name="' + escape(name) + '">' + IC.qr + ' QR</button>' +
-                '<button class="btn-mini" type="button" data-share-url="' + escape(url) + '" data-name="' + escape(name) + '">' + IC.share + ' Enviar</button>' +
-              '</div>' +
+            '<span class="url-text">' + escape(url) + '</span>' +
+            '<div class="url-tools">' +
+            '<button class="btn-mini" type="button" data-copy-url="' + escape(url) + '">' + IC.copy + ' Copiar</button>' +
+            '<button class="btn-mini" type="button" data-qr-url="' + escape(url) + '" data-name="' + escape(name) + '">' + IC.qr + ' QR</button>' +
+            '<button class="btn-mini" type="button" data-share-url="' + escape(url) + '" data-name="' + escape(name) + '">' + IC.share + ' Enviar</button>' +
+            '</div>' +
             '</div>' +
 
             lostShare +
 
             '<div class="profile-actions">' +
-              '<a class="btn btn-primary" href="' + url + '" target="_blank" rel="noopener">' + IC.eye + ' Abrir</a>' +
-              '<a class="btn btn-secondary" href="configurador.html?id=' + p.id + '">' + IC.edit + ' Editar</a>' +
-              actionBtn +
-              '<button class="btn btn-secondary btn-icon" type="button" title="Responsáveis" aria-label="Responsáveis por ' + escape(name) + '" data-guardians="' + p.id + '" data-name="' + escape(name) + '">' + IC.users + '</button>' +
-              '<button class="btn btn-danger btn-icon" type="button" title="Excluir" aria-label="Excluir ' + escape(name) + '" data-del="' + p.id + '" data-name="' + escape(name) + '">' + IC.trash + '</button>' +
+            '<a class="btn btn-primary" href="' + url + '" target="_blank" rel="noopener">' + IC.eye + ' Abrir</a>' +
+            '<a class="btn btn-secondary" href="configurador.html?id=' + p.id + '">' + IC.edit + ' Editar</a>' +
+            actionBtn +
+            '<button class="btn btn-secondary btn-icon" type="button" title="Responsáveis" aria-label="Responsáveis por ' + escape(name) + '" data-guardians="' + p.id + '" data-name="' + escape(name) + '">' + IC.users + '</button>' +
+            '<button class="btn btn-danger btn-icon" type="button" title="Excluir" aria-label="Excluir ' + escape(name) + '" data-del="' + p.id + '" data-name="' + escape(name) + '">' + IC.trash + '</button>' +
             '</div>' +
-          '</article>';
+            '</article>';
         }).join('');
 
         bindCardEvents();
       } catch (e) {
         list.innerHTML =
           '<div class="error-state">' +
-            '<strong>Não foi possível carregar os perfis</strong>' +
-            '<small>' + escape(e.message) + '</small>' +
-            '<button class="btn btn-secondary btn-sm" type="button" onclick="location.reload()">Tentar novamente</button>' +
+          '<strong>Não foi possível carregar os perfis</strong>' +
+          '<small>' + escape(e.message) + '</small>' +
+          '<button class="btn btn-secondary btn-sm" type="button" onclick="location.reload()">Tentar novamente</button>' +
           '</div>';
       }
     }
@@ -1060,12 +1639,12 @@
 
           return '<div class="guardian-row">' +
             '<div>' +
-              '<strong>' + escape(roleLabel) + badgePrimary + badgeYou + '</strong>' +
-              '<div class="guardian-sub">' + meta + '</div>' +
-              '<div class="guardian-id">ID: ' + escape(shortId) + '…' + since + '</div>' +
+            '<strong>' + escape(roleLabel) + badgePrimary + badgeYou + '</strong>' +
+            '<div class="guardian-sub">' + meta + '</div>' +
+            '<div class="guardian-id">ID: ' + escape(shortId) + '…' + since + '</div>' +
             '</div>' +
             removeBtn +
-          '</div>';
+            '</div>';
         }).join('');
 
         const noteEl = document.getElementById('guardiansNote');
@@ -1119,8 +1698,8 @@
           '<code class="invite-code">' + escape(code) + '</code>' +
           'Válido por 7 dias e de uso único. Compartilhe com o outro responsável.' +
           '<div class="invite-actions">' +
-            '<button class="btn btn-secondary" type="button" data-copy-invite="' + escape(code) + '">' + IC.copy + ' Copiar</button>' +
-            '<button class="btn btn-success" type="button" data-share-invite="' + escape(code) + '">' + IC.share + ' Compartilhar</button>' +
+          '<button class="btn btn-secondary" type="button" data-copy-invite="' + escape(code) + '">' + IC.copy + ' Copiar</button>' +
+          '<button class="btn btn-success" type="button" data-share-invite="' + escape(code) + '">' + IC.share + ' Compartilhar</button>' +
           '</div>';
 
         resultEl.querySelectorAll('[data-copy-invite]').forEach(function (b) {
@@ -1211,4 +1790,5 @@
     load();
   </script>
 </body>
+
 </html>

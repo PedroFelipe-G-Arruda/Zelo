@@ -1,42 +1,76 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#faf7f2">
   <title>Zelo — Como usar</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc2f3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc2f3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="zelo.css">
 
   <style>
     .site-nav {
-      position: sticky; top: 0; z-index: var(--z-nav);
+      position: sticky;
+      top: 0;
+      z-index: var(--z-nav);
       height: var(--nav-height);
-      display: flex; align-items: center;
+      display: flex;
+      align-items: center;
       background: var(--nav-bg);
       -webkit-backdrop-filter: blur(16px) saturate(140%);
       backdrop-filter: blur(16px) saturate(140%);
       border-bottom: 1px solid var(--nav-border);
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .nav-brand {
-      display: inline-flex; align-items: center; gap: 9px;
-      font-weight: 800; font-size: 1.12rem; letter-spacing: -0.02em;
-      text-decoration: none; color: var(--text);
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
-    .nav-brand svg { width: 22px; height: 22px; color: var(--accent); }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav-brand svg {
+      width: 22px;
+      height: 22px;
+      color: var(--accent);
+    }
+
     .nav-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 12px; border-radius: var(--radius-sm);
-      font-size: var(--text-sm); font-weight: 600; color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-secondary);
       text-decoration: none;
       transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
     }
-    .nav-link:hover { background: var(--hover); color: var(--text); }
+
+    .nav-link:hover {
+      background: var(--hover);
+      color: var(--text);
+    }
 
     .page-hero {
       padding: clamp(48px, 8vw, 88px) 0 clamp(32px, 5vw, 48px);
@@ -44,9 +78,11 @@
       position: relative;
       overflow: hidden;
     }
+
     .page-hero::before {
       content: "";
-      position: absolute; inset: 0;
+      position: absolute;
+      inset: 0;
       background-image:
         linear-gradient(var(--grid-line) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
@@ -56,16 +92,30 @@
       mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black, transparent);
       pointer-events: none;
     }
-    .page-hero > * { position: relative; }
-    .page-hero .eyebrow { margin-bottom: 10px; }
-    .page-hero .lead { margin: 12px auto 0; }
+
+    .page-hero>* {
+      position: relative;
+    }
+
+    .page-hero .eyebrow {
+      margin-bottom: 10px;
+    }
+
+    .page-hero .lead {
+      margin: 12px auto 0;
+    }
 
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 20px;
     }
-    @media (max-width: 720px) { .steps-grid { grid-template-columns: 1fr; } }
+
+    @media (max-width: 720px) {
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
 
     .step-card {
       background: var(--surface-1);
@@ -73,29 +123,58 @@
       border-radius: var(--radius-lg);
       padding: 24px;
       box-shadow: var(--shadow-sm);
-      display: flex; flex-direction: column; gap: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
+
     .step-head {
-      display: flex; align-items: center; gap: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
+
     .step-num {
-      width: 36px; height: 36px; border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: var(--accent);
       color: #fff;
-      display: grid; place-items: center;
-      font-weight: 800; font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
       flex-shrink: 0;
       box-shadow: 0 4px 12px rgba(220, 47, 61, 0.28);
     }
+
     .step-card h2 {
-      font-size: 1.08rem; font-weight: 800; letter-spacing: -0.015em;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
     }
-    .step-card p { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.55; }
-    .step-card ol, .step-card ul {
-      padding-left: 18px; margin: 4px 0 0;
-      display: flex; flex-direction: column; gap: 6px;
+
+    .step-card p {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      line-height: 1.55;
     }
-    .step-card li { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.5; }
+
+    .step-card ol,
+    .step-card ul {
+      padding-left: 18px;
+      margin: 4px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .step-card li {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
     .step-card code {
       font-family: var(--font-mono);
       font-size: 0.82em;
@@ -107,23 +186,44 @@
     }
 
     .alert-box {
-      display: flex; align-items: flex-start; gap: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
       background: var(--warning-soft);
       border: 1px solid rgba(180, 83, 9, 0.28);
       border-radius: var(--radius-md);
       padding: 16px 18px;
       margin-top: 8px;
     }
+
     .alert-box-icon {
-      width: 36px; height: 36px; border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: var(--surface-1);
-      display: grid; place-items: center;
+      display: grid;
+      place-items: center;
       color: var(--warning);
       flex-shrink: 0;
     }
-    .alert-box-icon svg { width: 18px; height: 18px; }
-    .alert-box strong { display: block; color: var(--warning); font-size: 0.95rem; margin-bottom: 2px; }
-    .alert-box span { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.5; }
+
+    .alert-box-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .alert-box strong {
+      display: block;
+      color: var(--warning);
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .alert-box span {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
 
     .cta-panel {
       background: var(--surface-1);
@@ -132,32 +232,63 @@
       padding: clamp(28px, 4vw, 44px) 24px;
       text-align: center;
       box-shadow: var(--shadow-md);
-      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
     }
+
     .cta-actions {
-      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
       margin-top: 6px;
     }
 
-    .site-footer { border-top: 1px solid var(--border); padding-block: 30px; }
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-block: 30px;
+    }
+
     .footer-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 18px; flex-wrap: wrap;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
       font-size: var(--text-sm);
       color: var(--text-muted);
     }
-    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
-    .footer-links a { color: var(--text-muted); text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
-    .footer-links a:hover { color: var(--text); }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color var(--dur-fast) var(--ease-out);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
   </style>
 </head>
+
 <body>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
   <header class="site-nav">
     <div class="container nav-inner">
       <a class="nav-brand" href="index.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
         <span>Zelo</span>
       </a>
       <nav class="nav-actions" aria-label="Navegação">
@@ -173,7 +304,8 @@
       <div class="container">
         <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Guia rápido</p>
         <h1 class="h2" style="margin-top:6px;">Como usar o Zelo</h1>
-        <p class="lead">Em menos de cinco minutos você tem o perfil do seu filho cadastrado e pronto para ser gravado em uma tag NFC ou impresso em QR Code.</p>
+        <p class="lead">Em menos de cinco minutos você tem o perfil do seu filho cadastrado e pronto para ser gravado em
+          uma tag NFC ou impresso em QR Code.</p>
       </div>
     </section>
 
@@ -185,7 +317,8 @@
               <span class="step-num">1</span>
               <h2>Crie sua conta</h2>
             </div>
-            <p>Acesse <a href="login.html" style="color:var(--accent-text);font-weight:600;">Entrar</a> e escolha entrar com Google ou criar uma conta com e-mail e senha.</p>
+            <p>Acesse <a href="login.html" style="color:var(--accent-text);font-weight:600;">Entrar</a> e escolha entrar
+              com Google ou criar uma conta com e-mail e senha.</p>
             <ol>
               <li>Se for a primeira vez, use a aba <strong>Criar conta</strong>.</li>
               <li>Se preferir, clique em <strong>Continuar com Google</strong>.</li>
@@ -211,7 +344,8 @@
               <span class="step-num">3</span>
               <h2>Grave o link em uma tag NFC</h2>
             </div>
-            <p>Após salvar, você recebe a <strong>URL da tag</strong>. Use o app <strong>NFC Tools</strong> (Android ou iPhone) para gravar essa URL em uma tag NFC.</p>
+            <p>Após salvar, você recebe a <strong>URL da tag</strong>. Use o app <strong>NFC Tools</strong> (Android ou
+              iPhone) para gravar essa URL em uma tag NFC.</p>
             <ol>
               <li>Abra o NFC Tools e toque em <strong>Gravar</strong>.</li>
               <li>Escolha <strong>Adicionar registro</strong> → <strong>URL/URI</strong>.</li>
@@ -225,7 +359,8 @@
               <span class="step-num">4</span>
               <h2>Imprima o QR Code (plano B)</h2>
             </div>
-            <p>Nem todo celular lê NFC com facilidade, ou o NFC pode estar desligado. No painel, clique em <strong>QR</strong> no perfil da criança para gerar e baixar o QR Code.</p>
+            <p>Nem todo celular lê NFC com facilidade, ou o NFC pode estar desligado. No painel, clique em
+              <strong>QR</strong> no perfil da criança para gerar e baixar o QR Code.</p>
             <ul>
               <li>Imprima e cole na mochila ou no pingente.</li>
               <li>Qualquer câmera de celular consegue abrir o link.</li>
@@ -238,7 +373,8 @@
               <span class="step-num">5</span>
               <h2>Cole na mochila</h2>
             </div>
-            <p>Fixe a tag NFC ou o QR Code em um lugar visível e resistente da mochila — de preferência no bolso externo ou na alça.</p>
+            <p>Fixe a tag NFC ou o QR Code em um lugar visível e resistente da mochila — de preferência no bolso externo
+              ou na alça.</p>
             <ul>
               <li>Evite cobrir a antena da tag com adesivos metálicos.</li>
               <li>Teste a leitura com o celular de outra pessoa antes de usar.</li>
@@ -250,7 +386,8 @@
               <span class="step-num">6</span>
               <h2>Compartilhe com outro responsável</h2>
             </div>
-            <p>Se pai, mãe, avós ou babá também precisam acompanhar o perfil, abra o cartão da criança no painel e toque em <strong>Responsáveis</strong>.</p>
+            <p>Se pai, mãe, avós ou babá também precisam acompanhar o perfil, abra o cartão da criança no painel e toque
+              em <strong>Responsáveis</strong>.</p>
             <ol>
               <li>Gere um <strong>código de convite</strong> (formato <code>ZELO-XXXX</code>).</li>
               <li>Envie o código por WhatsApp ou mensagem.</li>
@@ -261,11 +398,18 @@
 
         <div class="alert-box" role="note">
           <span class="alert-box-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
           </span>
           <div>
             <strong>O Zelo não é GPS e não rastreia em tempo real.</strong>
-            <span>A tag NFC e o QR Code abrem uma página pública de contato e informações médicas. Quem encontra a mochila precisa encostar o celular para ver os dados e ligar para os pais. O Zelo não informa a localização da criança automaticamente.</span>
+            <span>A tag NFC e o QR Code abrem uma página pública de contato e informações médicas. Quem encontra a
+              mochila precisa encostar o celular para ver os dados e ligar para os pais. O Zelo não informa a
+              localização da criança automaticamente.</span>
           </div>
         </div>
       </div>
@@ -292,9 +436,13 @@
         <a href="index.html">Início</a>
         <a href="perdidos.html">Mural de perdidos</a>
         <a href="privacidade.html">Privacidade e termos</a>
+        <a href="https://wa.me/5565996022396?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20o%20Zelo" target="_blank"
+          rel="noopener">Suporte WhatsApp</a>
+        <a href="mailto:suportezelobr@gmail.com">suportezelobr@gmail.com</a>
         <a href="login.html">Entrar</a>
       </nav>
     </div>
   </footer>
 </body>
+
 </html>
