@@ -1,61 +1,124 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#faf7f2">
   <title>Zelo — Configurador</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc2f3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc2f3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="zelo.css">
   <link rel="stylesheet" href="emergencia.css">
 
   <style>
     /* ===== Layout do configurador ===== */
     .site-nav {
-      position: sticky; top: 0; z-index: var(--z-nav);
+      position: sticky;
+      top: 0;
+      z-index: var(--z-nav);
       min-height: var(--nav-height);
-      display: flex; align-items: center;
+      display: flex;
+      align-items: center;
       background: var(--nav-bg);
       -webkit-backdrop-filter: blur(16px) saturate(140%);
       backdrop-filter: blur(16px) saturate(140%);
       border-bottom: 1px solid var(--nav-border);
     }
+
     .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; padding-block: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 10px;
     }
-    .nav-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
     .back-link {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      height: 36px; padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--surface-1);
       color: var(--text-secondary);
-      font-size: var(--text-sm); font-weight: 600;
-      text-decoration: none; flex-shrink: 0;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: none;
+      flex-shrink: 0;
       transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
     }
-    .back-link:hover { background: var(--surface-3); color: var(--text); }
-    .back-link svg { width: 15px; height: 15px; }
-    .nav-title-wrap { display: flex; flex-direction: column; min-width: 0; }
-    .nav-title-wrap strong { font-size: 1rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.1; }
-    .nav-title-wrap span { font-size: var(--text-xs); color: var(--text-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .preview-mobile-btn { display: none; }
 
-    .builder-page { padding-block: var(--space-6) var(--space-10); }
+    .back-link:hover {
+      background: var(--surface-3);
+      color: var(--text);
+    }
+
+    .back-link svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .nav-title-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .nav-title-wrap strong {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+    }
+
+    .nav-title-wrap span {
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-mobile-btn {
+      display: none;
+    }
+
+    .builder-page {
+      padding-block: var(--space-6) var(--space-10);
+    }
+
     .builder-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
       gap: clamp(24px, 4vw, 48px);
       align-items: start;
     }
-    .form-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+    .form-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
 
     .form-card {
       background: var(--surface-1);
@@ -63,56 +126,114 @@
       border-radius: var(--radius-lg);
       padding: 20px;
       box-shadow: var(--shadow-sm);
-      display: flex; flex-direction: column; gap: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
       scroll-margin-top: 84px;
     }
+
     .card-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border-faint);
       flex-wrap: wrap;
     }
+
     .card-title {
-      display: flex; align-items: center; gap: 10px;
-      font-size: 1rem; font-weight: 800; letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
     }
+
     .card-title-icon {
-      width: 32px; height: 32px; border-radius: 9px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       background: var(--surface-3);
       border: 1px solid var(--border);
-      display: grid; place-items: center;
+      display: grid;
+      place-items: center;
       color: var(--accent);
       flex-shrink: 0;
     }
-    .card-title-icon svg { width: 16px; height: 16px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .card-title-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
 
     .switch-label {
-      display: inline-flex; align-items: center; gap: 8px;
-      cursor: pointer; user-select: none;
-      font-size: var(--text-xs); font-weight: 600; color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--text-secondary);
     }
-    .switch-label input { position: absolute; opacity: 0; pointer-events: none; }
+
+    .switch-label input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     .switch-track {
-      width: 36px; height: 20px; border-radius: 999px;
+      width: 36px;
+      height: 20px;
+      border-radius: 999px;
       background: var(--surface-4);
-      position: relative; flex-shrink: 0;
+      position: relative;
+      flex-shrink: 0;
       transition: background-color var(--dur-fast) var(--ease-out);
     }
+
     .switch-track::after {
-      content: ""; position: absolute; top: 2px; left: 2px;
-      width: 16px; height: 16px; border-radius: 50%;
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
       background: #fff;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
       transition: transform var(--dur-fast) var(--ease-out);
     }
-    .switch-label input:checked + .switch-track { background: var(--safe); }
-    .switch-label input:checked + .switch-track::after { transform: translateX(16px); }
-    .switch-label input:focus-visible + .switch-track {
+
+    .switch-label input:checked+.switch-track {
+      background: var(--safe);
+    }
+
+    .switch-label input:checked+.switch-track::after {
+      transform: translateX(16px);
+    }
+
+    .switch-label input:focus-visible+.switch-track {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
-    .switches-row { display: flex; gap: 14px; flex-wrap: wrap; padding-top: 8px; }
+
+    .switches-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+    }
+
     .switches-row--boxed {
       padding: 12px;
       background: var(--bg);
@@ -120,77 +241,134 @@
       border-radius: var(--radius-sm);
     }
 
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
     .chip {
-      display: inline-flex; align-items: center; gap: 5px;
-      height: 32px; padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-1);
       color: var(--text-secondary);
-      font-family: inherit; font-size: var(--text-xs); font-weight: 600;
+      font-family: inherit;
+      font-size: var(--text-xs);
+      font-weight: 600;
       cursor: pointer;
       transition: background-color var(--dur-fast) var(--ease-out),
-                  border-color var(--dur-fast) var(--ease-out),
-                  color var(--dur-fast) var(--ease-out),
-                  transform var(--dur-press) var(--ease-out);
+        border-color var(--dur-fast) var(--ease-out),
+        color var(--dur-fast) var(--ease-out),
+        transform var(--dur-press) var(--ease-out);
     }
-    .chip:hover { background: var(--surface-3); }
-    .chip:active { transform: scale(0.97); }
+
+    .chip:hover {
+      background: var(--surface-3);
+    }
+
+    .chip:active {
+      transform: scale(0.97);
+    }
+
     .chip.is-active {
       background: var(--accent-soft);
       border-color: var(--accent-border);
       color: var(--accent-text);
     }
 
-    .dynamic-list { display: flex; flex-direction: column; gap: 12px; }
+    .dynamic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
     .list-card {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 14px;
-      display: flex; flex-direction: column; gap: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       scroll-margin-top: 90px;
     }
+
     .list-card-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
+
     .list-card-title {
-      font-size: var(--text-xs); font-weight: 800;
-      text-transform: uppercase; letter-spacing: 0.06em;
+      font-size: var(--text-xs);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--text-muted);
     }
+
     .btn-remove-item {
-      display: inline-flex; align-items: center; gap: 4px;
-      height: 28px; padding: 0 8px;
-      border-radius: 7px; border: 1px solid var(--accent-border);
-      background: var(--accent-soft); color: var(--accent-text);
-      font-family: inherit; font-size: 11px; font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 7px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
       transition: background-color var(--dur-fast) var(--ease-out);
     }
-    .btn-remove-item:hover { background: var(--accent-soft-hover); }
-    .btn-remove-item svg { width: 12px; height: 12px; }
+
+    .btn-remove-item:hover {
+      background: var(--accent-soft-hover);
+    }
+
+    .btn-remove-item svg {
+      width: 12px;
+      height: 12px;
+    }
 
     .btn-add-item {
-      width: 100%; height: 40px;
+      width: 100%;
+      height: 40px;
       border-radius: var(--radius-sm);
       border: 1.5px dashed var(--border-strong);
       background: transparent;
       color: var(--text-secondary);
-      font-family: inherit; font-size: var(--text-sm); font-weight: 600;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       cursor: pointer;
       transition: border-color var(--dur-fast) var(--ease-out),
-                  background-color var(--dur-fast) var(--ease-out),
-                  color var(--dur-fast) var(--ease-out);
+        background-color var(--dur-fast) var(--ease-out),
+        color var(--dur-fast) var(--ease-out);
     }
+
     .btn-add-item:hover {
       border-color: var(--accent-border);
       background: var(--accent-soft);
       color: var(--accent-text);
     }
-    .btn-add-item svg { width: 15px; height: 15px; }
+
+    .btn-add-item svg {
+      width: 15px;
+      height: 15px;
+    }
 
     .empty-hint {
       border: 1.5px dashed var(--border-strong);
@@ -203,7 +381,9 @@
     }
 
     .save-bar {
-      position: sticky; bottom: 16px; z-index: 20;
+      position: sticky;
+      bottom: 16px;
+      z-index: 20;
       background: rgba(255, 255, 255, 0.92);
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
@@ -211,98 +391,265 @@
       border-radius: var(--radius-lg);
       padding: 12px;
       box-shadow: var(--shadow-md);
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; flex-wrap: wrap;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .save-bar-text { font-size: var(--text-xs); color: var(--text-muted); }
-    .save-bar-text.is-dirty { color: var(--accent-text); font-weight: 600; }
+
+    .save-bar-text {
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+    }
+
+    .save-bar-text.is-dirty {
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
     .inline-error {
-      margin-top: 8px; font-size: var(--text-sm); font-weight: 600;
-      color: var(--accent-text); min-height: 20px;
+      margin-top: 8px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent-text);
+      min-height: 20px;
     }
 
     /* ===== Pré-visualização (phone) ===== */
-    .preview-col { position: sticky; top: 84px; }
+    .preview-col {
+      position: sticky;
+      top: 84px;
+    }
+
     .preview-card {
       background: var(--surface-1);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       padding: 18px;
       box-shadow: var(--shadow-md);
-      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
     }
+
     .preview-head {
-      width: 100%; display: flex; align-items: center; justify-content: space-between;
-      font-size: var(--text-xs); color: var(--text-muted); font-weight: 600;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      font-weight: 600;
     }
-    .preview-head strong { color: var(--text); }
+
+    .preview-head strong {
+      color: var(--text);
+    }
 
     .phone {
       position: relative;
-      width: 280px; height: 560px;
+      width: 280px;
+      height: 560px;
       border-radius: 40px;
       background: #000;
       border: 9px solid #1c1c1f;
-      box-shadow: 0 0 0 1px rgba(255,255,255,0.09), var(--shadow-lg);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), var(--shadow-lg);
       overflow: hidden;
       flex-shrink: 0;
     }
-    .phone--modal { width: 260px; height: min(520px, 68dvh); }
+
+    .phone--modal {
+      width: 260px;
+      height: min(520px, 68dvh);
+    }
+
     .phone-notch {
-      position: absolute; top: 0; left: 50%;
+      position: absolute;
+      top: 0;
+      left: 50%;
       transform: translateX(-50%);
-      width: 96px; height: 20px;
+      width: 96px;
+      height: 20px;
       background: #1c1c1f;
       border-radius: 0 0 12px 12px;
       z-index: 6;
     }
+
     .phone-screen.em-page {
-      position: absolute; inset: 0;
+      position: absolute;
+      inset: 0;
       border-radius: 31px;
       overflow-y: auto;
       overscroll-behavior: contain;
       padding: 8px;
     }
+
     /* Ajustes de escala só dentro do celular de preview */
-    .phone-screen.em-page--preview .shell { border-radius: 18px; box-shadow: var(--shadow-md); }
-    .em-page--preview .hero { padding: 20px 12px 16px; }
-    .em-page--preview .avatar { width: 76px; height: 76px; font-size: 1.9rem; margin-bottom: 8px; }
-    .em-page--preview .hero h1 { font-size: 1.45rem; }
-    .em-page--preview .hero .sub { font-size: 0.78rem; }
-    .em-page--preview .tiles { gap: 4px; margin-top: 12px; }
-    .em-page--preview .tile { padding: 7px 4px; }
-    .em-page--preview .tile-label { font-size: 0.52rem; }
-    .em-page--preview .tile-value { font-size: 0.82rem; }
-    .em-page--preview .section { padding: 12px; }
-    .em-page--preview .section-head h2 { font-size: 0.82rem; }
-    .em-page--preview .section-icon { width: 26px; height: 26px; border-radius: 8px; }
-    .em-page--preview .section-icon svg { width: 13px; height: 13px; }
-    .em-page--preview .contact-card { padding: 10px; gap: 8px; margin-bottom: 8px; }
-    .em-page--preview .contact-avatar { width: 32px; height: 32px; font-size: 0.85rem; }
-    .em-page--preview .contact-info strong { font-size: 0.82rem; }
-    .em-page--preview .contact-info span { font-size: 0.74rem; }
-    .em-page--preview .contact-actions { gap: 6px; }
-    .em-page--preview .btn-call, .em-page--preview .btn-wa { min-height: 34px; font-size: 0.72rem; padding: 0 6px; gap: 4px; }
-    .em-page--preview .btn-call svg, .em-page--preview .btn-wa svg { width: 13px; height: 13px; }
-    .em-page--preview .alert-card { padding: 9px 10px; gap: 8px; margin-bottom: 8px; }
-    .em-page--preview .alert-icon { width: 32px; height: 32px; font-size: 0.95rem; border-radius: 8px; }
-    .em-page--preview .alert-body strong { font-size: 0.78rem; }
-    .em-page--preview .alert-body span { font-size: 0.74rem; }
-    .em-page--preview .warn-text { font-size: 0.7rem; }
-    .em-page--preview .final-box { margin: 10px 12px 0; padding: 12px; font-size: 0.76rem; }
-    .em-page--preview .foot { padding: 10px 8px 12px; font-size: 0.6rem; }
-    .em-page--preview .action-bar { padding: 9px 10px; font-size: 0.72rem; }
+    .phone-screen.em-page--preview .shell {
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .em-page--preview .hero {
+      padding: 20px 12px 16px;
+    }
+
+    .em-page--preview .avatar {
+      width: 76px;
+      height: 76px;
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+    }
+
+    .em-page--preview .hero h1 {
+      font-size: 1.45rem;
+    }
+
+    .em-page--preview .hero .sub {
+      font-size: 0.78rem;
+    }
+
+    .em-page--preview .tiles {
+      gap: 4px;
+      margin-top: 12px;
+    }
+
+    .em-page--preview .tile {
+      padding: 7px 4px;
+    }
+
+    .em-page--preview .tile-label {
+      font-size: 0.52rem;
+    }
+
+    .em-page--preview .tile-value {
+      font-size: 0.82rem;
+    }
+
+    .em-page--preview .section {
+      padding: 12px;
+    }
+
+    .em-page--preview .section-head h2 {
+      font-size: 0.82rem;
+    }
+
+    .em-page--preview .section-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+    }
+
+    .em-page--preview .section-icon svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .em-page--preview .contact-card {
+      padding: 10px;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .em-page--preview .contact-avatar {
+      width: 32px;
+      height: 32px;
+      font-size: 0.85rem;
+    }
+
+    .em-page--preview .contact-info strong {
+      font-size: 0.82rem;
+    }
+
+    .em-page--preview .contact-info span {
+      font-size: 0.74rem;
+    }
+
+    .em-page--preview .contact-actions {
+      gap: 6px;
+    }
+
+    .em-page--preview .btn-call,
+    .em-page--preview .btn-wa {
+      min-height: 34px;
+      font-size: 0.72rem;
+      padding: 0 6px;
+      gap: 4px;
+    }
+
+    .em-page--preview .btn-call svg,
+    .em-page--preview .btn-wa svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .em-page--preview .alert-card {
+      padding: 9px 10px;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .em-page--preview .alert-icon {
+      width: 32px;
+      height: 32px;
+      font-size: 0.95rem;
+      border-radius: 8px;
+    }
+
+    .em-page--preview .alert-body strong {
+      font-size: 0.78rem;
+    }
+
+    .em-page--preview .alert-body span {
+      font-size: 0.74rem;
+    }
+
+    .em-page--preview .warn-text {
+      font-size: 0.7rem;
+    }
+
+    .em-page--preview .final-box {
+      margin: 10px 12px 0;
+      padding: 12px;
+      font-size: 0.76rem;
+    }
+
+    .em-page--preview .foot {
+      padding: 10px 8px 12px;
+      font-size: 0.6rem;
+    }
+
+    .em-page--preview .action-bar {
+      padding: 9px 10px;
+      font-size: 0.72rem;
+    }
 
     /* ===== Modais ===== */
-    .success-card { max-width: 480px; width: 100%; text-align: center; }
-    .success-icon {
-      width: 56px; height: 56px; border-radius: 16px;
-      margin: 0 auto 12px;
-      background: var(--safe-soft); border: 1px solid var(--safe-border);
-      color: var(--safe-bright);
-      display: grid; place-items: center;
+    .success-card {
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
     }
-    .success-icon svg { width: 26px; height: 26px; }
+
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      margin: 0 auto 12px;
+      background: var(--safe-soft);
+      border: 1px solid var(--safe-border);
+      color: var(--safe-bright);
+      display: grid;
+      place-items: center;
+    }
+
+    .success-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
     .success-url {
       margin: 12px 0;
       padding: 10px 12px;
@@ -315,12 +662,26 @@
       word-break: break-all;
       text-align: left;
     }
-    .success-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
-    .success-row { display: flex; gap: 8px; }
-    .success-row .btn { flex: 1; }
+
+    .success-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .success-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .success-row .btn {
+      flex: 1;
+    }
 
     .modal-card {
-      width: 100%; max-width: 460px;
+      width: 100%;
+      max-width: 460px;
       background: var(--surface-1);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
@@ -332,58 +693,136 @@
       max-height: calc(100dvh - 32px);
       overflow-y: auto;
     }
-    .modal-backdrop.is-open .modal-card { transform: none; opacity: 1; }
-    .modal-head {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 14px;
+
+    .modal-backdrop.is-open .modal-card {
+      transform: none;
+      opacity: 1;
     }
-    .modal-head h3 { font-size: 1.05rem; font-weight: 800; }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
     .modal-close {
-      width: 32px; height: 32px; border-radius: 50%;
-      border: 1px solid var(--border); background: var(--surface-3);
-      color: var(--text-muted); display: grid; place-items: center; cursor: pointer;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-3);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
       flex-shrink: 0;
     }
-    .modal-close:hover { background: var(--surface-4); color: var(--text); }
-    .modal-close svg { width: 15px; height: 15px; }
-    .qr-box {
-      background: #fff; border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 12px;
-      display: inline-flex; justify-content: center; margin: 6px auto 10px;
+
+    .modal-close:hover {
+      background: var(--surface-4);
+      color: var(--text);
     }
-    .qr-box img { width: 210px; height: 210px; image-rendering: pixelated; }
+
+    .modal-close svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .qr-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: inline-flex;
+      justify-content: center;
+      margin: 6px auto 10px;
+    }
+
+    .qr-box img {
+      width: 210px;
+      height: 210px;
+      image-rendering: pixelated;
+    }
 
     .toast {
-      position: fixed; left: 50%; bottom: 24px;
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
       transform: translate(-50%, 12px);
-      background: var(--text); color: var(--bg);
-      padding: 10px 16px; border-radius: var(--radius-pill);
-      font-size: var(--text-sm); font-weight: 600;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-size: var(--text-sm);
+      font-weight: 600;
       box-shadow: var(--shadow-md);
-      opacity: 0; pointer-events: none;
+      opacity: 0;
+      pointer-events: none;
       transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
       z-index: var(--z-toast);
     }
-    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
 
     @media (max-width: 920px) {
-      .builder-grid { grid-template-columns: 1fr; }
-      .preview-col { display: none; }
-      .preview-mobile-btn { display: inline-flex; }
+      .builder-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .preview-col {
+        display: none;
+      }
+
+      .preview-mobile-btn {
+        display: inline-flex;
+      }
     }
+
     @media (max-width: 560px) {
-      .grid-2 { grid-template-columns: 1fr; }
-      .nav-title-wrap span { display: none; }
-      .save-bar { bottom: 8px; }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-title-wrap span {
+        display: none;
+      }
+
+      .save-bar {
+        bottom: 8px;
+      }
     }
+
     @media (prefers-reduced-motion: reduce) {
-      .modal-card, .toast, .switch-track::after { transition-duration: 100ms !important; }
+
+      .modal-card,
+      .toast,
+      .switch-track::after {
+        transition-duration: 100ms !important;
+      }
     }
+
     @media (prefers-reduced-transparency: reduce) {
-      .site-nav, .save-bar { background: var(--surface-1); backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+      .site-nav,
+      .save-bar {
+        background: var(--surface-1);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
     }
   </style>
 </head>
+
 <body>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
@@ -391,7 +830,11 @@
     <div class="container nav-inner">
       <div class="nav-left">
         <a class="back-link" href="painel.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
           Painel
         </a>
         <div class="nav-title-wrap">
@@ -399,7 +842,8 @@
           <span id="pageSub">Preencha os dados que aparecerão no chaveiro NFC</span>
         </div>
       </div>
-      <button class="btn btn-secondary btn-sm preview-mobile-btn" type="button" onclick="abrirPreviewMobile()">Prévia</button>
+      <button class="btn btn-secondary btn-sm preview-mobile-btn" type="button"
+        onclick="abrirPreviewMobile()">Prévia</button>
     </div>
   </header>
 
@@ -414,7 +858,11 @@
             <div class="card-top">
               <div class="card-title">
                 <span class="card-title-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
                 </span>
                 Identificação
               </div>
@@ -423,7 +871,8 @@
             <div class="grid-2">
               <div class="field">
                 <label class="field-label" for="name">Nome completo</label>
-                <input type="text" id="name" class="input" placeholder="Ex.: Beatriz de Oliveira Veiga" autocomplete="name">
+                <input type="text" id="name" class="input" placeholder="Ex.: Beatriz de Oliveira Veiga"
+                  autocomplete="name">
               </div>
               <div class="field">
                 <label class="field-label" for="initial">Inicial (avatar)</label>
@@ -455,14 +904,17 @@
 
             <div class="field">
               <label class="field-label" for="callMessage">Mensagem principal</label>
-              <textarea id="callMessage" class="textarea" rows="2">Se esta mochila foi encontrada, ligue para os pais agora.</textarea>
+              <textarea id="callMessage" class="textarea"
+                rows="2">Se esta mochila foi encontrada, ligue para os pais agora.</textarea>
             </div>
 
             <div class="field">
               <span class="field-label">Exibir no topo da página</span>
               <div class="switches-row">
-                <label class="switch-label"><input type="checkbox" id="showAge" checked><span class="switch-track"></span>Idade</label>
-                <label class="switch-label"><input type="checkbox" id="showBlood" checked><span class="switch-track"></span>Tipo sanguíneo</label>
+                <label class="switch-label"><input type="checkbox" id="showAge" checked><span
+                    class="switch-track"></span>Idade</label>
+                <label class="switch-label"><input type="checkbox" id="showBlood" checked><span
+                    class="switch-track"></span>Tipo sanguíneo</label>
               </div>
             </div>
           </section>
@@ -472,7 +924,11 @@
             <div class="card-top">
               <div class="card-title">
                 <span class="card-title-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="1" y="4" width="22" height="16" rx="2" />
+                    <line x1="1" y1="10" x2="23" y2="10" />
+                  </svg>
                 </span>
                 Plano de saúde
               </div>
@@ -495,15 +951,18 @@
               </div>
               <div class="field">
                 <label class="field-label" for="planText">Observação (opcional)</label>
-                <input type="text" id="planText" class="input" placeholder="Ex.: Carteirinha na mochila — número com os pais">
+                <input type="text" id="planText" class="input"
+                  placeholder="Ex.: Carteirinha na mochila — número com os pais">
               </div>
             </div>
 
             <div class="field">
               <span class="field-label">Onde exibir</span>
               <div class="switches-row switches-row--boxed">
-                <label class="switch-label"><input type="checkbox" id="showPlan" checked><span class="switch-track"></span>Mostrar no topo (tile)</label>
-                <label class="switch-label"><input type="checkbox" id="planShow" checked><span class="switch-track"></span>Mostrar seção detalhada</label>
+                <label class="switch-label"><input type="checkbox" id="showPlan" checked><span
+                    class="switch-track"></span>Mostrar no topo (tile)</label>
+                <label class="switch-label"><input type="checkbox" id="planShow" checked><span
+                    class="switch-track"></span>Mostrar seção detalhada</label>
               </div>
             </div>
           </section>
@@ -513,14 +972,22 @@
             <div class="card-top">
               <div class="card-title">
                 <span class="card-title-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
                 </span>
                 Contatos dos pais
               </div>
             </div>
             <div id="contactsList" class="dynamic-list"></div>
             <button type="button" class="btn-add-item" id="btnAddContact">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
               Adicionar contato
             </button>
           </section>
@@ -530,15 +997,26 @@
             <div class="card-top">
               <div class="card-title">
                 <span class="card-title-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path
+                      d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
                 </span>
                 Alergias — não oferecer
               </div>
-              <label class="switch-label"><input type="checkbox" id="allergiesShow" checked><span class="switch-track"></span>Mostrar</label>
+              <label class="switch-label"><input type="checkbox" id="allergiesShow" checked><span
+                  class="switch-track"></span>Mostrar</label>
             </div>
             <div id="allergiesList" class="dynamic-list"></div>
             <button type="button" class="btn-add-item" id="btnAddAllergy">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
               Adicionar alergia
             </button>
           </section>
@@ -548,20 +1026,30 @@
             <div class="card-top">
               <div class="card-title">
                 <span class="card-title-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20.5 3.5 13.5a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7z"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M10.5 20.5 3.5 13.5a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7z" />
+                    <line x1="8.5" y1="8.5" x2="15.5" y2="15.5" />
+                  </svg>
                 </span>
                 Medicamentos de uso contínuo
               </div>
-              <label class="switch-label"><input type="checkbox" id="medsShow" checked><span class="switch-track"></span>Mostrar</label>
+              <label class="switch-label"><input type="checkbox" id="medsShow" checked><span
+                  class="switch-track"></span>Mostrar</label>
             </div>
             <div id="medsList" class="dynamic-list"></div>
             <button type="button" class="btn-add-item" id="btnAddMed">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
               Adicionar medicamento
             </button>
             <div class="field">
               <label class="field-label" for="medsWarning">Aviso de segurança</label>
-              <input type="text" id="medsWarning" class="input" value="Não administrar sem orientação dos pais ou médica.">
+              <input type="text" id="medsWarning" class="input"
+                value="Não administrar sem orientação dos pais ou médica.">
             </div>
           </section>
 
@@ -570,11 +1058,16 @@
             <div class="card-top">
               <div class="card-title">
                 <span class="card-title-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                  </svg>
                 </span>
                 Condição de saúde
               </div>
-              <label class="switch-label"><input type="checkbox" id="condShow" checked><span class="switch-track"></span>Mostrar</label>
+              <label class="switch-label"><input type="checkbox" id="condShow" checked><span
+                  class="switch-track"></span>Mostrar</label>
             </div>
             <div class="field">
               <label class="field-label" for="condTitle">Título</label>
@@ -582,7 +1075,8 @@
             </div>
             <div class="field">
               <label class="field-label" for="condText">Descrição</label>
-              <textarea id="condText" class="textarea" rows="2" placeholder="Uso de bombinha conforme necessidade."></textarea>
+              <textarea id="condText" class="textarea" rows="2"
+                placeholder="Uso de bombinha conforme necessidade."></textarea>
             </div>
           </section>
 
@@ -591,11 +1085,15 @@
             <div class="card-top">
               <div class="card-title">
                 <span class="card-title-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
                 </span>
                 Como ajudar a criança
               </div>
-              <label class="switch-label"><input type="checkbox" id="commShow" checked><span class="switch-track"></span>Mostrar</label>
+              <label class="switch-label"><input type="checkbox" id="commShow" checked><span
+                  class="switch-track"></span>Mostrar</label>
             </div>
             <div class="field">
               <label class="field-label" for="commTitle">Título</label>
@@ -603,9 +1101,36 @@
             </div>
             <div class="field">
               <label class="field-label" for="commText">Descrição</label>
-              <textarea id="commText" class="textarea" rows="2" placeholder="Pode ficar tímido com estranhos — fale com calma."></textarea>
+              <textarea id="commText" class="textarea" rows="2"
+                placeholder="Pode ficar tímido com estranhos — fale com calma."></textarea>
             </div>
           </section>
+
+
+          <section class="form-card" id="linkCard" style="display:none;">
+            <div class="card-top">
+              <div class="card-title">
+                <span class="card-title-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                  </svg>
+                </span>
+                Link da página pública
+              </div>
+            </div>
+            <p class="field-hint" style="margin:0;">Este é o endereço gravado no chaveiro NFC ou impresso no QR Code.
+            </p>
+            <div
+              style="display:flex; gap:8px; align-items:center; background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); padding:8px 8px 8px 12px;">
+              <span id="publicLinkText"
+                style="flex:1; font-family:var(--font-mono); font-size:0.78rem; color:var(--text-muted); word-break:break-all; line-height:1.35;">—</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnCopyPublicLink">Copiar</button>
+            </div>
+          </section>
+
+
 
           <div class="save-bar">
             <div class="save-bar-text" id="saveHint">Tudo salvo — você pode editar depois.</div>
@@ -637,12 +1162,17 @@
   </main>
 
   <!-- Modal Prévia Mobile -->
-  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle" aria-hidden="true">
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle"
+    aria-hidden="true">
     <div class="modal-card" style="max-width: 340px;">
       <div class="modal-head">
         <h3 id="previewModalTitle">Pré-visualização</h3>
         <button class="modal-close" type="button" onclick="fecharPreviewMobile()" aria-label="Fechar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
         </button>
       </div>
       <div class="phone phone--modal" style="margin:0 auto;">
@@ -653,18 +1183,28 @@
   </div>
 
   <!-- Modal Sucesso -->
-  <div class="modal-backdrop" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle" aria-hidden="true">
+  <div class="modal-backdrop" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle"
+    aria-hidden="true">
     <div class="modal-card success-card">
       <div class="modal-head">
         <h3 id="successTitle">Perfil salvo</h3>
         <button class="modal-close" type="button" onclick="fecharSucesso()" aria-label="Fechar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
         </button>
       </div>
       <div class="success-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+          <polyline points="22 4 12 14.01 9 11.01" />
+        </svg>
       </div>
-      <p style="font-size:var(--text-sm); color:var(--text-muted);">A página de emergência já está pronta para ser gravada no chaveiro NFC ou impressa em QR Code.</p>
+      <p style="font-size:var(--text-sm); color:var(--text-muted);">A página de emergência já está pronta para ser
+        gravada no chaveiro NFC ou impressa em QR Code.</p>
       <div class="success-url" id="successUrl"></div>
       <div class="success-actions">
         <div class="success-row">
@@ -685,10 +1225,15 @@
       <div class="modal-head">
         <h3 id="qrTitle">QR Code</h3>
         <button class="modal-close" type="button" onclick="fecharQR()" aria-label="Fechar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
         </button>
       </div>
-      <p style="font-size:var(--text-sm); color:var(--text-muted); margin-bottom:10px;">Escaneie ou imprima como plano B para celulares sem NFC.</p>
+      <p style="font-size:var(--text-sm); color:var(--text-muted); margin-bottom:10px;">Escaneie ou imprima como plano B
+        para celulares sem NFC.</p>
       <div class="qr-box"><img id="qrImage" alt="QR Code"></div>
       <div class="success-url" id="qrUrlText" style="text-align:center;"></div>
       <button class="btn btn-secondary" type="button" style="width:100%;" onclick="baixarQR()">Baixar PNG</button>
@@ -800,7 +1345,7 @@
 
     function escapeHtml(s) {
       return String(s ?? '').replace(/[&<>"']/g, function (c) {
-        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
       });
     }
 
@@ -833,7 +1378,7 @@
       const nome = els.name.value.trim();
       if (!nome) { els.initial.value = ''; return; }
       const partes = nome.split(/\s+/).filter(function (p) {
-        return !['de','da','do','dos','das','e'].includes(p.toLowerCase());
+        return !['de', 'da', 'do', 'dos', 'das', 'e'].includes(p.toLowerCase());
       });
       if (!partes.length) return;
       const primeira = partes[0][0].toUpperCase();
@@ -897,16 +1442,16 @@
       el.className = 'list-card';
       el.innerHTML =
         '<div class="list-card-head">' +
-          '<span class="list-card-title">Contato</span>' +
-          '<button type="button" class="btn-remove-item" aria-label="Remover contato">' + ICON_X + ' Remover</button>' +
+        '<span class="list-card-title">Contato</span>' +
+        '<button type="button" class="btn-remove-item" aria-label="Remover contato">' + ICON_X + ' Remover</button>' +
         '</div>' +
         '<div class="grid-2">' +
-          '<div class="field"><label class="field-label">Papel</label><input type="text" class="input c-role" aria-label="Papel do contato" placeholder="Mãe / Pai" value="' + escapeHtml(data.role || '') + '"></div>' +
-          '<div class="field"><label class="field-label">Nome</label><input type="text" class="input c-name" aria-label="Nome do contato" placeholder="Maria" value="' + escapeHtml(data.name || '') + '"></div>' +
+        '<div class="field"><label class="field-label">Papel</label><input type="text" class="input c-role" aria-label="Papel do contato" placeholder="Mãe / Pai" value="' + escapeHtml(data.role || '') + '"></div>' +
+        '<div class="field"><label class="field-label">Nome</label><input type="text" class="input c-name" aria-label="Nome do contato" placeholder="Maria" value="' + escapeHtml(data.name || '') + '"></div>' +
         '</div>' +
         '<div class="field"><label class="field-label">Telefone (com DDD)</label><input type="tel" class="input c-phone" aria-label="Telefone do contato" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-1111" value="' + escapeHtml(data.phone || '') + '"></div>' +
         '<div style="display:flex; gap:14px; flex-wrap:wrap;">' +
-          '<label class="switch-label"><input type="checkbox" class="c-wa"' + (data.whatsapp !== false ? ' checked' : '') + '><span class="switch-track"></span>Mostrar WhatsApp</label>' +
+        '<label class="switch-label"><input type="checkbox" class="c-wa"' + (data.whatsapp !== false ? ' checked' : '') + '><span class="switch-track"></span>Mostrar WhatsApp</label>' +
         '</div>';
 
       const phoneInput = el.querySelector('.c-phone');
@@ -934,8 +1479,8 @@
       el.className = 'list-card';
       el.innerHTML =
         '<div class="list-card-head">' +
-          '<span class="list-card-title">Alergia</span>' +
-          '<button type="button" class="btn-remove-item" aria-label="Remover alergia">' + ICON_X + ' Remover</button>' +
+        '<span class="list-card-title">Alergia</span>' +
+        '<button type="button" class="btn-remove-item" aria-label="Remover alergia">' + ICON_X + ' Remover</button>' +
         '</div>' +
         '<div class="field"><span class="field-label">Tipo</span><div class="chips-slot"></div><input type="hidden" class="a-icon" value="' + escapeHtml(iconValue) + '"></div>' +
         '<div class="field"><label class="field-label">Título</label><input type="text" class="input a-title" aria-label="Título da alergia" placeholder="Ex.: Alergia grave a amendoim" value="' + escapeHtml(data.title || '') + '"></div>' +
@@ -965,8 +1510,8 @@
       el.className = 'list-card';
       el.innerHTML =
         '<div class="list-card-head">' +
-          '<span class="list-card-title">Medicamento</span>' +
-          '<button type="button" class="btn-remove-item" aria-label="Remover medicamento">' + ICON_X + ' Remover</button>' +
+        '<span class="list-card-title">Medicamento</span>' +
+        '<button type="button" class="btn-remove-item" aria-label="Remover medicamento">' + ICON_X + ' Remover</button>' +
         '</div>' +
         '<div class="field"><span class="field-label">Tipo</span><div class="chips-slot"></div><input type="hidden" class="m-icon" value="' + escapeHtml(iconValue) + '"></div>' +
         '<div class="field"><label class="field-label">Nome</label><input type="text" class="input m-title" aria-label="Nome do medicamento" placeholder="Salbutamol" value="' + escapeHtml(data.title || '') + '"></div>' +
@@ -1117,11 +1662,11 @@
             const num = c.phone ? '<span>' + escapeHtml(c.phone) + '</span>' : '';
             return '<div class="contact-card">' +
               '<div class="contact-top">' +
-                '<div class="contact-avatar" aria-hidden="true">' + escapeHtml(ini) + '</div>' +
-                '<div class="contact-info"><strong>' + escapeHtml(label) + '</strong>' + num + '</div>' +
+              '<div class="contact-avatar" aria-hidden="true">' + escapeHtml(ini) + '</div>' +
+              '<div class="contact-info"><strong>' + escapeHtml(label) + '</strong>' + num + '</div>' +
               '</div>' + actions + '</div>';
           }).join('') +
-        '</section>';
+          '</section>';
       }
 
       const allergiesItems = (cfg.allergies && cfg.allergies.show !== false) ? (cfg.allergies.items || []) : [];
@@ -1133,9 +1678,9 @@
             return '<div class="alert-card alert-red">' +
               '<div class="alert-icon" aria-hidden="true">' + escapeHtml(a.icon || '⚠️') + '</div>' +
               '<div class="alert-body"><strong>' + escapeHtml(a.title || 'Alergia') + '</strong><span>' + escapeHtml(a.text || '') + '</span></div>' +
-            '</div>';
+              '</div>';
           }).join('') +
-        '</section>';
+          '</section>';
       }
 
       const medsItems = (cfg.medications && cfg.medications.show !== false) ? (cfg.medications.items || []) : [];
@@ -1149,9 +1694,9 @@
             return '<div class="alert-card alert-orange">' +
               '<div class="alert-icon" aria-hidden="true">' + escapeHtml(m.icon || '💊') + '</div>' +
               '<div class="alert-body"><strong>' + escapeHtml(m.title || '') + '</strong><span>' + escapeHtml(m.text || '') + '</span></div>' +
-            '</div>';
+              '</div>';
           }).join('') + warn +
-        '</section>';
+          '</section>';
       }
 
       let conditionHTML = '';
@@ -1159,7 +1704,7 @@
         conditionHTML = '<section class="section">' +
           emSectionHead('heart', 'purple', 'Condição de saúde') +
           '<div class="alert-card alert-purple"><div class="alert-body"><strong>' + escapeHtml(cfg.condition.title) + '</strong><span>' + escapeHtml(cfg.condition.text || '') + '</span></div></div>' +
-        '</section>';
+          '</section>';
       }
 
       let commHTML = '';
@@ -1167,7 +1712,7 @@
         commHTML = '<section class="section">' +
           emSectionHead('chat', 'blue', 'Como ajudar a criança') +
           '<div class="alert-card alert-blue"><div class="alert-body"><strong>' + escapeHtml(cfg.communication.title) + '</strong><span>' + escapeHtml(cfg.communication.text || '') + '</span></div></div>' +
-        '</section>';
+          '</section>';
       }
 
       let planHTML = '';
@@ -1176,7 +1721,7 @@
         planHTML = '<section class="section">' +
           emSectionHead('card', 'blue', 'Plano de saúde') +
           '<div class="alert-card alert-blue"><div class="alert-body"><strong>' + escapeHtml(planDetailName) + '</strong><span>' + escapeHtml(cfg.healthPlan.text || '') + '</span></div></div>' +
-        '</section>';
+          '</section>';
       }
 
       const callMessage = child.callMessage || 'Se esta mochila foi encontrada, ligue para os pais agora.';
@@ -1191,11 +1736,11 @@
       return '<div class="shell">' +
         lostBanner +
         '<section class="' + heroClass + '">' +
-          '<div class="sos-pill">SOS</div>' +
-          '<div class="avatar" aria-hidden="true">' + escapeHtml(initial) + '</div>' +
-          '<h1>' + escapeHtml(name) + '</h1>' +
-          '<p class="sub">' + escapeHtml(callMessage) + '</p>' +
-          (tiles ? '<div class="tiles">' + tiles + '</div>' : '') +
+        '<div class="sos-pill">SOS</div>' +
+        '<div class="avatar" aria-hidden="true">' + escapeHtml(initial) + '</div>' +
+        '<h1>' + escapeHtml(name) + '</h1>' +
+        '<p class="sub">' + escapeHtml(callMessage) + '</p>' +
+        (tiles ? '<div class="tiles">' + tiles + '</div>' : '') +
         '</section>' +
         actionBar +
         contactsHTML +
@@ -1206,7 +1751,7 @@
         planHTML +
         '<div class="final-box">Se a criança estiver sozinha, <strong>fique com ela</strong> e ligue para um dos contatos. Em emergência médica, acione o serviço local.</div>' +
         '<div class="foot">Página gerada pelo Zelo • Chaveiro NFC</div>' +
-      '</div>';
+        '</div>';
     }
 
     function renderPreview() {
@@ -1304,6 +1849,33 @@
       els.planSelect.value = value;
     }
 
+
+    function updateLinkCard() {
+      const linkCard = document.getElementById('linkCard');
+      const linkText = document.getElementById('publicLinkText');
+      const btnCopy = document.getElementById('btnCopyPublicLink');
+      if (!linkCard || !linkText || !btnCopy) return;
+
+      if (!editingId) {
+        linkCard.style.display = 'none';
+        return;
+      }
+
+      const publicLink = location.origin + '/emergencia.html?id=' + editingId;
+      linkCard.style.display = '';
+      linkText.textContent = publicLink;
+
+      btnCopy.onclick = async function () {
+        try {
+          await navigator.clipboard.writeText(publicLink);
+          showToast('Link copiado!');
+        } catch {
+          showToast('Não foi possível copiar.');
+        }
+      };
+    }
+
+
     async function init() {
       const today = new Date();
       const localMax = today.getFullYear() + '-' +
@@ -1321,6 +1893,8 @@
           const cfg = profile.data || {};
           const child = cfg.child || {};
           previewLost = Boolean(profile.is_lost);
+
+          updateLinkCard();
 
           els.name.value = child.name || '';
           els.initial.value = child.initial || '';
@@ -1369,6 +1943,7 @@
         updateEmptyStates();
         renderPreview();
         setDirty(false);
+        updateLinkCard();
       }
     }
 
@@ -1377,8 +1952,8 @@
       renderPreview();
     });
 
-    ['initial','birthDate','blood','callMessage','planText','medsWarning',
-     'condTitle','condText','commTitle','commText'
+    ['initial', 'birthDate', 'blood', 'callMessage', 'planText', 'medsWarning',
+      'condTitle', 'condText', 'commTitle', 'commText'
     ].forEach(function (id) {
       const el = document.getElementById(id);
       if (!el) return;
@@ -1386,7 +1961,7 @@
       el.addEventListener('change', renderPreview);
     });
 
-    ['showAge','showBlood','showPlan','planShow','allergiesShow','medsShow','condShow','commShow'].forEach(function (id) {
+    ['showAge', 'showBlood', 'showPlan', 'planShow', 'allergiesShow', 'medsShow', 'condShow', 'commShow'].forEach(function (id) {
       const el = document.getElementById(id);
       if (el) el.addEventListener('change', renderPreview);
     });
@@ -1447,6 +2022,7 @@
           els.pageTitle.textContent = 'Editar perfil';
           els.pageSub.textContent = 'Alterações atualizam a página pública na hora';
           els.saveBtn.textContent = 'Atualizar perfil';
+          updateLinkCard();
         }
 
         currentUrl = location.origin + '/emergencia.html?id=' + profile.id;
@@ -1463,4 +2039,5 @@
     init();
   </script>
 </body>
+
 </html>
