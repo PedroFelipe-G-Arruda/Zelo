@@ -50,184 +50,110 @@
     }
 
     .auth-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
     }
     .auth-brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--accent); color: #ffffff;
+      display: grid; place-items: center; flex-shrink: 0;
       box-shadow: 0 4px 14px rgba(220, 47, 61, 0.28);
     }
-    .auth-brand-icon svg {
-      width: 22px;
-      height: 22px;
-      color: #ffffff;
-      stroke: #ffffff;
-    }
-    .auth-brand-icon svg path {
-      stroke: #ffffff;
-    }
-    .auth-brand strong {
-      display: block;
-      font-size: 1.2rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-    .auth-brand span#authSubtitle {
-      display: block;
-      font-size: var(--text-xs);
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .auth-brand-icon svg { width: 22px; height: 22px; color: #fff; stroke: #fff; }
+    .auth-brand strong { display: block; font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+    .auth-brand span#authSubtitle { display: block; font-size: var(--text-xs); color: var(--text-muted); margin-top: 2px; }
 
     .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      padding: 4px;
-      background: var(--surface-3);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      padding: 4px; background: var(--surface-3);
+      border: 1px solid var(--border); border-radius: var(--radius-pill);
       margin-bottom: 18px;
     }
     .auth-tab {
-      height: 38px;
-      border: none;
-      background: transparent;
-      border-radius: var(--radius-pill);
-      font-family: inherit;
-      font-size: var(--text-sm);
-      font-weight: 700;
-      color: var(--text-secondary);
+      height: 38px; border: none; background: transparent;
+      border-radius: var(--radius-pill); font-family: inherit;
+      font-size: var(--text-sm); font-weight: 700; color: var(--text-secondary);
       cursor: pointer;
-      transition: background-color var(--dur-fast) var(--ease-out),
-                  color var(--dur-fast) var(--ease-out),
-                  box-shadow var(--dur-fast) var(--ease-out);
+      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
     }
     .auth-tab:hover { color: var(--text); }
-    .auth-tab.is-active {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: var(--shadow-accent);
-    }
+    .auth-tab.is-active { background: var(--accent); color: #fff; box-shadow: var(--shadow-accent); }
 
     .google-btn {
-      width: 100%;
-      min-height: 46px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+      width: 100%; min-height: 46px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
       font-weight: 700;
     }
     .google-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
 
     .auth-divider {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 18px 0;
-      font-size: var(--text-xs);
-      color: var(--text-muted);
-      font-weight: 600;
+      display: flex; align-items: center; gap: 12px;
+      margin: 18px 0; font-size: var(--text-xs);
+      color: var(--text-muted); font-weight: 600;
     }
-    .auth-divider::before,
-    .auth-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
+    .auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 
-    .auth-form {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .auth-form { display: flex; flex-direction: column; gap: 14px; }
 
     .password-wrap { position: relative; }
     .password-wrap .input { padding-right: 48px; }
     .password-toggle {
-      position: absolute;
-      right: 6px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 36px;
-      height: 36px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      display: grid;
-      place-items: center;
-      border-radius: 8px;
-      cursor: pointer;
+      position: absolute; right: 6px; top: 50%;
+      transform: translateY(-50%); width: 36px; height: 36px;
+      border: none; background: transparent; color: var(--text-muted);
+      display: grid; place-items: center; border-radius: 8px; cursor: pointer;
       transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
     }
     .password-toggle:hover { background: var(--hover); color: var(--text); }
     .password-toggle svg { width: 17px; height: 17px; }
 
-    .auth-row {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: -4px;
-    }
+    .auth-row { display: flex; justify-content: flex-end; margin-top: -4px; }
     .link-btn {
-      background: none;
-      border: none;
-      padding: 0;
-      color: var(--accent-text);
-      font-family: inherit;
-      font-size: var(--text-sm);
-      font-weight: 600;
-      cursor: pointer;
+      background: none; border: none; padding: 0;
+      color: var(--accent-text); font-family: inherit;
+      font-size: var(--text-sm); font-weight: 600; cursor: pointer;
     }
     .link-btn:hover { text-decoration: underline; }
     .link-btn:disabled { opacity: 0.6; cursor: wait; }
 
-    .auth-submit {
-      width: 100%;
-      min-height: 48px;
-      font-weight: 800;
-      margin-top: 4px;
-    }
+    .auth-submit { width: 100%; min-height: 48px; font-weight: 800; margin-top: 4px; }
     .auth-submit:disabled { opacity: 0.6; cursor: wait; }
 
     .auth-hint {
-      font-size: var(--text-xs);
-      color: var(--text-muted);
-      line-height: 1.5;
-      text-align: center;
+      font-size: var(--text-xs); color: var(--text-muted);
+      line-height: 1.5; text-align: center;
+    }
+
+    /* Consentimento LGPD */
+    .consent-label {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: var(--text-xs); color: var(--text-secondary);
+      line-height: 1.5; cursor: pointer;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-top: 4px;
+    }
+    .consent-label input[type="checkbox"] {
+      width: 18px; height: 18px; margin-top: 1px;
+      flex-shrink: 0; accent-color: var(--accent); cursor: pointer;
+    }
+    .consent-label input[type="checkbox"]:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
     }
 
     .form-msg {
-      min-height: 22px;
-      margin-top: 14px;
-      font-size: var(--text-sm);
-      font-weight: 600;
-      text-align: center;
-      color: var(--text-muted);
-      line-height: 1.45;
+      min-height: 22px; margin-top: 14px;
+      font-size: var(--text-sm); font-weight: 600;
+      text-align: center; color: var(--text-muted); line-height: 1.45;
     }
     .form-msg.is-err { color: var(--accent-text); }
     .form-msg.is-ok { color: var(--safe-bright); }
 
     .auth-back {
-      display: block;
-      text-align: center;
-      margin-top: 18px;
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color var(--dur-fast) var(--ease-out);
+      display: block; text-align: center; margin-top: 18px;
+      font-size: var(--text-sm); color: var(--text-muted);
+      text-decoration: none; transition: color var(--dur-fast) var(--ease-out);
     }
     .auth-back:hover { color: var(--text); }
 
@@ -235,7 +161,6 @@
       .auth-card { padding: 20px 16px; }
       .auth-brand strong { font-size: 1.1rem; }
     }
-
     @media (prefers-reduced-motion: reduce) {
       .auth-tab, .password-toggle, .auth-back { transition-duration: 100ms !important; }
     }
@@ -279,6 +204,7 @@
 
       <div class="auth-divider" id="dividerWrap"><span>ou use seu e-mail</span></div>
 
+      <!-- FORM LOGIN -->
       <form id="loginForm" class="auth-form" novalidate>
         <div class="field">
           <label class="field-label" for="loginEmail">E-mail</label>
@@ -297,12 +223,14 @@
           <button type="button" class="link-btn" id="btnForgot">Esqueci minha senha</button>
         </div>
         <button type="submit" class="btn btn-primary auth-submit" id="btnLogin">Entrar</button>
+
         <p class="auth-hint hidden" id="resendWrap" style="margin-top:8px;">
           Não recebeu o e-mail?
           <button type="button" class="link-btn" id="btnResend">Reenviar confirmação</button>
         </p>
       </form>
 
+      <!-- FORM CADASTRO -->
       <form id="signupForm" class="auth-form hidden" novalidate>
         <div class="field">
           <label class="field-label" for="signupEmail">E-mail</label>
@@ -326,10 +254,21 @@
             </button>
           </div>
         </div>
+
+        <!-- Consentimento LGPD -->
+        <label class="consent-label">
+          <input type="checkbox" id="signupConsent">
+          <span>
+            Declaro que sou <strong>responsável legal</strong> pela criança e autorizo o tratamento dos dados conforme a
+            <a href="privacidade.html" target="_blank" style="color:var(--accent-text); text-decoration:underline;">Política de Privacidade</a>.
+          </span>
+        </label>
+
         <button type="submit" class="btn btn-primary auth-submit" id="btnSignup">Criar conta</button>
-        <p class="auth-hint">Ao criar a conta, você poderá cadastrar os perfis das crianças e gerar a tag NFC/QR Code.</p>
+        <p class="auth-hint">Ao criar a conta, você poderá cadastrar os perfis das crianças e gerar o chaveiro NFC ou QR Code.</p>
       </form>
 
+      <!-- FORM RECUPERAÇÃO -->
       <form id="recoveryForm" class="auth-form hidden" novalidate>
         <div class="field">
           <label class="field-label" for="recPassword">Nova senha</label>
@@ -355,10 +294,6 @@
       <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
 
       <a class="auth-back" href="index.html">← Voltar para o início</a>
-      <p style="text-align:center; margin-top:14px; font-size:var(--text-xs); color:var(--text-muted);">
-        Ao continuar, você concorda com os
-        <a href="privacidade.html" style="color:var(--accent-text); text-decoration:underline;">Termos e Privacidade</a>.
-      </p>
     </section>
   </main>
 
@@ -376,13 +311,40 @@
     const recoveryForm = $('recoveryForm');
     const authSubtitle = $('authSubtitle');
 
-    const resendWrap = document.getElementById('resendWrap');
-    const btnResend = document.getElementById('btnResend');
+    const resendWrap = $('resendWrap');
+    const btnResend = $('btnResend');
+
+    let recoveryMode = false;
+
+    function showMsg(text, kind) {
+      formMsg.textContent = text || '';
+      formMsg.className = 'form-msg' + (kind ? ' is-' + kind : '');
+    }
+
+    function setBtnLoading(btn, isLoading, loadingText, defaultText) {
+      btn.disabled = isLoading;
+      btn.textContent = isLoading ? loadingText : defaultText;
+    }
+
+    function trocarAba(aba, opts) {
+      if (recoveryMode) return;
+      if (!opts || opts.clearMsg !== false) showMsg('');
+
+      const isLogin = aba === 'login';
+      $('tabLogin').classList.toggle('is-active', isLogin);
+      $('tabSignup').classList.toggle('is-active', !isLogin);
+      $('tabLogin').setAttribute('aria-selected', isLogin ? 'true' : 'false');
+      $('tabSignup').setAttribute('aria-selected', !isLogin ? 'true' : 'false');
+
+      loginForm.classList.toggle('hidden', !isLogin);
+      signupForm.classList.toggle('hidden', isLogin);
+      recoveryForm.classList.add('hidden');
+    }
 
     function mostrarReenviar(email) {
       if (!resendWrap) return;
       resendWrap.classList.remove('hidden');
-      btnResend.dataset.email = email || '';
+      if (btnResend) btnResend.dataset.email = email || '';
     }
 
     if (btnResend) {
@@ -410,33 +372,6 @@
           btnResend.textContent = 'Reenviar confirmação';
         }
       });
-    }
-
-    let recoveryMode = false;
-
-    function showMsg(text, kind) {
-      formMsg.textContent = text || '';
-      formMsg.className = 'form-msg' + (kind ? ' is-' + kind : '');
-    }
-
-    function setBtnLoading(btn, isLoading, loadingText, defaultText) {
-      btn.disabled = isLoading;
-      btn.textContent = isLoading ? loadingText : defaultText;
-    }
-
-    function trocarAba(aba, opts) {
-      if (recoveryMode) return;
-      if (!opts || opts.clearMsg !== false) showMsg('');
-
-      const isLogin = aba === 'login';
-      $('tabLogin').classList.toggle('is-active', isLogin);
-      $('tabSignup').classList.toggle('is-active', !isLogin);
-      $('tabLogin').setAttribute('aria-selected', isLogin ? 'true' : 'false');
-      $('tabSignup').setAttribute('aria-selected', !isLogin ? 'true' : 'false');
-
-      loginForm.classList.toggle('hidden', !isLogin);
-      signupForm.classList.toggle('hidden', isLogin);
-      recoveryForm.classList.add('hidden');
     }
 
     function mostrarRecuperacao() {
@@ -527,6 +462,11 @@
     signupForm.addEventListener('submit', async function (e) {
       e.preventDefault();
       showMsg('');
+
+      if (!$('signupConsent').checked) {
+        showMsg('É necessário confirmar o consentimento do responsável legal.', 'err');
+        return;
+      }
 
       const email = $('signupEmail').value.trim();
       const p1 = $('signupPassword').value;
