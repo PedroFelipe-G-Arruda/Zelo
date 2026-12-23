@@ -917,6 +917,19 @@
                     class="switch-track"></span>Tipo sanguíneo</label>
               </div>
             </div>
+
+            <div class="field">
+              <span class="field-label">Nome na página pública</span>
+              <label class="switch-label" style="margin-top:6px;">
+                <input type="checkbox" id="showFullNameOnPublic">
+                <span class="switch-track"></span>
+                Mostrar nome completo
+              </label>
+              <p class="field-hint" style="margin:6px 0 0;">Por padrão mostramos só <strong>Primeiro e o Último
+                  nome.</strong> na página
+                pública. Ligue para exibir o nome inteiro.</p>
+            </div>
+          </section>
           </section>
 
           <!-- Plano de saúde unificado -->
@@ -959,10 +972,12 @@
             <div class="field">
               <span class="field-label">Onde exibir</span>
               <div class="switches-row switches-row--boxed">
-                <label class="switch-label"><input type="checkbox" id="showPlan" checked><span
-                    class="switch-track"></span>Mostrar no topo (tile)</label>
-                <label class="switch-label"><input type="checkbox" id="planShow" checked><span
-                    class="switch-track"></span>Mostrar seção detalhada</label>
+                <label class="switch-label"><input type="checkbox" id="showPlan"><span
+                    class="switch-track"></span>Mostrar
+                  no topo (tile)</label>
+                <label class="switch-label"><input type="checkbox" id="planShow"><span
+                    class="switch-track"></span>Mostrar
+                  seção detalhada</label>
               </div>
             </div>
           </section>
@@ -1007,7 +1022,7 @@
                 </span>
                 Alergias — não oferecer
               </div>
-              <label class="switch-label"><input type="checkbox" id="allergiesShow" checked><span
+              <label class="switch-label"><input type="checkbox" id="allergiesShow"><span
                   class="switch-track"></span>Mostrar</label>
             </div>
             <div id="allergiesList" class="dynamic-list"></div>
@@ -1034,7 +1049,7 @@
                 </span>
                 Medicamentos de uso contínuo
               </div>
-              <label class="switch-label"><input type="checkbox" id="medsShow" checked><span
+              <label class="switch-label"><input type="checkbox" id="medsShow"><span
                   class="switch-track"></span>Mostrar</label>
             </div>
             <div id="medsList" class="dynamic-list"></div>
@@ -1066,7 +1081,7 @@
                 </span>
                 Condição de saúde
               </div>
-              <label class="switch-label"><input type="checkbox" id="condShow" checked><span
+              <label class="switch-label"><input type="checkbox" id="condShow"><span
                   class="switch-track"></span>Mostrar</label>
             </div>
             <div class="field">
@@ -1092,7 +1107,7 @@
                 </span>
                 Como ajudar a criança
               </div>
-              <label class="switch-label"><input type="checkbox" id="commShow" checked><span
+              <label class="switch-label"><input type="checkbox" id="commShow"><span
                   class="switch-track"></span>Mostrar</label>
             </div>
             <div class="field">
@@ -1267,6 +1282,7 @@
       callMessage: document.getElementById('callMessage'),
       showAge: document.getElementById('showAge'),
       showBlood: document.getElementById('showBlood'),
+      showFullNameOnPublic: document.getElementById('showFullNameOnPublic'),
       planSelect: document.getElementById('planSelect'),
       planText: document.getElementById('planText'),
       showPlan: document.getElementById('showPlan'),
@@ -1587,6 +1603,7 @@
           callMessage: els.callMessage.value.trim(),
           showAge: els.showAge.checked,
           showBloodType: els.showBlood.checked,
+          showFullNameOnPublic: els.showFullNameOnPublic.checked,
           showPlanTile: els.showPlan.checked
         },
         contacts: contacts,
@@ -1623,10 +1640,18 @@
       return '<div class="section-head"><span class="section-icon ' + color + '" aria-hidden="true">' + E_ICONS[iconKey] + '</span><h2>' + escapeHtml(title) + '</h2></div>';
     }
 
+    function previewPublicName(child) {
+      const full = (child.name || 'Nome da criança').trim();
+      if (child.showFullNameOnPublic === true) return full;
+      const parts = full.split(/\s+/).filter(Boolean);
+      if (parts.length <= 1) return full;
+      return parts[0] + ' ' + parts[parts.length - 1][0].toUpperCase() + '.';
+    }
+
     function buildPreviewHTML(cfg) {
       const child = cfg.child || {};
-      const name = child.name || 'Nome da criança';
-      const initial = child.initial || name.charAt(0).toUpperCase();
+      const name = previewPublicName(child);
+      const initial = child.initial || (child.name || '?').charAt(0).toUpperCase();
       const idade = child.birthDate ? calcularIdade(child.birthDate) : child.age;
 
       let tiles = '';
@@ -1904,6 +1929,7 @@
           els.showAge.checked = child.showAge !== false;
           els.showBlood.checked = child.showBloodType !== false;
           els.showPlan.checked = child.showPlanTile !== false;
+          els.showFullNameOnPublic.checked = child.showFullNameOnPublic === true;
 
           ensurePlanOption(child.planName || cfg.healthPlan?.name || '');
           els.planText.value = cfg.healthPlan?.text || '';
@@ -1961,7 +1987,7 @@
       el.addEventListener('change', renderPreview);
     });
 
-    ['showAge', 'showBlood', 'showPlan', 'planShow', 'allergiesShow', 'medsShow', 'condShow', 'commShow'].forEach(function (id) {
+    ['showAge', 'showBlood', 'showPlan', 'planShow', 'allergiesShow', 'medsShow', 'condShow', 'commShow', 'showFullNameOnPublic'].forEach(function (id) {
       const el = document.getElementById(id);
       if (el) el.addEventListener('change', renderPreview);
     });
@@ -2025,7 +2051,7 @@
           updateLinkCard();
         }
 
-        currentUrl = location.origin + '/emergencia.html?id=' + profile.id;
+        currentUrl = location.origin + '/emergencia.html?t=' + profile.public_token;
         setDirty(false);
         abrirSucesso(currentUrl);
       } catch (e) {
