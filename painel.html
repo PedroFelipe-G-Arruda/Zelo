@@ -1091,7 +1091,8 @@
         <div class="inline-msg" id="redeemMsg" aria-live="polite"></div>
       </form>
       <p style="font-size:var(--text-xs); color:var(--text-faint); text-align:center; margin-top:8px;">Formato
-        <strong>ZELO-XXXXXXXX</strong> · expira em 7 dias · uso único</p>
+        <strong>ZELO-XXXXXXXX</strong> · expira em 7 dias · uso único
+      </p>
     </div>
   </div>
 
@@ -1192,7 +1193,8 @@
   <script type="module">
     import {
       supabase, listProfiles, deleteProfile, markAsLost, markAsFound,
-      createInvite, redeemInvite, listGuardians, removeGuardian, logout
+      createInvite, redeemInvite, listGuardians, removeGuardian, logout,
+      pauseProfile, regeneratePublicToken
     } from './supabase.js';
 
     const { data: { session } } = await supabase.auth.getSession();
@@ -1313,7 +1315,7 @@
           const name = p.child_name || 'Sem nome';
           const initial = name.charAt(0).toUpperCase();
           const date = new Date(p.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
-          const url = location.origin + '/emergencia.html?id=' + p.id;
+          const url = location.origin + '/emergencia.html?t=' + p.public_token;
           const isLost = Boolean(p.is_lost);
 
           const actionBtn = isLost
@@ -1346,6 +1348,12 @@
             '<button class="btn-mini" type="button" data-qr-url="' + escape(url) + '" data-name="' + escape(name) + '">' + IC.qr + ' QR</button>' +
             '<button class="btn-mini" type="button" data-share-url="' + escape(url) + '" data-name="' + escape(name) + '">' + IC.share + ' Enviar</button>' +
             '</div>' +
+            '</div>' +
+
+            '<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:var(--text-xs); font-weight:700;">' +
+            '<span style="color:' + (p.active === false ? 'var(--accent-text)' : 'var(--safe-bright)') + ';">● ' + (p.active === false ? 'Pausado' : 'Ativo') + '</span>' +
+            '<button class="btn-mini" type="button" data-toggle-active="' + p.id + '" data-active="' + (p.active !== false) + '">' + (p.active === false ? 'Reativar' : 'Pausar') + '</button>' +
+            '<button class="btn-mini" type="button" data-regen-token="' + p.id + '">Gerar novo link</button>' +
             '</div>' +
 
             lostShare +
@@ -1454,6 +1462,43 @@
       list.querySelectorAll('[data-guardians]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           abrirModalResponsaveis(btn.dataset.guardians, btn.dataset.name || 'Criança');
+        });
+      });
+
+      list.querySelectorAll('[data-toggle-active]').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+          const profileId = btn.dataset.toggleActive;
+          const isActive = btn.dataset.active === 'true';
+          const msg = isActive
+            ? 'Pausar esta página? Quem escanear o QR/NFC verá "Perfil não encontrado" até você reativar. O perfil não é excluído.'
+            : 'Reativar esta página? O link volta a funcionar.';
+          if (!confirm(msg)) return;
+          try {
+            btn.disabled = true;
+            await pauseProfile(profileId, isActive);
+            showToast(isActive ? 'Página pausada.' : 'Página reativada.');
+            load();
+          } catch (e) {
+            btn.disabled = false;
+            showToast('Erro: ' + e.message);
+          }
+        });
+      });
+
+      list.querySelectorAll('[data-regen-token]').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+          if (!confirm('Gerar novo link?\n\nO QR e a tag NFC antigos param de funcionar na hora. Será preciso gerar/imprimir novos e gravar de novo a tag.')) return;
+          try {
+            btn.disabled = true;
+            const newToken = await regeneratePublicToken(btn.dataset.regenToken);
+            const newUrl = location.origin + '/emergencia.html?t=' + newToken;
+            try { await navigator.clipboard.writeText(newUrl); } catch (e) { }
+            showToast('Novo link gerado e copiado.');
+            load();
+          } catch (e) {
+            btn.disabled = false;
+            showToast('Erro: ' + e.message);
+          }
         });
       });
     }

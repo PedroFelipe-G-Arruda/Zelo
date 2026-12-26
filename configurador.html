@@ -1260,7 +1260,7 @@
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 
   <script type="module">
-    import { supabase, saveProfile, loadProfile, updateProfile } from './supabase.js';
+    import { supabase, saveProfile, loadProfile, updateProfile, publicProfileUrl } from './supabase.js';
 
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) {
@@ -1886,7 +1886,8 @@
         return;
       }
 
-      const publicLink = location.origin + '/emergencia.html?id=' + editingId;
+      const publicLink = publicProfileUrl(editingId);
+      if (!publicLink) { linkCard.style.display = 'none'; return; }
       linkCard.style.display = '';
       linkText.textContent = publicLink;
 
@@ -2051,7 +2052,14 @@
           updateLinkCard();
         }
 
-        currentUrl = location.origin + '/emergencia.html?t=' + profile.public_token;
+        currentUrl = publicProfileUrl(profile.id);
+        if (!currentUrl) {
+          els.successUrl.textContent = 'Não foi possível gerar o link agora. Pegue o link e o QR no painel.';
+          document.getElementById('btnCopySuccess').style.display = 'none';
+          document.getElementById('btnQrSuccess').style.display = 'none';
+          document.getElementById('btnOpenSuccess').style.display = 'none';
+        }
+
         setDirty(false);
         abrirSucesso(currentUrl);
       } catch (e) {

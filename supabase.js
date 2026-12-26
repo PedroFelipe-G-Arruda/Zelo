@@ -10,6 +10,13 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 // PERFIS
 // ==========================================
 
+
+export function publicProfileUrl(id) {
+  if (!id) return null;
+  return location.origin + '/emergencia.html?id=' + id;
+}
+
+
 export async function saveProfile(config) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error('Usuário não autenticado. Faça login novamente.');
@@ -43,6 +50,37 @@ export async function loadProfile(id) {
   return data;
 }
 
+// NOVO — leitura pública pela tag/QR
+export async function loadProfileByToken(token) {
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('public_token', token)
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+// NOVO — pausar/reativar
+export async function pauseProfile(id, paused) {
+  const { error } = await supabase
+    .from('profiles')
+    .update({ active: !paused })
+    .eq('id', id);
+  if (error) throw error;
+}
+
+// NOVO — regenerar public_token
+export async function regeneratePublicToken(id) {
+  const newToken = crypto.randomUUID();
+  const { error } = await supabase
+    .from('profiles')
+    .update({ public_token: newToken })
+    .eq('id', id);
+  if (error) throw error;
+  return newToken;
+}
+
 export async function listProfiles() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error('Não autenticado');
@@ -58,7 +96,7 @@ export async function listProfiles() {
 
   const { data, error } = await supabase
     .from('profiles')
-    .select('id, child_name, is_lost, created_at')
+    .select('id, public_token, active, child_name, is_lost, created_at')
     .in('id', ids)
     .order('created_at', { ascending: false })
     .order('child_name', { ascending: true });
@@ -138,7 +176,7 @@ export async function markAsFound(profileId) {
 export async function listLostChildren() {
   const { data, error } = await supabase
     .from('lost_reports')
-    .select('*, profile:profiles(id, child_name, data)')
+    .select('*, profile:profiles(id, public_token, child_name, data)')
     .is('resolved_at', null)
     .order('created_at', { ascending: false });
   if (error) throw error;
@@ -148,7 +186,7 @@ export async function listLostChildren() {
 export async function listFoundChildren() {
   const { data, error } = await supabase
     .from('lost_reports')
-    .select('*, profile:profiles(id, child_name, data)')
+    .select('*, profile:profiles(id, public_token, child_name, data)')
     .not('resolved_at', 'is', null)
     .order('resolved_at', { ascending: false })
     .limit(10);
