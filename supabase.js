@@ -5,17 +5,35 @@ const SUPABASE_ANON_KEY = 'sb_publishable_YngN8yIYIjew45Y1mNgahw_L0VCLEW6';
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-
 // ==========================================
-// PERFIS
+// HELPERS PÚBLICOS
 // ==========================================
 
-
-export function publicProfileUrl(id) {
+// URL pública canônica da ficha (?id=<uuid>)
+export function buildEmergencyUrl(profileOrId) {
+  const id = typeof profileOrId === 'string' ? profileOrId : profileOrId?.id;
   if (!id) return null;
   return location.origin + '/emergencia.html?id=' + id;
 }
 
+// Alias histórico — mantido para não quebrar telas antigas
+export function publicProfileUrl(profileOrId) {
+  return buildEmergencyUrl(profileOrId);
+}
+
+// Nome público: "Primeiro Ú." por padrão; completo só se o responsável autorizou
+export function publicDisplayName(profile) {
+  const child = profile?.data?.child || {};
+  const full = (child.name || profile?.child_name || 'Criança').trim();
+  if (child.showFullNameOnPublic === true) return full;
+  const parts = full.split(/\s+/).filter(Boolean);
+  if (parts.length <= 1) return full;
+  return parts[0] + ' ' + parts[parts.length - 1][0].toUpperCase() + '.';
+}
+
+// ==========================================
+// PERFIS
+// ==========================================
 
 export async function saveProfile(config) {
   const { data: { user } } = await supabase.auth.getUser();
@@ -50,7 +68,7 @@ export async function loadProfile(id) {
   return data;
 }
 
-// NOVO — leitura pública pela tag/QR
+// Fallback para tags antigas gravadas com ?t=<public_token>
 export async function loadProfileByToken(token) {
   const { data, error } = await supabase
     .from('profiles')
@@ -61,7 +79,6 @@ export async function loadProfileByToken(token) {
   return data;
 }
 
-// NOVO — pausar/reativar
 export async function pauseProfile(id, paused) {
   const { error } = await supabase
     .from('profiles')
@@ -70,7 +87,6 @@ export async function pauseProfile(id, paused) {
   if (error) throw error;
 }
 
-// NOVO — regenerar public_token
 export async function regeneratePublicToken(id) {
   const newToken = crypto.randomUUID();
   const { error } = await supabase

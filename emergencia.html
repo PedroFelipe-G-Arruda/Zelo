@@ -21,11 +21,14 @@
   <div class="sticky-call" id="stickyCall"></div>
 
   <script type="module">
-    import { loadProfile } from './supabase.js';
+    import { loadProfile, loadProfileByToken, publicDisplayName } from './supabase.js';
 
     const app = document.getElementById('app');
     const stickyCall = document.getElementById('stickyCall');
-    const id = new URLSearchParams(location.search).get('id');
+    const params = new URLSearchParams(location.search);
+    const idParam = params.get('id');
+    const tParam = params.get('t');
+    const token = idParam || tParam; // mantém o nome usado no resto do arquivo
 
     function esc(s) {
       return String(s ?? '').replace(/[&<>"']/g, function (c) {
@@ -38,10 +41,10 @@
       const d = digits(p);
       return 'tel:+' + (d.startsWith('55') && d.length >= 12 ? d : '55' + d);
     }
-    function waLink(p, name) {
+    function waLink(p, displayName) {
       const d = digits(p);
       const full = d.startsWith('55') && d.length >= 12 ? d : '55' + d;
-      return 'https://wa.me/' + full + '?text=' + encodeURIComponent('Olá, encontrei a mochila de ' + name);
+      return 'https://wa.me/' + full + '?text=' + encodeURIComponent('Olá, encontrei a mochila de ' + displayName);
     }
 
     function calcularIdade(dataNascimento) {
@@ -54,23 +57,60 @@
       return idade > 0 ? idade + ' anos' : 'Menos de 1 ano';
     }
 
-    if (!id) {
+    // Nome público: "Primeiro Ú." por padrão, ou completo se o responsável autorizou
+    function publicName(child) {
+      const full = (child.name || 'Criança').trim();
+      if (child.showFullNameOnPublic === true) return full;
+      const parts = full.split(/\s+/).filter(Boolean);
+      if (parts.length <= 1) return full;
+      return parts[0] + ' ' + parts[parts.length - 1][0].toUpperCase() + '.';
+    }
+
+    function showNotFound() {
+      app.innerHTML =
+        '<div class="error-state">' +
+          '<h2>Perfil não encontrado</h2>' +
+          '<p>O link pode ter expirado, a página foi pausada ou o perfil foi removido.</p>' +
+        '</div>';
+    }
+
+    function showPaused() {
+      app.innerHTML =
+        '<div class="error-state">' +
+          '<h2>Página pausada</h2>' +
+          '<p>Esta página de emergência está pausada. Reative no painel para ela voltar a funcionar.</p>' +
+          '<a class="btn btn-primary" href="painel.html" style="margin-top:8px;">Ir para o painel</a>' +
+        '</div>';
+    }
+
+    if (!token) {
       app.innerHTML = '<div class="error-state"><h2>Link inválido</h2><p>Falta o identificador do perfil na URL.</p></div>';
     } else {
       try {
-        const profile = await loadProfile(id);
-        render(profile.data || {}, Boolean(profile.is_lost));
+        let profile = null;
+if (idParam) {
+  try { profile = await loadProfile(idParam); } catch (e) { /* cai no token */ }
+}
+if (!profile && tParam) {
+  profile = await loadProfileByToken(tParam);
+}
+if (!profile) throw new Error('not_found');
+        if (profile.active === false) {
+          showPaused();
+        } else {
+          render(profile.data || {}, Boolean(profile.is_lost));
+        }
       } catch (e) {
-        app.innerHTML = '<div class="error-state"><h2>Perfil não encontrado</h2><p>O link pode ter expirado ou o perfil foi removido.</p></div>';
+        showNotFound();
       }
     }
 
     function render(cfg, isLost) {
       const child = cfg.child || {};
-      const name = child.name || 'Criança';
-      const initial = child.initial || name.charAt(0).toUpperCase();
+      const name = publicDisplayName({ data: cfg, child_name: child.name });
+      const initial = child.initial || (child.name || '?').charAt(0).toUpperCase();
 
-      const avatarHTML = child.photo
+      const avatarHTML = child.photo && child.showPhotoOnPublic !== false
         ? '<div class="avatar"><img src="' + esc(child.photo) + '" alt="' + esc(name) + '"></div>'
         : '<div class="avatar">' + esc(initial) + '</div>';
 
@@ -79,11 +119,11 @@
       if (child.showAge !== false && idade) {
         tiles += '<div class="tile age"><span class="tile-label">Idade</span><span class="tile-value">' + esc(idade) + '</span></div>';
       }
-      if (child.showBloodType !== false && child.bloodType) {
+      if (child.showBloodType === true && child.bloodType) {
         tiles += '<div class="tile blood"><span class="tile-label">Sangue</span><span class="tile-value">' + esc(child.bloodType) + '</span></div>';
       }
       const planNameTop = child.planName || cfg.healthPlan?.name || '';
-      if (child.showPlanTile !== false && planNameTop) {
+      if (child.showPlanTile === true && planNameTop) {
         tiles += '<div class="tile plan"><span class="tile-label">Plano</span><span class="tile-value">' + esc(planNameTop) + '</span></div>';
       }
 
@@ -124,7 +164,7 @@
         '</section>';
       }
 
-      const allergiesItems = (cfg.allergies && cfg.allergies.show !== false) ? (cfg.allergies.items || []) : [];
+      const allergiesItems = (cfg.allergies && cfg.allergies.show === true) ? (cfg.allergies.items || []) : [];
       let allergiesHTML = '';
       if (allergiesItems.length) {
         allergiesHTML = '<section class="section">' +
@@ -137,16 +177,13 @@
           allergiesItems.map(function (a) {
             return '<div class="alert-card alert-red">' +
               '<div class="alert-icon" aria-hidden="true">' + esc(a.icon || '⚠️') + '</div>' +
-              '<div class="alert-body">' +
-                '<strong>' + esc(a.title || 'Alergia') + '</strong>' +
-                '<span>' + esc(a.text || '') + '</span>' +
-              '</div>' +
+              '<div class="alert-body"><strong>' + esc(a.title || 'Alergia') + '</strong><span>' + esc(a.text || '') + '</span></div>' +
             '</div>';
           }).join('') +
         '</section>';
       }
 
-      const medsItems = (cfg.medications && cfg.medications.show !== false) ? (cfg.medications.items || []) : [];
+      const medsItems = (cfg.medications && cfg.medications.show === true) ? (cfg.medications.items || []) : [];
       let medsHTML = '';
       if (medsItems.length) {
         const warn = cfg.medications.warning
@@ -162,10 +199,7 @@
           medsItems.map(function (m) {
             return '<div class="alert-card alert-orange">' +
               '<div class="alert-icon" aria-hidden="true">' + esc(m.icon || '💊') + '</div>' +
-              '<div class="alert-body">' +
-                '<strong>' + esc(m.title || '') + '</strong>' +
-                '<span>' + esc(m.text || '') + '</span>' +
-              '</div>' +
+              '<div class="alert-body"><strong>' + esc(m.title || '') + '</strong><span>' + esc(m.text || '') + '</span></div>' +
             '</div>';
           }).join('') +
           warn +
@@ -173,7 +207,7 @@
       }
 
       let conditionHTML = '';
-      if (cfg.condition && cfg.condition.show !== false && cfg.condition.title) {
+      if (cfg.condition && cfg.condition.show === true && cfg.condition.title) {
         conditionHTML = '<section class="section">' +
           '<div class="section-head">' +
             '<span class="section-icon purple" aria-hidden="true">' +
@@ -181,17 +215,12 @@
             '</span>' +
             '<h2>Condição de saúde</h2>' +
           '</div>' +
-          '<div class="alert-card alert-purple">' +
-            '<div class="alert-body">' +
-              '<strong>' + esc(cfg.condition.title) + '</strong>' +
-              '<span>' + esc(cfg.condition.text || '') + '</span>' +
-            '</div>' +
-          '</div>' +
+          '<div class="alert-card alert-purple"><div class="alert-body"><strong>' + esc(cfg.condition.title) + '</strong><span>' + esc(cfg.condition.text || '') + '</span></div></div>' +
         '</section>';
       }
 
       let commHTML = '';
-      if (cfg.communication && cfg.communication.show !== false && cfg.communication.title) {
+      if (cfg.communication && cfg.communication.show === true && cfg.communication.title) {
         commHTML = '<section class="section">' +
           '<div class="section-head">' +
             '<span class="section-icon blue" aria-hidden="true">' +
@@ -199,18 +228,13 @@
             '</span>' +
             '<h2>Como ajudar a criança</h2>' +
           '</div>' +
-          '<div class="alert-card alert-blue">' +
-            '<div class="alert-body">' +
-              '<strong>' + esc(cfg.communication.title) + '</strong>' +
-              '<span>' + esc(cfg.communication.text || '') + '</span>' +
-            '</div>' +
-          '</div>' +
+          '<div class="alert-card alert-blue"><div class="alert-body"><strong>' + esc(cfg.communication.title) + '</strong><span>' + esc(cfg.communication.text || '') + '</span></div></div>' +
         '</section>';
       }
 
       let planHTML = '';
       const planDetailName = cfg.healthPlan?.name || planNameTop;
-      if (cfg.healthPlan && cfg.healthPlan.show !== false && planDetailName) {
+      if (cfg.healthPlan && cfg.healthPlan.show === true && planDetailName) {
         planHTML = '<section class="section">' +
           '<div class="section-head">' +
             '<span class="section-icon blue" aria-hidden="true">' +
@@ -218,12 +242,7 @@
             '</span>' +
             '<h2>Plano de saúde</h2>' +
           '</div>' +
-          '<div class="alert-card alert-blue">' +
-            '<div class="alert-body">' +
-              '<strong>' + esc(planDetailName) + '</strong>' +
-              '<span>' + esc(cfg.healthPlan.text || '') + '</span>' +
-            '</div>' +
-          '</div>' +
+          '<div class="alert-card alert-blue"><div class="alert-body"><strong>' + esc(planDetailName) + '</strong><span>' + esc(cfg.healthPlan.text || '') + '</span></div></div>' +
         '</section>';
       }
 
@@ -255,7 +274,7 @@
           commHTML +
           planHTML +
           '<div class="final-box">' + finalText + '</div>' +
-          '<div class="foot">Página gerada pelo Zelo • Chaveiro NFC</div>' +
+          '<div class="foot">Em emergência, ligue <strong>190</strong> (Polícia) ou <strong>192</strong> (SAMU).<br>Página gerada pelo Zelo • Chaveiro NFC</div>' +
         '</div>';
 
       stickyCall.innerHTML = '';
