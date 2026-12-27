@@ -267,7 +267,7 @@
   </main>
 
   <script type="module">
-    import { listLostChildren, listFoundChildren } from './supabase.js';
+    import { listLostChildren, listFoundChildren, publicDisplayName, publicInitials } from './supabase.js';
 
     const grid = document.getElementById('grid');
     const tabLost = document.getElementById('tabLost');
@@ -348,7 +348,7 @@
           if (!profile) return '';
 
           const name = profile.child_name || 'Criança';
-          const initial = name.charAt(0).toUpperCase();
+          const initial = publicInitials(profile);
           const loc = r.last_seen_location || 'Local não informado';
           const isLost = currentTab === 'lost';
           const time = isLost ? timeAgo(r.created_at) : timeAgo(r.resolved_at);

@@ -435,7 +435,7 @@
     import {
       supabase, listProfiles, deleteProfile, markAsLost, markAsFound,
       createInvite, redeemInvite, listGuardians, removeGuardian, logout,
-      pauseProfile, publicProfileUrl
+      pauseProfile, publicProfileUrl, publicDisplayName, publicInitials
     } from './supabase.js';
 
     const { data: { session } } = await supabase.auth.getSession();
@@ -553,18 +553,18 @@
         }
 
         list.innerHTML = profiles.map(function (p) {
-          const name = p.child_name || 'Sem nome';
-          const initial = name.charAt(0).toUpperCase();
+          const publicName = publicDisplayName(p);
+          const initial = publicInitials(p);
           const date = new Date(p.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
           const url = publicProfileUrl(p.id);
           const isLost = Boolean(p.is_lost);
 
           const actionBtn = isLost
             ? '<button class="btn btn-success" type="button" data-found="' + p.id + '">' + IC.safe + ' Seguro</button>'
-            : '<button class="btn btn-danger" type="button" data-lost="' + p.id + '" data-name="' + escape(name) + '">' + IC.alert + ' Perdido</button>';
+            : '<button class="btn btn-danger" type="button" data-lost="' + p.id + '" data-name="' + escape(publicName) + '">' + IC.alert + ' Perdido</button>';
 
           const lostShare = isLost
-            ? '<button class="btn-lost-share" type="button" data-share-lost="' + p.id + '" data-name="' + escape(name) + '">' + IC.share + ' Compartilhar alerta de desaparecimento</button>'
+            ? '<button class="btn-lost-share" type="button" data-share-lost="' + p.id + '" data-name="' + escape(publicName) + '">' + IC.share + ' Compartilhar alerta de desaparecimento</button>'
             : '';
 
           const badge = isLost ? '<span class="badge badge-lost">PERDIDO</span>' : '';
@@ -574,7 +574,7 @@
             '<div class="profile-avatar" aria-hidden="true">' + escape(initial) + '</div>' +
             '<div class="profile-meta">' +
             '<div class="profile-name-row">' +
-            '<span class="profile-name">' + escape(name) + '</span>' +
+            '<span class="profile-name">' + escape(publicName) + '</span>' +
             badge +
             '<span class="status-dot" title="' + (isLost ? 'Perdido' : 'Seguro') + '"></span>' +
             '</div>' +
@@ -586,8 +586,8 @@
             '<span class="url-text">' + escape(url) + '</span>' +
             '<div class="url-tools">' +
             '<button class="btn-mini" type="button" data-copy-url="' + escape(url) + '">' + IC.copy + ' Copiar</button>' +
-            '<button class="btn-mini" type="button" data-qr-url="' + escape(url) + '" data-name="' + escape(name) + '">' + IC.qr + ' QR</button>' +
-            '<button class="btn-mini" type="button" data-share-url="' + escape(url) + '" data-name="' + escape(name) + '">' + IC.share + ' Enviar</button>' +
+            '<button class="btn-mini" type="button" data-qr-url="' + escape(url) + '" data-name="' + escape(publicName) + '">' + IC.qr + ' QR</button>' +
+            '<button class="btn-mini" type="button" data-share-url="' + escape(url) + '" data-name="' + escape(publicName) + '">' + IC.share + ' Enviar</button>' +
             '</div>' +
             '</div>' +
 
@@ -602,8 +602,8 @@
             '<a class="btn btn-primary" href="' + url + '" target="_blank" rel="noopener">' + IC.eye + ' Abrir</a>' +
             '<a class="btn btn-secondary" href="configurador.html?id=' + p.id + '">' + IC.edit + ' Editar</a>' +
             actionBtn +
-            '<button class="btn btn-secondary btn-icon" type="button" title="Responsáveis" aria-label="Responsáveis por ' + escape(name) + '" data-guardians="' + p.id + '" data-name="' + escape(name) + '">' + IC.users + '</button>' +
-            '<button class="btn btn-danger btn-icon" type="button" title="Excluir" aria-label="Excluir ' + escape(name) + '" data-del="' + p.id + '" data-name="' + escape(name) + '">' + IC.trash + '</button>' +
+            '<button class="btn btn-secondary btn-icon" type="button" title="Responsáveis" aria-label="Responsáveis por ' + escape(publicName) + '" data-guardians="' + p.id + '" data-name="' + escape(publicName) + '">' + IC.users + '</button>' +
+            '<button class="btn btn-danger btn-icon" type="button" title="Excluir" aria-label="Excluir ' + escape(publicName) + '" data-del="' + p.id + '" data-name="' + escape(publicName) + '">' + IC.trash + '</button>' +
             '</div>' +
             '</article>';
         }).join('');

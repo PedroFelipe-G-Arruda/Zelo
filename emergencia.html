@@ -21,7 +21,7 @@
   <div class="sticky-call" id="stickyCall"></div>
 
   <script type="module">
-    import { loadProfile, loadProfileByToken, publicDisplayName } from './supabase.js';
+    import { loadProfile, loadProfileByToken, publicDisplayName, publicInitials  } from './supabase.js';
 
     const app = document.getElementById('app');
     const stickyCall = document.getElementById('stickyCall');
@@ -108,7 +108,7 @@ if (!profile) throw new Error('not_found');
     function render(cfg, isLost) {
       const child = cfg.child || {};
       const name = publicDisplayName({ data: cfg, child_name: child.name });
-      const initial = child.initial || (child.name || '?').charAt(0).toUpperCase();
+      const initial = publicInitials({ data: cfg, child_name: child.name });
 
       const avatarHTML = child.photo && child.showPhotoOnPublic !== false
         ? '<div class="avatar"><img src="' + esc(child.photo) + '" alt="' + esc(name) + '"></div>'

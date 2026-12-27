@@ -183,7 +183,7 @@
   </div>
 
   <script type="module">
-    import { loadProfile, getLostReport } from './supabase.js';
+    import { loadProfile, getLostReport, publicDisplayName, publicInitials } from './supabase.js';
 
     const app = document.getElementById('app');
     const id = new URLSearchParams(location.search).get('id');
@@ -236,7 +236,7 @@
       const cfg = profile.data || {};
       const child = cfg.child || {};
       const name = child.name || 'Criança';
-      const initial = child.initial || name.charAt(0).toUpperCase();
+      const initial = publicInitials({ data: cfg, child_name: child.name });
       const loc = report.last_seen_location || 'Local não informado';
       const time = timeAgo(report.created_at);
 
