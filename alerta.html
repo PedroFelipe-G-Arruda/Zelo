@@ -235,7 +235,7 @@
     function render(profile, report) {
       const cfg = profile.data || {};
       const child = cfg.child || {};
-      const name = child.name || 'Criança';
+      const name = publicDisplayName({ data: cfg, child_name: child.name });
       const initial = publicInitials({ data: cfg, child_name: child.name });
       const loc = report.last_seen_location || 'Local não informado';
       const time = timeAgo(report.created_at);

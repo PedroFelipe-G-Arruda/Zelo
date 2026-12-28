@@ -1,22 +1,16 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#faf7f2">
   <title>Zelo — Painel</title>
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc2f3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E">
-
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc2f3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="zelo.css">
-
   <style>
     .site-nav { position: sticky; top: 0; z-index: var(--z-nav); min-height: var(--nav-height); display: flex; align-items: center; background: var(--nav-bg); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); border-bottom: 1px solid var(--nav-border); }
     .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 10px; }
@@ -26,6 +20,7 @@
     .nav-brand h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--text); }
     .nav-brand span.brand-sub { font-size: var(--text-xs); color: var(--text-muted); font-weight: 500; display: block; margin-top: 2px; }
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .alfa-badge { display: inline-block; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 2px 7px; border-radius: 999px; margin-left: 4px; vertical-align: middle; }
     .page { padding-block: var(--space-7) var(--space-9); }
     .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: var(--space-5); flex-wrap: wrap; }
     .page-title-wrap { display: flex; flex-direction: column; gap: 4px; }
@@ -41,9 +36,7 @@
     .sk-avatar { width: 54px; height: 54px; border-radius: 50%; background: var(--surface-3); flex-shrink: 0; }
     .sk-lines { flex: 1; display: flex; flex-direction: column; gap: 8px; }
     .sk-line { height: 12px; border-radius: 6px; background: var(--surface-3); }
-    .sk-line.w-40 { width: 40%; }
-    .sk-line.w-25 { width: 25%; }
-    .sk-line.w-70 { width: 70%; }
+    .sk-line.w-40 { width: 40%; } .sk-line.w-25 { width: 25%; } .sk-line.w-70 { width: 70%; }
     .sk-bar { height: 42px; border-radius: var(--radius-sm); background: var(--surface-2); }
     .sk-actions { display: flex; gap: 8px; }
     .sk-btn { height: 38px; flex: 1; border-radius: var(--radius-sm); background: var(--surface-3); }
@@ -81,18 +74,21 @@
     .btn-lost-share { width: 100%; min-height: 40px; border-radius: var(--radius-sm); border: 1px solid var(--safe-border); background: var(--safe-soft); color: var(--safe-bright); font-family: inherit; font-size: var(--text-sm); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out); }
     .btn-lost-share svg { width: 15px; height: 15px; }
     .btn-lost-share:hover { background: var(--safe-soft-hover); }
-    .btn-lost-share:active { transform: scale(0.98); }
+    .lost-info { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: var(--text-xs); color: var(--text-muted); background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: var(--radius-sm); padding: 8px 10px; }
+    .lost-info strong { color: var(--accent-text); }
+    .lost-info .renew-btn { margin-left: auto; }
     .modal-card { width: 100%; max-width: 460px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 22px; box-shadow: var(--shadow-lg); transform: translateY(10px) scale(0.97); opacity: 0; transition: transform var(--dur-modal) var(--ease-out), opacity var(--dur-modal) var(--ease-out); max-height: calc(100dvh - 32px); overflow-y: auto; }
     .modal-backdrop.is-open .modal-card { transform: none; opacity: 1; }
     .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
     .modal-head h3 { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.015em; }
-    .modal-close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-3); color: var(--text-muted); display: grid; place-items: center; cursor: pointer; flex-shrink: 0; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out); }
+    .modal-close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-3); color: var(--text-muted); display: grid; place-items: center; cursor: pointer; flex-shrink: 0; }
     .modal-close:hover { background: var(--surface-4); color: var(--text); }
-    .modal-close:active { transform: scale(0.94); }
     .modal-close svg { width: 15px; height: 15px; }
     .modal-desc { font-size: var(--text-sm); color: var(--text-muted); line-height: 1.55; margin-bottom: 16px; }
     .modal-actions { display: flex; gap: 8px; margin-top: 16px; }
     .modal-actions .btn { flex: 1; }
+    .consent-box { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; margin-top: 12px; font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.5; }
+    .consent-box ul { padding-left: 16px; margin: 4px 0 0; display: flex; flex-direction: column; gap: 2px; }
     .qr-card { text-align: center; }
     .qr-box { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; display: inline-flex; justify-content: center; margin: 4px auto 12px; }
     .qr-box img { width: 220px; height: 220px; image-rendering: pixelated; }
@@ -102,14 +98,13 @@
     .redeem-icon { width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 12px; background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent); display: grid; place-items: center; }
     .redeem-icon svg { width: 22px; height: 22px; }
     .code-wrap { position: relative; }
-    .code-input { width: 100%; height: 58px; padding: 0 72px 0 16px; text-align: center; font-family: var(--font-mono); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: var(--bg); border: 1.5px solid var(--border-strong); border-radius: var(--radius-md); color: var(--text); transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
+    .code-input { width: 100%; height: 58px; padding: 0 72px 0 16px; text-align: center; font-family: var(--font-mono); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: var(--bg); border: 1.5px solid var(--border-strong); border-radius: var(--radius-md); color: var(--text); }
     .code-input::placeholder { color: var(--text-faint); letter-spacing: 0.08em; }
     .code-input:focus { outline: none; border-color: var(--accent-border); box-shadow: 0 0 0 3px var(--accent-soft); }
-    .paste-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); height: 38px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-3); color: var(--text-secondary); font-family: inherit; font-size: var(--text-xs); font-weight: 600; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out); }
+    .paste-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); height: 38px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-3); color: var(--text-secondary); font-family: inherit; font-size: var(--text-xs); font-weight: 600; cursor: pointer; }
     .paste-btn:hover { background: var(--surface-4); color: var(--text); }
     .inline-msg { margin-top: 10px; font-size: var(--text-sm); font-weight: 600; min-height: 20px; }
-    .inline-msg.is-err { color: var(--accent-text); }
-    .inline-msg.is-ok { color: var(--safe-bright); }
+    .inline-msg.is-err { color: var(--accent-text); } .inline-msg.is-ok { color: var(--safe-bright); }
     .guardians-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
     .guardian-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); }
     .guardian-row strong { font-size: var(--text-sm); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -144,7 +139,6 @@
     }
   </style>
 </head>
-
 <body>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
@@ -152,41 +146,24 @@
     <div class="container nav-inner">
       <a class="nav-brand" href="index.html">
         <span class="nav-brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </span>
         <div>
-          <h1>Zelo</h1>
+          <h1>Zelo <span class="alfa-badge">Alfa</span></h1>
           <span class="brand-sub">Painel de perfis</span>
         </div>
       </a>
-
       <div class="nav-actions">
         <button class="btn btn-secondary btn-sm" type="button" onclick="abrirModalCodigo()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
           <span>Código</span>
         </button>
         <a class="btn btn-primary btn-sm" href="configurador.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <line x1="12" y1="5" x2="12" y2="19" />
-            <line x1="5" y1="12" x2="19" y2="12" />
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           <span>Novo perfil</span>
         </a>
         <button class="btn btn-ghost btn-sm" type="button" title="Sair" onclick="fazerLogout()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-            <polyline points="16 17 21 12 16 7" />
-            <line x1="21" y1="12" x2="9" y2="12" />
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
           <span>Sair</span>
         </button>
       </div>
@@ -204,47 +181,15 @@
           <p class="page-sub">Cada perfil gera uma página pública de emergência vinculada à tag NFC.</p>
         </div>
       </div>
-
       <div id="list" class="profiles-list" aria-live="polite">
-        <div class="skeleton-card">
-          <div class="sk-top">
-            <div class="sk-avatar"></div>
-            <div class="sk-lines">
-              <div class="sk-line w-40"></div>
-              <div class="sk-line w-25"></div>
-            </div>
-          </div>
-          <div class="sk-bar"></div>
-          <div class="sk-actions">
-            <div class="sk-btn"></div>
-            <div class="sk-btn"></div>
-            <div class="sk-btn"></div>
-          </div>
-        </div>
-        <div class="skeleton-card">
-          <div class="sk-top">
-            <div class="sk-avatar"></div>
-            <div class="sk-lines">
-              <div class="sk-line w-40"></div>
-              <div class="sk-line w-25"></div>
-            </div>
-          </div>
-          <div class="sk-bar"></div>
-          <div class="sk-actions">
-            <div class="sk-btn"></div>
-            <div class="sk-btn"></div>
-            <div class="sk-btn"></div>
-          </div>
-        </div>
+        <div class="skeleton-card"><div class="sk-top"><div class="sk-avatar"></div><div class="sk-lines"><div class="sk-line w-40"></div><div class="sk-line w-25"></div></div></div><div class="sk-bar"></div><div class="sk-actions"><div class="sk-btn"></div><div class="sk-btn"></div><div class="sk-btn"></div></div></div>
+        <div class="skeleton-card"><div class="sk-top"><div class="sk-avatar"></div><div class="sk-lines"><div class="sk-line w-40"></div><div class="sk-line w-25"></div></div></div><div class="sk-bar"></div><div class="sk-actions"><div class="sk-btn"></div><div class="sk-btn"></div><div class="sk-btn"></div></div></div>
       </div>
-      <p
-        style="text-align:center; margin-top:28px; font-size:var(--text-xs); color:var(--text-muted); line-height:1.7;">
+      <p style="text-align:center; margin-top:28px; font-size:var(--text-xs); color:var(--text-muted); line-height:1.7;">
         Precisa de ajuda?
         <a href="como-usar.html" style="color:var(--accent-text); text-decoration:underline;">Guia de uso</a> ·
-        <a href="https://wa.me/5565996022396?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20o%20Zelo" target="_blank"
-          rel="noopener" style="color:var(--accent-text); text-decoration:underline;">WhatsApp</a> ·
-        <a href="mailto:suportezelobr@gmail.com" style="color:var(--accent-text); text-decoration:underline;">E-mail</a>
-        ·
+        <a href="https://wa.me/5565996022396?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20o%20Zelo" target="_blank" rel="noopener" style="color:var(--accent-text); text-decoration:underline;">WhatsApp</a> ·
+        <a href="mailto:suportezelobr@gmail.com" style="color:var(--accent-text); text-decoration:underline;">E-mail</a> ·
         <a href="privacidade.html" style="color:var(--accent-text); text-decoration:underline;">Privacidade</a>
       </p>
     </div>
@@ -254,125 +199,45 @@
 
   <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle" aria-hidden="true">
     <div class="modal-card qr-card">
-      <div class="modal-head">
-        <h3 id="qrTitle">QR Code</h3>
-        <button class="modal-close" type="button" onclick="fecharQRCode()" aria-label="Fechar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-      <p class="modal-desc" style="margin-bottom:12px;">Plano B para celulares sem NFC ou com NFC desligado. Imprima e
-        cole na mochila.</p>
+      <div class="modal-head"><h3 id="qrTitle">QR Code</h3><button class="modal-close" type="button" onclick="fecharQRCode()" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+      <p class="modal-desc" style="margin-bottom:12px;">Aponte a câmera de outro celular para o QR Code.</p>
       <div class="qr-box"><img id="qrImage" alt="QR Code do perfil"></div>
       <div class="qr-url" id="qrUrl"></div>
       <div class="qr-actions">
-        <button class="btn btn-primary" type="button" onclick="baixarQR()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          Baixar PNG
-        </button>
-        <button class="btn btn-secondary" type="button" onclick="imprimirQR()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <polyline points="6 9 6 2 18 2 18 9" />
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-            <rect x="6" y="14" width="12" height="8" />
-          </svg>
-          Imprimir
-        </button>
-        <button class="btn btn-secondary" type="button" onclick="copiarQRUrl()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-          </svg>
-          Copiar
-        </button>
+        <button class="btn btn-primary" type="button" onclick="baixarQR()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Baixar PNG</button>
+        <button class="btn btn-secondary" type="button" onclick="imprimirQR()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Imprimir</button>
+        <button class="btn btn-secondary" type="button" onclick="copiarQRUrl()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar</button>
       </div>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="redeemModal" role="dialog" aria-modal="true" aria-labelledby="redeemTitle"
-    aria-hidden="true">
+  <div class="modal-backdrop" id="redeemModal" role="dialog" aria-modal="true" aria-labelledby="redeemTitle" aria-hidden="true">
     <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="redeemTitle">Vincular criança</h3>
-        <button class="modal-close" type="button" onclick="fecharModalCodigo()" aria-label="Fechar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-      <div class="redeem-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-          stroke-linejoin="round">
-          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-        </svg>
-      </div>
-      <p class="modal-desc" style="text-align:center;">Digite o código de convite enviado pelo outro responsável para
-        adicionar o perfil ao seu painel.</p>
+      <div class="modal-head"><h3 id="redeemTitle">Vincular criança</h3><button class="modal-close" type="button" onclick="fecharModalCodigo()" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+      <div class="redeem-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+      <p class="modal-desc" style="text-align:center;">Digite o código de convite enviado pelo outro responsável.</p>
       <form id="redeemForm" novalidate>
         <div class="code-wrap">
-          <input type="text" id="redeemInput" class="code-input" placeholder="ZELO-XXXXXXXX" maxlength="16"
-            autocomplete="off" spellcheck="false" required>
+          <input type="text" id="redeemInput" class="code-input" placeholder="ZELO-XXXXXXXX" maxlength="16" autocomplete="off" spellcheck="false" required>
           <button type="button" class="paste-btn" onclick="colarCodigo()">Colar</button>
         </div>
-        <button type="submit" class="btn btn-primary" id="btnRedeem" style="width:100%; margin-top:12px;">Vincular
-          perfil</button>
+        <button type="submit" class="btn btn-primary" id="btnRedeem" style="width:100%; margin-top:12px;">Vincular perfil</button>
         <div class="inline-msg" id="redeemMsg" aria-live="polite"></div>
       </form>
-      <p style="font-size:var(--text-xs); color:var(--text-faint); text-align:center; margin-top:8px;">Formato
-        <strong>ZELO-XXXXXXXX</strong> · expira em 7 dias · uso único
-      </p>
+      <p style="font-size:var(--text-xs); color:var(--text-faint); text-align:center; margin-top:8px;">Formato <strong>ZELO-XXXXXXXX</strong> · expira em 7 dias · uso único</p>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="guardiansModal" role="dialog" aria-modal="true" aria-labelledby="guardiansTitle"
-    aria-hidden="true">
+  <div class="modal-backdrop" id="guardiansModal" role="dialog" aria-modal="true" aria-labelledby="guardiansTitle" aria-hidden="true">
     <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="guardiansTitle">Responsáveis</h3>
-        <button class="modal-close" type="button" onclick="fecharModalResponsaveis()" aria-label="Fechar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="guardians-list" id="guardiansList">
-        <div class="skeleton-card" style="padding:12px;">
-          <div class="sk-top">
-            <div class="sk-avatar" style="width:36px;height:36px;"></div>
-            <div class="sk-lines">
-              <div class="sk-line w-40"></div>
-              <div class="sk-line w-70"></div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="modal-head"><h3 id="guardiansTitle">Responsáveis</h3><button class="modal-close" type="button" onclick="fecharModalResponsaveis()" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+      <div class="guardians-list" id="guardiansList"></div>
       <div id="guardiansNote" class="inline-msg" style="text-align:center; margin-bottom:8px;"></div>
-
       <div class="invite-divider"></div>
       <h4 style="font-size:var(--text-sm); font-weight:700; margin-bottom:10px;">Convidar outro responsável</h4>
       <div class="invite-row">
         <select id="inviteRole" class="select" aria-label="Papel do responsável">
-          <option value="Mãe">Mãe</option>
-          <option value="Pai">Pai</option>
-          <option value="Avó/Avô">Avó/Avô</option>
-          <option value="Babá">Babá</option>
-          <option value="Outro">Outro</option>
+          <option value="Mãe">Mãe</option><option value="Pai">Pai</option><option value="Avó/Avô">Avó/Avô</option><option value="Babá">Babá</option><option value="Outro">Outro</option>
         </select>
         <button class="btn btn-secondary" type="button" onclick="gerarConvite()">Gerar código</button>
       </div>
@@ -380,48 +245,39 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" id="lostModal" role="dialog" aria-modal="true" aria-labelledby="lostTitle"
-    aria-hidden="true">
+  <div class="modal-backdrop" id="lostModal" role="dialog" aria-modal="true" aria-labelledby="lostTitle" aria-hidden="true">
     <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="lostTitle">Marcar como perdido</h3>
-        <button class="modal-close" type="button" onclick="fecharModalPerdido()" aria-label="Fechar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
+      <div class="modal-head"><h3 id="lostTitle">Marcar como perdido</h3><button class="modal-close" type="button" onclick="fecharModalPerdido()" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+      <p class="modal-desc">Ao publicar este alerta, as seguintes informações ficarão públicas no mural de crianças:</p>
+      <div class="consent-box">
+        <strong>O que será público:</strong>
+        <ul>
+          <li>Primeiro nome e inicial do sobrenome</li>
+          <li>Cidade (se informada)</li>
+          <li>Status "alerta ativo" e tempo decorrido</li>
+        </ul>
+        <p style="margin-top:6px; font-size:11px; color:var(--text-muted);">Nenhum telefone, endereço, escola, rotina ou informação de saúde é exibido no mural.</p>
       </div>
-      <p class="modal-desc" id="lostDesc">Informe onde a criança foi vista por último. O alerta será publicado
-        imediatamente no mural público.</p>
-      <div class="field">
-        <label class="field-label" for="lostLocation">Último local visto</label>
-        <input type="text" id="lostLocation" class="input" placeholder="Ex.: Escola Municipal, saída às 17h"
-          maxlength="140">
+      <div class="field" style="margin-top:12px;">
+        <label class="field-label" for="lostLocation">Cidade / região (opcional, aparece no mural)</label>
+        <input type="text" id="lostLocation" class="input" placeholder="Ex.: São Paulo" maxlength="60">
       </div>
+      <label class="switch-label" style="margin-top:14px; align-items:flex-start;">
+        <input type="checkbox" id="lostConsent">
+        <span class="switch-track" style="margin-top:2px;"></span>
+        <span>Confirmo que sou responsável legal e autorizo a publicação deste alerta.</span>
+      </label>
       <div class="modal-actions">
         <button class="btn btn-ghost" type="button" onclick="fecharModalPerdido()">Cancelar</button>
-        <button class="btn btn-primary" type="button" id="btnConfirmLost" onclick="confirmarPerdido()">Publicar
-          alerta</button>
+        <button class="btn btn-primary" type="button" id="btnConfirmLost" onclick="confirmarPerdido()">Publicar alerta</button>
       </div>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle"
-    aria-hidden="true">
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-hidden="true">
     <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="confirmTitle">Confirmar</h3>
-        <button class="modal-close" type="button" onclick="fecharConfirmacao()" aria-label="Fechar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-      <p class="modal-desc" id="confirmDesc" style="margin-bottom:0;"></p>
+      <div class="modal-head"><h3 id="confirmTitle">Confirmar</h3><button class="modal-close" type="button" onclick="fecharConfirmacao()" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+            <p class="modal-desc" id="confirmDesc" style="margin-bottom:0;"></p>
       <div class="modal-actions">
         <button class="btn btn-ghost" type="button" onclick="fecharConfirmacao()">Cancelar</button>
         <button class="btn btn-primary" type="button" id="btnConfirmOk">Confirmar</button>
@@ -435,7 +291,8 @@
     import {
       supabase, listProfiles, deleteProfile, markAsLost, markAsFound,
       createInvite, redeemInvite, listGuardians, removeGuardian, logout,
-      pauseProfile, publicProfileUrl, publicDisplayName, publicInitials
+      pauseProfile, regeneratePublicToken, publicProfileUrl, publicDisplayName, publicInitials,
+      renewLostReport
     } from './supabase.js';
 
     const { data: { session } } = await supabase.auth.getSession();
@@ -469,7 +326,8 @@
       alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
       safe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
       users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-      trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>'
+      trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
+      refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>'
     };
 
     function showToast(msg) {
@@ -488,6 +346,13 @@
     function formatDate(iso) {
       try { return new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }); }
       catch { return ''; }
+    }
+
+    function horasRestantes(iso) {
+      if (!iso) return 0;
+      const diff = new Date(iso).getTime() - Date.now();
+      if (diff <= 0) return 0;
+      return Math.ceil(diff / 3600000);
     }
 
     async function copiarTexto(texto, msgSucesso) {
@@ -556,7 +421,7 @@
           const publicName = publicDisplayName(p);
           const initial = publicInitials(p);
           const date = new Date(p.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
-          const url = publicProfileUrl(p.id);
+          const url = publicProfileUrl(p);
           const isLost = Boolean(p.is_lost);
 
           const actionBtn = isLost
@@ -566,6 +431,15 @@
           const lostShare = isLost
             ? '<button class="btn-lost-share" type="button" data-share-lost="' + p.id + '" data-name="' + escape(publicName) + '">' + IC.share + ' Compartilhar alerta de desaparecimento</button>'
             : '';
+
+          let lostInfo = '';
+          if (isLost && p.lost_report) {
+            const h = horasRestantes(p.lost_report.expires_at);
+            lostInfo = '<div class="lost-info">' +
+              '<span>Alerta ativo — <strong>expira em ' + (h > 0 ? h + 'h' : 'agora') + '</strong></span>' +
+              '<button class="btn-mini renew-btn" type="button" data-renew="' + p.id + '">' + IC.refresh + ' Renovar 72h</button>' +
+              '</div>';
+          }
 
           const badge = isLost ? '<span class="badge badge-lost">PERDIDO</span>' : '';
 
@@ -594,8 +468,10 @@
             '<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:var(--text-xs); font-weight:700;">' +
             '<span style="color:' + (p.active === false ? 'var(--accent-text)' : 'var(--safe-bright)') + ';">● ' + (p.active === false ? 'Pausado' : 'Ativo') + '</span>' +
             '<button class="btn-mini" type="button" data-toggle-active="' + p.id + '" data-active="' + (p.active !== false) + '">' + (p.active === false ? 'Reativar' : 'Pausar') + '</button>' +
+            '<button class="btn-mini" type="button" data-regen-token="' + p.id + '">' + IC.refresh + ' Gerar novo link</button>' +
             '</div>' +
 
+            lostInfo +
             lostShare +
 
             '<div class="profile-actions">' +
@@ -730,10 +606,44 @@
           }
         });
       });
+
+      list.querySelectorAll('[data-regen-token]').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+          const ok = await confirmarAcao({
+            title: 'Gerar novo link',
+            desc: 'O link, o QR e a tag NFC atuais param de funcionar na hora. Será preciso gerar um novo QR/imprimir e gravar a tag de novo. Deseja continuar?',
+            okLabel: 'Gerar novo link',
+            danger: true
+          });
+          if (!ok) return;
+          try {
+            btn.disabled = true;
+            await regeneratePublicToken(btn.dataset.regenToken);
+            showToast('Novo link gerado. QR e tag antigos foram invalidados.');
+            load();
+          } catch (e) {
+            btn.disabled = false;
+            showToast('Erro: ' + e.message);
+          }
+        });
+      });
+
+      list.querySelectorAll('[data-renew]').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+          try {
+            btn.disabled = true;
+            await renewLostReport(btn.dataset.renew);
+            showToast('Alerta renovado por mais 72h.');
+            load();
+          } catch (e) {
+            btn.disabled = false;
+            showToast('Erro ao renovar: ' + e.message);
+          }
+        });
+      });
     }
 
     const modalStack = [];
-
     function openModal(el) {
       modalStack.push(el);
       el.classList.add('is-open');
@@ -742,7 +652,6 @@
       const focusable = el.querySelector('button, [href], input, select, textarea');
       if (focusable) setTimeout(function () { focusable.focus({ preventScroll: true }); }, 60);
     }
-
     function closeModal(el) {
       el.classList.remove('is-open');
       el.setAttribute('aria-hidden', 'true');
@@ -750,13 +659,9 @@
       if (i >= 0) modalStack.splice(i, 1);
       if (!modalStack.length) document.documentElement.style.overflow = '';
     }
-
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modalStack.length) {
-        closeModal(modalStack[modalStack.length - 1]);
-      }
+      if (e.key === 'Escape' && modalStack.length) closeModal(modalStack[modalStack.length - 1]);
     });
-
     document.querySelectorAll('.modal-backdrop').forEach(function (backdrop) {
       backdrop.addEventListener('click', function (e) {
         if (e.target === backdrop) closeModal(backdrop);
@@ -787,9 +692,8 @@
     window.abrirModalPerdido = function (profileId, name) {
       pendingLostId = profileId;
       document.getElementById('lostTitle').textContent = 'Marcar ' + name + ' como perdido';
-      document.getElementById('lostDesc').textContent = 'Informe onde ' + name + ' foi visto(a) por último. O alerta será publicado imediatamente no mural público.';
-      const input = document.getElementById('lostLocation');
-      input.value = '';
+      document.getElementById('lostLocation').value = '';
+      document.getElementById('lostConsent').checked = false;
       openModal(document.getElementById('lostModal'));
     };
     window.fecharModalPerdido = function () {
@@ -798,13 +702,17 @@
     };
     window.confirmarPerdido = async function () {
       if (!pendingLostId) return;
+      if (!document.getElementById('lostConsent').checked) {
+        showToast('Confirme o consentimento do responsável para publicar o alerta.');
+        return;
+      }
       const loc = document.getElementById('lostLocation').value.trim() || 'Local não informado';
       const btn = document.getElementById('btnConfirmLost');
       btn.disabled = true; btn.textContent = 'Publicando...';
       try {
         await markAsLost(pendingLostId, loc);
         fecharModalPerdido();
-        showToast('Alerta publicado no mural.');
+        showToast('Alerta publicado no mural por 72h.');
         load();
       } catch (e) {
         showToast('Erro ao marcar como perdido: ' + e.message);
@@ -820,7 +728,6 @@
       const img = document.getElementById('qrImage');
       img.removeAttribute('src');
       openModal(document.getElementById('qrModal'));
-
       try {
         const qr = qrcode(0, 'M');
         qr.addData(url);
@@ -831,7 +738,6 @@
         document.getElementById('qrUrl').textContent = 'Erro ao gerar QR: ' + e.message;
       }
     };
-
     window.fecharQRCode = function () { closeModal(document.getElementById('qrModal')); };
     window.baixarQR = function () {
       if (!currentQR.dataUrl) return showToast('QR ainda não carregado.');
@@ -844,7 +750,6 @@
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
     };
     window.copiarQRUrl = function () { copiarTexto(currentQR.url, 'Link copiado!'); };
-
     window.imprimirQR = function () {
       if (!currentQR.dataUrl) return showToast('QR ainda não carregado.');
       const w = window.open('', '_blank', 'width=700,height=900');
@@ -881,20 +786,17 @@
       document.getElementById('guardiansTitle').textContent = 'Responsáveis por ' + name;
       document.getElementById('inviteResult').classList.add('hidden');
       document.getElementById('guardiansNote').textContent = '';
-      document.getElementById('guardiansList').innerHTML =
-        '<div style="color:var(--text-muted);font-size:var(--text-sm);padding:12px 0;">Carregando responsáveis...</div>';
+      document.getElementById('guardiansList').innerHTML = '<div style="color:var(--text-muted);font-size:var(--text-sm);padding:12px 0;">Carregando responsáveis...</div>';
       openModal(document.getElementById('guardiansModal'));
 
       try {
         const guardians = await listGuardians(profileId);
         currentGuardiansCache = guardians || [];
         currentIsPrimaryViewer = currentGuardiansCache.some(function (g) { return g.user_id === currentUserId && g.is_primary; });
-
         if (!currentGuardiansCache.length) {
           document.getElementById('guardiansList').innerHTML = '<div style="color:var(--text-muted);font-size:var(--text-sm);">Nenhum responsável encontrado.</div>';
           return;
         }
-
         document.getElementById('guardiansList').innerHTML = currentGuardiansCache.map(function (g) {
           const isMe = g.user_id === currentUserId;
           const roleLabel = g.is_primary ? 'Responsável Principal' : (g.role || 'Responsável');
@@ -905,20 +807,11 @@
           const meta = displayName ? (escape(displayName) + ' • ' + escape(email)) : escape(email);
           const shortId = g.user_id ? g.user_id.substring(0, 8) : '';
           const since = g.created_at ? ' • desde ' + formatDate(g.created_at) : '';
-
           let removeBtn = '';
           if (currentIsPrimaryViewer && !g.is_primary) {
             removeBtn = '<button class="btn btn-danger btn-sm" type="button" data-remove-guardian="' + escape(g.user_id) + '" data-label="' + escape(displayName || email) + '">' + IC.trash + ' Remover</button>';
           }
-
-          return '<div class="guardian-row">' +
-            '<div>' +
-            '<strong>' + escape(roleLabel) + badgePrimary + badgeYou + '</strong>' +
-            '<div class="guardian-sub">' + meta + '</div>' +
-            '<div class="guardian-id">ID: ' + escape(shortId) + '…' + since + '</div>' +
-            '</div>' +
-            removeBtn +
-            '</div>';
+          return '<div class="guardian-row"><div><strong>' + escape(roleLabel) + badgePrimary + badgeYou + '</strong><div class="guardian-sub">' + meta + '</div><div class="guardian-id">ID: ' + escape(shortId) + '…' + since + '</div></div>' + removeBtn + '</div>';
         }).join('');
 
         const noteEl = document.getElementById('guardiansNote');
@@ -953,7 +846,6 @@
         document.getElementById('guardiansList').innerHTML = '<div class="inline-msg is-err">Erro: ' + escape(e.message) + '</div>';
       }
     };
-
     window.fecharModalResponsaveis = function () {
       closeModal(document.getElementById('guardiansModal'));
       currentGuardianProfileId = null;
@@ -975,7 +867,6 @@
           '<button class="btn btn-secondary" type="button" data-copy-invite="' + escape(code) + '">' + IC.copy + ' Copiar</button>' +
           '<button class="btn btn-success" type="button" data-share-invite="' + escape(code) + '">' + IC.share + ' Compartilhar</button>' +
           '</div>';
-
         resultEl.querySelectorAll('[data-copy-invite]').forEach(function (b) {
           b.addEventListener('click', async function () {
             const ok = await copiarTexto(b.dataset.copyInvite, 'Código copiado!');
@@ -1025,7 +916,6 @@
     document.getElementById('redeemInput').addEventListener('input', function (e) {
       e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, '');
     });
-
     window.colarCodigo = async function () {
       try {
         const text = await navigator.clipboard.readText();
@@ -1038,7 +928,6 @@
         showToast('Permita o acesso à área de transferência ou cole manualmente.');
       }
     };
-
     document.getElementById('redeemForm').addEventListener('submit', async function (e) {
       e.preventDefault();
       const input = document.getElementById('redeemInput');
@@ -1064,5 +953,4 @@
     load();
   </script>
 </body>
-
 </html>

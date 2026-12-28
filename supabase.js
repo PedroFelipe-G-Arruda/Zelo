@@ -5,22 +5,23 @@ const SUPABASE_ANON_KEY = 'sb_publishable_YngN8yIYIjew45Y1mNgahw_L0VCLEW6';
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-
 // ==========================================
 // HELPERS PÚBLICOS
 // ==========================================
 
 export function buildEmergencyUrl(profileOrId) {
-  const id = typeof profileOrId === 'string' ? profileOrId : profileOrId?.id;
-  if (!id) return null;
-  return location.origin + '/emergencia.html?id=' + id;
+  const profile = typeof profileOrId === 'object' ? profileOrId : null;
+  const id = typeof profileOrId === 'string' ? profileOrId : profile?.id;
+  const token = profile?.public_token;
+  if (token) return location.origin + '/emergencia.html?t=' + token;
+  if (id) return location.origin + '/emergencia.html?id=' + id;
+  return null;
 }
 
 export function publicProfileUrl(profileOrId) {
   return buildEmergencyUrl(profileOrId);
 }
 
-// Nome público: "Primeiro Ú." por padrão; completo só se o responsável autorizou
 export function publicDisplayName(profile) {
   const child = profile?.data?.child || {};
   const full = (child.name || profile?.child_name || 'Criança').trim();
@@ -32,7 +33,6 @@ export function publicDisplayName(profile) {
   return parts[0] + ' ' + parts[parts.length - 1][0].toUpperCase() + '.';
 }
 
-// Iniciais: primeiro + último (ignora "de, da, do, dos, das, e")
 export function publicInitials(profile) {
   const child = profile?.data?.child || {};
   const full = (child.name || profile?.child_name || '?').trim();
@@ -92,6 +92,20 @@ export async function loadProfileByToken(token) {
   return data;
 }
 
+// Ficha pública: prefere ?t= e só aceita ?id= legado quando o perfil nunca foi rotacionado
+export async function loadPublicProfile(id, token) {
+  if (token) {
+    try { return await loadProfileByToken(token); } catch (e) { /* cai no legado */ }
+  }
+  if (id) {
+    try {
+      const p = await loadProfile(id);
+      if (p && p.public_token === id) return p;
+    } catch (e) { }
+  }
+  return null;
+}
+
 export async function pauseProfile(id, paused) {
   const { error } = await supabase
     .from('profiles')
@@ -129,17 +143,28 @@ export async function listProfiles() {
     .in('id', ids)
     .order('created_at', { ascending: false })
     .order('child_name', { ascending: true });
-
   if (error) throw error;
 
-  return (data || []).sort((a, b) => {
-    const ta = new Date(a.created_at).getTime();
-    const tb = new Date(b.created_at).getTime();
-    if (tb !== ta) return tb - ta;
-    const na = (a.child_name || '').localeCompare((b.child_name || ''), 'pt-BR', { sensitivity: 'base' });
-    if (na !== 0) return na;
-    return String(a.id).localeCompare(String(b.id));
-  });
+  // alertas ativos (para expiração/renovação no painel)
+  const { data: reports } = await supabase
+    .from('lost_reports')
+    .select('profile_id, expires_at, created_at, city, last_seen_location')
+    .in('profile_id', ids)
+    .is('resolved_at', null);
+
+  const byProfile = {};
+  (reports || []).forEach(r => { byProfile[r.profile_id] = r; });
+
+  return (data || [])
+    .map(p => ({ ...p, lost_report: byProfile[p.id] || null }))
+    .sort((a, b) => {
+      const ta = new Date(a.created_at).getTime();
+      const tb = new Date(b.created_at).getTime();
+      if (tb !== ta) return tb - ta;
+      const na = (a.child_name || '').localeCompare((b.child_name || ''), 'pt-BR', { sensitivity: 'base' });
+      if (na !== 0) return na;
+      return String(a.id).localeCompare(String(b.id));
+    });
 }
 
 export async function updateProfile(id, config) {
@@ -168,7 +193,7 @@ export async function deleteProfile(id) {
 // CRIANÇA PERDIDA / SEGURA
 // ==========================================
 
-export async function markAsLost(profileId, location) {
+export async function markAsLost(profileId, location, city) {
   const { error: err1 } = await supabase
     .from('profiles')
     .update({ is_lost: true })
@@ -181,10 +206,28 @@ export async function markAsLost(profileId, location) {
     .eq('profile_id', profileId)
     .is('resolved_at', null);
 
+  const expiresAt = new Date(Date.now() + 72 * 60 * 60 * 1000).toISOString();
+
   const { error: err2 } = await supabase
     .from('lost_reports')
-    .insert([{ profile_id: profileId, last_seen_location: location }]);
+    .insert([{
+      profile_id: profileId,
+      last_seen_location: location || null,
+      city: city || null,
+      expires_at: expiresAt
+    }]);
   if (err2) throw err2;
+}
+
+export async function renewLostReport(profileId) {
+  const expiresAt = new Date(Date.now() + 72 * 60 * 60 * 1000).toISOString();
+  const { error } = await supabase
+    .from('lost_reports')
+    .update({ expires_at: expiresAt })
+    .eq('profile_id', profileId)
+    .is('resolved_at', null);
+  if (error) throw error;
+  return expiresAt;
 }
 
 export async function markAsFound(profileId) {
@@ -203,10 +246,12 @@ export async function markAsFound(profileId) {
 }
 
 export async function listLostChildren() {
+  const nowIso = new Date().toISOString();
   const { data, error } = await supabase
     .from('lost_reports')
     .select('*, profile:profiles(id, public_token, child_name, data)')
     .is('resolved_at', null)
+    .gt('expires_at', nowIso)
     .order('created_at', { ascending: false });
   if (error) throw error;
   return data || [];

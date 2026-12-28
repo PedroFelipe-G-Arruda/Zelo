@@ -11,216 +11,47 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="zelo.css">
-
   <style>
-    .site-nav {
-      position: sticky; top: 0; z-index: var(--z-nav);
-      height: var(--nav-height);
-      display: flex; align-items: center;
-      background: var(--nav-bg);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
-      backdrop-filter: blur(16px) saturate(140%);
-      border-bottom: 1px solid var(--nav-border);
-    }
+    .site-nav { position: sticky; top: 0; z-index: var(--z-nav); height: var(--nav-height); display: flex; align-items: center; background: var(--nav-bg); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); border-bottom: 1px solid var(--nav-border); }
     .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .nav-brand {
-      display: inline-flex; align-items: center; gap: 9px;
-      font-weight: 800; font-size: 1.12rem; letter-spacing: -0.02em;
-      text-decoration: none; color: var(--text);
-    }
+    .nav-brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 1.12rem; letter-spacing: -0.02em; text-decoration: none; color: var(--text); }
     .nav-brand svg { width: 22px; height: 22px; color: var(--accent); }
-    .nav-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 12px; border-radius: var(--radius-sm);
-      font-size: var(--text-sm); font-weight: 600; color: var(--text-secondary);
-      text-decoration: none;
-      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
-    }
+    .nav-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: var(--radius-sm); font-size: var(--text-sm); font-weight: 600; color: var(--text-secondary); text-decoration: none; }
     .nav-link:hover { background: var(--hover); color: var(--text); }
-
     .mural-page { padding-block: var(--space-7) var(--space-9); }
-    .mural-head {
-      display: flex; flex-direction: column; gap: 10px;
-      max-width: 640px; margin-bottom: var(--space-6);
-    }
-    .mural-head h1 {
-      font-size: clamp(1.75rem, 3vw, 2.3rem);
-      font-weight: 800; letter-spacing: -0.03em; line-height: 1.15;
-    }
-
-    .tabs {
-      display: inline-flex;
-      gap: 6px;
-      padding: 4px;
-      background: var(--surface-1);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
-    }
-    .tab-btn {
-      display: inline-flex; align-items: center; gap: 7px;
-      height: 38px; padding: 0 16px;
-      border-radius: var(--radius-pill);
-      border: none; background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit; font-size: var(--text-sm); font-weight: 700;
-      cursor: pointer;
-      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
-    }
-    .tab-btn:hover { color: var(--text); background: var(--hover); }
-    .tab-btn.is-active-lost {
-      background: var(--accent); color: #fff;
-      box-shadow: var(--shadow-accent);
-    }
-    .tab-btn.is-active-safe {
-      background: var(--safe); color: #fff;
-      box-shadow: 0 4px 12px -4px rgba(22, 163, 74, 0.45);
-    }
-    .tab-count {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-width: 20px; height: 20px; padding: 0 6px;
-      border-radius: 999px;
-      font-size: 11px; font-weight: 800;
-      background: rgba(255,255,255,0.22);
-    }
-    .tab-btn:not(.is-active-lost):not(.is-active-safe) .tab-count {
-      background: var(--surface-3); color: var(--text-muted);
-    }
-
-    .intro-box {
-      background: var(--surface-1);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      margin-bottom: 22px;
-      font-size: var(--text-sm);
-      color: var(--text-secondary);
-      line-height: 1.55;
-      box-shadow: var(--shadow-sm);
-    }
+    .mural-head { display: flex; flex-direction: column; gap: 10px; max-width: 640px; margin-bottom: var(--space-6); }
+    .mural-head h1 { font-size: clamp(1.75rem, 3vw, 2.3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+    .tabs { display: inline-flex; gap: 6px; padding: 4px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-pill); margin-bottom: 18px; box-shadow: var(--shadow-sm); }
+    .tab-btn { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 16px; border-radius: var(--radius-pill); border: none; background: transparent; color: var(--text-secondary); font-family: inherit; font-size: var(--text-sm); font-weight: 700; cursor: pointer; }
+    .tab-btn.is-active-lost { background: var(--accent); color: #fff; box-shadow: var(--shadow-accent); }
+    .tab-btn.is-active-safe { background: var(--safe); color: #fff; }
+    .tab-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(255,255,255,0.22); }
+    .tab-btn:not(.is-active-lost):not(.is-active-safe) .tab-count { background: var(--surface-3); color: var(--text-muted); }
+    .intro-box { background: var(--surface-1); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 22px; font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.55; }
     .intro-box.is-safe { border-left-color: var(--safe); }
-    .intro-box strong { color: var(--text); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .child-card {
-      background: var(--surface-1);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      display: flex; flex-direction: column;
-      text-decoration: none; color: inherit;
-      transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
-      animation: cardIn 300ms var(--ease-out) both;
-    }
-    @keyframes cardIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: none; }
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .child-card:hover {
-        transform: translateY(-3px);
-        border-color: var(--border-strong);
-        box-shadow: var(--shadow-md);
-      }
-    }
-
-    .card-banner {
-      padding: 20px;
-      text-align: center;
-      background: linear-gradient(160deg, #dc2f3d, #a81c28);
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .child-card { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+    .card-banner { padding: 20px; text-align: center; background: linear-gradient(160deg, #dc2f3d, #a81c28); }
     .card-banner.safe { background: linear-gradient(160deg, #16a34a, #15803d); }
-    .card-avatar {
-      width: 72px; height: 72px;
-      border-radius: 50%;
-      margin: 0 auto;
-      background: #fff;
-      color: #b91c1c;
-      display: grid; place-items: center;
-      font-size: 1.8rem; font-weight: 800;
-    }
+    .card-avatar { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto; background: #fff; color: #b91c1c; display: grid; place-items: center; font-size: 1.8rem; font-weight: 800; }
     .card-banner.safe .card-avatar { color: #15803d; }
-
-    .card-body {
-      padding: 16px;
-      display: flex; flex-direction: column; gap: 8px; flex: 1;
-    }
-    .card-name {
-      font-size: 1.12rem; font-weight: 800; letter-spacing: -0.015em;
-    }
-    .card-status {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 0.78rem; font-weight: 800;
-      color: var(--accent-text);
-    }
+    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-name { font-size: 1.12rem; font-weight: 800; letter-spacing: -0.015em; }
+    .card-status { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 800; color: var(--accent-text); }
     .card-status.safe { color: var(--safe-bright); }
-    .card-status .dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: currentColor;
-    }
-    .card-location {
-      font-size: var(--text-sm); color: var(--text-muted);
-      line-height: 1.45; flex: 1;
-    }
-    .card-location strong { color: var(--text); }
-    .card-cta {
-      margin-top: 6px;
-      height: 40px; border-radius: var(--radius-sm);
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      font-size: var(--text-sm); font-weight: 700;
-      background: var(--accent-soft); color: var(--accent-text);
-      border: 1px solid var(--accent-border);
-    }
-    .card-cta.safe {
-      background: var(--safe-soft); color: var(--safe-bright);
-      border-color: var(--safe-border);
-    }
-
-    .skeleton-card {
-      background: var(--surface-1);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-    }
+    .card-location { font-size: var(--text-sm); color: var(--text-muted); line-height: 1.45; flex: 1; }
+    .card-cta { margin-top: 6px; height: 40px; border-radius: var(--radius-sm); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: var(--text-sm); font-weight: 700; background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-border); }
+    .skeleton-card { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
     .sk-banner { height: 112px; background: var(--surface-3); }
     .sk-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
     .sk-line { height: 12px; border-radius: 6px; background: var(--surface-3); }
-    .sk-line.w-50 { width: 50%; }
-    .sk-line.w-75 { width: 75%; }
-    .sk-line.w-full { width: 100%; }
+    .sk-line.w-50 { width: 50%; } .sk-line.w-75 { width: 75%; } .sk-line.w-full { width: 100%; }
     .sk-btn { height: 40px; border-radius: var(--radius-sm); background: var(--surface-2); margin-top: 6px; }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      background: var(--surface-1);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      padding: 52px 24px;
-      text-align: center;
-      box-shadow: var(--shadow-sm);
-    }
-    .empty-icon {
-      width: 56px; height: 56px; border-radius: 16px;
-      margin: 0 auto 12px;
-      background: var(--surface-3);
-      color: var(--text-muted);
-      display: grid; place-items: center;
-    }
+    .empty-state { grid-column: 1 / -1; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 52px 24px; text-align: center; box-shadow: var(--shadow-sm); }
+    .empty-icon { width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 12px; background: var(--surface-3); color: var(--text-muted); display: grid; place-items: center; }
     .empty-state h2 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
     .empty-state p { font-size: var(--text-sm); color: var(--text-muted); }
-
-    @media (prefers-reduced-motion: reduce) {
-      .child-card { animation: none; }
-    }
+    .empty-state .btn { margin-top: 14px; }
   </style>
 </head>
 <body>
@@ -229,8 +60,9 @@
       <a class="nav-brand" href="index.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         <span>Zelo</span>
+        <span style="font-size:0.62rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent-text); background:var(--accent-soft); border:1px solid var(--accent-border); padding:2px 7px; border-radius:999px; white-space:nowrap;">Alfa</span>
       </a>
-      <nav class="nav-actions" aria-label="Navegação">
+      <nav aria-label="Navegação">
         <a class="nav-link" href="index.html">Início</a>
         <a class="btn btn-secondary btn-sm" href="login.html">Entrar</a>
       </nav>
@@ -242,24 +74,17 @@
       <div class="mural-head">
         <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Comunidade</p>
         <h1>Mural de crianças</h1>
-        <p class="lead">Alertas compartilhados por responsáveis que usam o Zelo. Se você tiver informação, entre em contato imediatamente.</p>
+        <p class="lead">Alertas ativos compartilhados por responsáveis que usam o Zelo. Se você tiver informação, toque no cartão para ver mais detalhes.</p>
       </div>
 
       <div class="tabs" role="tablist" aria-label="Status dos alertas">
-        <button class="tab-btn is-active-lost" id="tabLost" role="tab" aria-selected="true" onclick="mudarAba('lost')">
-          Desaparecidas <span class="tab-count" id="countLost">—</span>
-        </button>
-        <button class="tab-btn" id="tabSafe" role="tab" aria-selected="false" onclick="mudarAba('safe')">
-          Encontradas <span class="tab-count" id="countSafe">—</span>
-        </button>
+        <button class="tab-btn is-active-lost" id="tabLost" role="tab" aria-selected="true" onclick="mudarAba('lost')">Desaparecidas <span class="tab-count" id="countLost">—</span></button>
+        <button class="tab-btn" id="tabSafe" role="tab" aria-selected="false" onclick="mudarAba('safe')">Encontradas <span class="tab-count" id="countSafe">—</span></button>
       </div>
 
-      <div class="intro-box" id="introBox">
-        <strong>Ajuda comunitária.</strong> Abaixo estão as crianças reportadas como perdidas. Se tiver qualquer informação, ligue para os pais ou compartilhe o alerta.
-      </div>
+      <div class="intro-box" id="introBox">Abaixo estão as crianças reportadas como perdidas. Cartões são minimizados por privacidade.</div>
 
       <div class="grid" id="grid" aria-live="polite">
-        <div class="skeleton-card"><div class="sk-banner"></div><div class="sk-body"><div class="sk-line w-50"></div><div class="sk-line w-75"></div><div class="sk-line w-full"></div><div class="sk-btn"></div></div></div>
         <div class="skeleton-card"><div class="sk-banner"></div><div class="sk-body"><div class="sk-line w-50"></div><div class="sk-line w-75"></div><div class="sk-line w-full"></div><div class="sk-btn"></div></div></div>
         <div class="skeleton-card"><div class="sk-banner"></div><div class="sk-body"><div class="sk-line w-50"></div><div class="sk-line w-75"></div><div class="sk-line w-full"></div><div class="sk-btn"></div></div></div>
       </div>
@@ -296,20 +121,23 @@
       return days === 1 ? 'Há 1 dia' : 'Há ' + days + ' dias';
     }
 
+    function showError(msg) {
+      grid.innerHTML = '<div class="empty-state"><div class="empty-icon" aria-hidden="true">!</div><h2>Erro ao carregar</h2><p>' + esc(msg) + '</p><button class="btn btn-secondary btn-sm" type="button" onclick="window.__reloadMural()">Tentar novamente</button></div>';
+    }
+
+    window.__reloadMural = function () { loadData(); };
+
     window.mudarAba = function (tab) {
       currentTab = tab;
       const isLost = tab === 'lost';
-
       tabLost.className = 'tab-btn' + (isLost ? ' is-active-lost' : '');
       tabSafe.className = 'tab-btn' + (!isLost ? ' is-active-safe' : '');
       tabLost.setAttribute('aria-selected', isLost ? 'true' : 'false');
       tabSafe.setAttribute('aria-selected', !isLost ? 'true' : 'false');
-
       introBox.className = 'intro-box' + (!isLost ? ' is-safe' : '');
-      introBox.innerHTML = isLost
-        ? '<strong>Ajuda comunitária.</strong> Abaixo estão as crianças reportadas como perdidas. Se tiver qualquer informação, ligue para os pais ou compartilhe o alerta.'
-        : '<strong>Finais felizes.</strong> Estas crianças foram reportadas como perdidas e já foram encontradas em segurança. Obrigado a todos que ajudaram a compartilhar.';
-
+      introBox.textContent = isLost
+        ? 'Abaixo estão as crianças reportadas como perdidas. Cartões são minimizados por privacidade.'
+        : 'Estas crianças foram reportadas como perdidas e já foram encontradas em segurança.';
       loadData();
     };
 
@@ -318,15 +146,20 @@
         '<div class="skeleton-card"><div class="sk-banner"></div><div class="sk-body"><div class="sk-line w-50"></div><div class="sk-line w-75"></div><div class="sk-line w-full"></div><div class="sk-btn"></div></div></div>' +
         '<div class="skeleton-card"><div class="sk-banner"></div><div class="sk-body"><div class="sk-line w-50"></div><div class="sk-line w-75"></div><div class="sk-line w-full"></div><div class="sk-btn"></div></div></div>';
 
-      try {
-        const lostData = await listLostChildren();
-        const foundData = await listFoundChildren();
+      const timeoutPromise = new Promise(function (_, reject) {
+        setTimeout(function () { reject(new Error('Tempo esgotado. Verifique sua conexão.')); }, 8000);
+      });
 
-        countLost.textContent = lostData.length;
-        countSafe.textContent = foundData.length;
+      try {
+        const [lostData, foundData] = await Promise.race([
+          Promise.all([listLostChildren(), listFoundChildren()]),
+          timeoutPromise
+        ]);
+
+        countLost.textContent = (lostData || []).length;
+        countSafe.textContent = (foundData || []).length;
 
         const reports = currentTab === 'lost' ? lostData : foundData;
-
         if (!reports || !reports.length) {
           const isLost = currentTab === 'lost';
           grid.innerHTML =
@@ -343,42 +176,39 @@
           return;
         }
 
-        grid.innerHTML = reports.map(function (r, idx) {
+        grid.innerHTML = reports.map(function (r) {
           const profile = r.profile || r.profiles;
           if (!profile) return '';
-
-          const name = profile.child_name || 'Criança';
+          const name = publicDisplayName(profile);
           const initial = publicInitials(profile);
-          const loc = r.last_seen_location || 'Local não informado';
+          const city = r.city || '';
           const isLost = currentTab === 'lost';
           const time = isLost ? timeAgo(r.created_at) : timeAgo(r.resolved_at);
-          const delay = Math.min(idx * 45, 270);
 
           if (isLost) {
-            return '<a class="child-card" href="alerta.html?id=' + encodeURIComponent(profile.id) + '" style="animation-delay:' + delay + 'ms">' +
+            return '<a class="child-card" href="alerta.html?id=' + encodeURIComponent(profile.id) + '">' +
               '<div class="card-banner"><div class="card-avatar" aria-hidden="true">' + esc(initial) + '</div></div>' +
               '<div class="card-body">' +
                 '<div class="card-name">' + esc(name) + '</div>' +
-                '<div class="card-status"><span class="dot"></span>Desaparecida • ' + esc(time) + '</div>' +
-                '<div class="card-location">Visto(a) por último em:<br><strong>' + esc(loc) + '</strong></div>' +
+                '<div class="card-status">Alerta ativo • ' + esc(time) + '</div>' +
+                '<div class="card-location">' + (city ? 'Cidade: <strong>' + esc(city) + '</strong>' : 'Localização não informada') + '</div>' +
                 '<div class="card-cta">Ver detalhes e ajudar</div>' +
               '</div>' +
             '</a>';
           }
 
-          return '<div class="child-card" style="animation-delay:' + delay + 'ms">' +
+          return '<div class="child-card">' +
             '<div class="card-banner safe"><div class="card-avatar" aria-hidden="true">' + esc(initial) + '</div></div>' +
             '<div class="card-body">' +
               '<div class="card-name">' + esc(name) + '</div>' +
-              '<div class="card-status safe"><span class="dot"></span>Encontrada • ' + esc(time) + '</div>' +
-              '<div class="card-location">Estava em:<br><strong>' + esc(loc) + '</strong></div>' +
-              '<div class="card-cta safe">Em segurança</div>' +
+              '<div class="card-status safe">Encontrada • ' + esc(time) + '</div>' +
+              '<div class="card-location">' + (city ? 'Cidade: <strong>' + esc(city) + '</strong>' : 'Em segurança') + '</div>' +
             '</div>' +
           '</div>';
         }).join('');
 
       } catch (e) {
-        grid.innerHTML = '<div class="empty-state"><h2>Erro ao carregar</h2><p>' + esc(e.message) + '</p></div>';
+        showError(e.message || 'Erro desconhecido');
       }
     }
 
