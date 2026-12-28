@@ -292,31 +292,45 @@ Políticas criadas:
 
 ---
 
-## 13. Arquivos do Repositório (Raiz)
+## 13. Estrutura de Pastas do Repositório
 
 ```
-database.sql        — Schema completo do Supabase
-zelo.css            — Design system
-emergencia.css      — Estilos da página de emergência
-index.html          — Landing + simulação NFC
-login.html          — Autenticação
-painel.html         — Painel do responsável
-configurador.html   — Cadastro/edição de perfil
-emergencia.html     — Página pública de emergência
-perdidos.html       — Mural comunitário
-alerta.html         — Alerta individual
-como-usar.html      — Guia rápido
-privacidade.html    — LGPD
-tag-conceito.html   — Tag NFC 3D premium (conceito)
-supabase.js         — Cliente Supabase + funções de API
-.gitignore          — Ignora .env, node_modules, logs, bak
-_headers            — Cabeçalhos de segurança Cloudflare Pages
-README.md           — Visão geral
-PROJETO.md          — Contexto, escopo, roadmap
-DESIGN.md           — Regras de design
-AGENTE_DESIGN.md    — Diretrizes premium/tag NFC 3D
-docs/               — Documentação modular por área
+raiz/
+  *.html              — Páginas da aplicação (11 páginas HTML)
+  .gitignore          — Ignora .env, node_modules, logs, bak
+  _headers            — Cabeçalhos de segurança Cloudflare Pages
+  README.md           — Visão geral
+  PROJETO.md          — Contexto, escopo, roadmap
+  DESIGN.md           — Regras de design
+  AGENTE_DESIGN.md    — Diretrizes premium/tag NFC 3D
+  DOCUMENTO_ENTENDIMENTO.md  — Este documento
+  database.sql        — Schema original do Supabase (mantido na raiz por compatibilidade)
+  zelo.css            — CSS original (mantido na raiz por compatibilidade)
+  emergencia.css      — CSS original (mantido na raiz por compatibilidade)
+  supabase.js         — JS original (mantido na raiz por compatibilidade)
+
+  assets/
+    css/
+      zelo.css            — Design system (cópia da raiz)
+      emergencia.css      — Estilos da emergência (cópia da raiz)
+    js/
+      supabase.js         — Cliente Supabase + funções de API (cópia da raiz)
+
+  database/
+    schema.sql            — Schema original do Supabase (cópia da raiz)
+
+  scripts/                — Scripts auxiliares (README apenas)
+  sql/
+    schema.sql            — Schema original do Supabase
+    corrigir-rls-seguro.sql — Políticas de RLS para habilitar a aplicação
+    inspecao-supabase.sql — Script de inspeção do banco
+    README.md             — Instruções de uso
+
+  tests/                  — Testes automatizados (README apenas)
+  docs/                   — Documentação modular por área
 ```
+
+> **Nota sobre compatibilidade:** Os arquivos originais da raiz (`zelo.css`, `emergencia.css`, `supabase.js`, `database.sql`) foram mantidos na raiz para não quebrar referências antigas. Os HTMLs agora apontam para os novos caminhos em `assets/css/` e `assets/js/`.
 
 ---
 

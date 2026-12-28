@@ -15,8 +15,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="zelo.css">
-  <link rel="stylesheet" href="emergencia.css">
+  <link rel="stylesheet" href="assets/css/zelo.css">
+  <link rel="stylesheet" href="assets/css/emergencia.css">
 
   <style>
     /* ===== Layout do configurador ===== */
@@ -1233,7 +1233,7 @@
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 
   <script type="module">
-    import { supabase, saveProfile, loadProfile, updateProfile, publicProfileUrl } from './supabase.js';
+    import { supabase, saveProfile, loadProfile, updateProfile, publicProfileUrl } from './assets/js/supabase.js';
 
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) {
@@ -1860,18 +1860,19 @@
       els.planSelect.value = value;
     }
 
-    function updateLinkCard() {
+    function updateLinkCard(profile) {
       const linkCard = document.getElementById('linkCard');
       const linkText = document.getElementById('publicLinkText');
       const btnCopy = document.getElementById('btnCopyPublicLink');
       if (!linkCard || !linkText || !btnCopy) return;
 
-      if (!editingId) {
+      const idOrProfile = profile || editingId;
+      if (!idOrProfile) {
         linkCard.style.display = 'none';
         return;
       }
 
-      const publicLink = publicProfileUrl(editingId);
+      const publicLink = publicProfileUrl(idOrProfile);
       if (!publicLink) { linkCard.style.display = 'none'; return; }
       linkCard.style.display = '';
       linkText.textContent = publicLink;
@@ -1904,7 +1905,7 @@
           const child = cfg.child || {};
           previewLost = Boolean(profile.is_lost);
 
-          updateLinkCard();
+          updateLinkCard(profile);
 
           els.name.value = child.name || '';
           els.initial.value = child.initial || '';
@@ -2033,10 +2034,10 @@
           els.pageTitle.textContent = 'Editar perfil';
           els.pageSub.textContent = 'Alterações atualizam a página pública na hora';
           els.saveBtn.textContent = 'Atualizar perfil';
-          updateLinkCard();
         }
 
-        currentUrl = publicProfileUrl(profile.id);
+        updateLinkCard(profile);
+        currentUrl = publicProfileUrl(profile);
         if (!currentUrl) {
           els.successUrl.textContent = 'Não foi possível gerar o link agora. Pegue o link e o QR no painel.';
           document.getElementById('btnCopySuccess').style.display = 'none';

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="zelo.css">
+  <link rel="stylesheet" href="assets/css/zelo.css">
   <style>
     .site-nav { position: sticky; top: 0; z-index: var(--z-nav); min-height: var(--nav-height); display: flex; align-items: center; background: var(--nav-bg); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); border-bottom: 1px solid var(--nav-border); }
     .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 10px; }
@@ -293,7 +293,7 @@
       createInvite, redeemInvite, listGuardians, removeGuardian, logout,
       pauseProfile, regeneratePublicToken, publicProfileUrl, publicDisplayName, publicInitials,
       renewLostReport
-    } from './supabase.js';
+    } from './assets/js/supabase.js';
 
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) {
